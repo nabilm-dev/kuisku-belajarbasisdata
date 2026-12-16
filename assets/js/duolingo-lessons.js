@@ -2,79 +2,76 @@ window.KUISKU_DUOLINGO_UNITS = [
   {
     id: "unit-1",
     level: 1,
-    title: "Kenalan dengan Tabel & Kunci",
-    subtitle: "Baris, Kolom, Primary Key & Foreign Key",
+    title: "Query SQL Pertama: SELECT & FROM",
+    subtitle: "Ambil semua kolom, kolom tertentu, DISTINCT & LIMIT",
     icon: "bi-table",
     color: "#16a34a",
     steps: [
       {
         type: "info",
-        badge: "Konsep Dasar",
-        title: "Tabel itu seperti lembaran Excel",
-        body: "Di Basis Data, data disimpan dalam <strong>Tabel</strong>. Bagian atas disebut <strong>Kolom</strong> (misal: <code>nim</code>, <code>nama</code>), dan setiap data orang disebut <strong>Baris</strong>.",
-        example: "Tabel mahasiswa:\n| nim (PK)  | nama |\n| 230101001 | Budi |"
+        badge: "SQL Dasar",
+        title: "Mengambil Data dengan SELECT",
+        body: "Untuk membaca data dari tabel, tulis <code>SELECT</code> (kolom apa) lalu <code>FROM</code> (dari tabel mana). Pakai <code>*</code> jika ingin semua kolom, atau sebutkan nama kolomnya dipisah koma.",
+        example: "SELECT * FROM mahasiswa;\nSELECT nama, ipk FROM mahasiswa;"
+      },
+      {
+        type: "builder",
+        prompt: "Susun query untuk menampilkan <strong>semua kolom</strong> dari tabel <code>mahasiswa</code>:",
+        tokens: ["FROM", "SELECT", "mahasiswa;", "*"],
+        correctOrder: ["SELECT", "*", "FROM", "mahasiswa;"],
+        explanation: "SELECT * FROM mahasiswa; mengambil seluruh kolom dan baris."
       },
       {
         type: "mcq",
-        prompt: "Kolom yang menjadi identitas unik setiap baris (tidak boleh kembar & tidak boleh kosong) disebut...",
-        options: ["Foreign Key", "Primary Key", "Normal Key", "Duplicate Key"],
+        prompt: "Perintah untuk menampilkan daftar <code>prodi</code> tanpa duplikat adalah...",
+        options: ["SELECT UNIQUE prodi FROM mahasiswa;", "SELECT DISTINCT prodi FROM mahasiswa;", "SELECT ONLY prodi FROM mahasiswa;", "SELECT GROUP prodi FROM mahasiswa;"],
         answer: 1,
-        explanation: "Primary Key (PK) adalah kunci utama yang membedakan setiap baris secara unik."
+        explanation: "DISTINCT menghilangkan baris yang nilainya kembar pada hasil query."
       },
       {
-        type: "info",
-        badge: "Relasi Tabel",
-        title: "Menghubungkan Dua Tabel (M:N)",
-        body: "Kalau ada relasi <strong>Many-to-Many (M:N)</strong>—misalnya Mahasiswa mengambil banyak MataKuliah—kita tidak bisa langsung menaruhnya di satu tabel. Kita harus membuat <strong>tabel penghubung</strong> di tengahnya (misalnya tabel <code>krs</code>).",
-        example: "mahasiswa (1) ---> [ krs ] <--- (1) matakuliah"
-      },
-      {
-        type: "mcq",
-        prompt: "Relasi Many-to-Many (M:N) antara Mahasiswa dan MataKuliah dipecah menjadi tabel relasional menggunakan...",
-        options: [
-          "Menghapus Primary Key",
-          "Membuat tabel penghubung (junction table) seperti KRS",
-          "Menaruh semua data di satu kolom",
-          "Mengubahnya jadi 1NF saja"
-        ],
-        answer: 1,
-        explanation: "Tabel penghubung menyimpan Foreign Key dari kedua tabel agar relasi M:N bisa disimpan rapi."
+        type: "builder",
+        prompt: "Susun query untuk menampilkan 5 baris pertama dari tabel <code>produk</code>:",
+        tokens: ["LIMIT 5;", "FROM produk", "SELECT *"],
+        correctOrder: ["SELECT *", "FROM produk", "LIMIT 5;"],
+        explanation: "LIMIT 5 membatasi jumlah baris yang ditampilkan maksimal 5 baris."
       }
     ]
   },
   {
     id: "unit-2",
     level: 2,
-    title: "Merapikan Tabel (Normalisasi)",
-    subtitle: "1NF, 2NF & 3NF tanpa pusing",
-    icon: "bi-layers",
+    title: "Menyaring Data dengan WHERE",
+    subtitle: "Operator =, >=, LIKE, BETWEEN & IN",
+    icon: "bi-funnel",
     color: "#2563eb",
     steps: [
       {
         type: "info",
-        badge: "1NF (Atomik)",
-        title: "Satu Kotak = Satu Nilai",
-        body: "Aturan <strong>1NF</strong> itu simpel: satu sel tidak boleh berisi banyak nilai sekaligus (misal <code>\"Coding, Basket\"</code> harus dipisah). Setiap nilai harus <strong>atomik</strong> (tunggal).",
-        example: "SALAH: hobi = \"Coding, Basket\"\nBENAR: 1 baris untuk Coding, 1 baris untuk Basket"
+        badge: "Filter Data",
+        title: "Menyaring Baris Tertentu",
+        body: "Klausa <code>WHERE</code> ditaruh setelah <code>FROM</code> untuk menyaring baris. Teks wajib diapit kutip tunggal (<code>'TI'</code>), sedangkan angka ditulis langsung (<code>3.50</code>).",
+        example: "SELECT nama, ipk\nFROM mahasiswa\nWHERE ipk >= 3.50;"
+      },
+      {
+        type: "builder",
+        prompt: "Susun query untuk menampilkan <code>nama</code> mahasiswa yang <code>prodi = 'TI'</code>:",
+        tokens: ["WHERE prodi = 'TI';", "FROM mahasiswa", "SELECT nama"],
+        correctOrder: ["SELECT nama", "FROM mahasiswa", "WHERE prodi = 'TI';"],
+        explanation: "Nilai teks 'TI' diapit tanda kutip tunggal di dalam WHERE."
       },
       {
         type: "mcq",
-        prompt: "Syarat utama agar sebuah tabel memenuhi Bentuk Normal Pertama (1NF) adalah...",
-        options: [
-          "Semua nilai atribut bersifat atomik (tunggal, tidak ganda)",
-          "Tabel harus punya minimal 5 kolom",
-          "Tidak boleh ada Foreign Key",
-          "Harus memakai GROUP BY"
-        ],
-        answer: 0,
-        explanation: "1NF memastikan setiap sel tabel hanya berisi satu nilai tunggal (atomik)."
-      },
-      {
-        type: "mcq",
-        prompt: "Menghilangkan ketergantungan parsial (kolom non-kunci yang hanya bergantung pada sebagian composite key) terjadi pada tahap...",
-        options: ["1NF", "2NF", "3NF", "Unnormalized"],
+        prompt: "Operator WHERE untuk mencari nilai dalam rentang tertentu (misal <code>umur</code> 20 sampai 40) adalah...",
+        options: ["IN (20, 40)", "BETWEEN 20 AND 40", "LIKE 20-40", "RANGE 20 TO 40"],
         answer: 1,
-        explanation: "2NF menghilangkan partial dependency; 3NF menghilangkan transitive dependency."
+        explanation: "BETWEEN 20 AND 40 menyaring nilai dari 20 hingga 40 secara inklusif."
+      },
+      {
+        type: "mcq",
+        prompt: "Untuk mencari buku yang judulnya mengandung kata <code>'SQL'</code>, kondisi WHERE yang tepat adalah...",
+        options: ["WHERE judul = 'SQL'", "WHERE judul LIKE '%SQL%'", "WHERE judul IN 'SQL'", "WHERE judul == 'SQL'"],
+        answer: 1,
+        explanation: "LIKE '%SQL%' mencocokkan kata SQL di bagian mana pun dalam judul."
       }
     ]
   },
@@ -195,10 +192,10 @@ window.KUISKU_DUOLINGO_UNITS = [
       },
       {
         type: "mcq",
-        prompt: "Pada tabel <code>produk</code>, kolom mana yang paling tepat dijadikan Primary Key?",
-        options: ["nama_produk", "kategori", "id_produk", "harga"],
-        answer: 2,
-        explanation: "id_produk bersifat unik untuk setiap barang, sedangkan nama atau kategori bisa sama."
+        prompt: "Untuk mencari produk yang harganya antara <code>50000</code> sampai <code>150000</code>, operator WHERE yang tepat adalah...",
+        options: ["WHERE harga IN (50000, 150000)", "WHERE harga BETWEEN 50000 AND 150000", "WHERE harga LIKE 50000-150000", "HAVING harga = 50000"],
+        answer: 1,
+        explanation: "BETWEEN 50000 AND 150000 menyaring rentang angka dari 50000 sampai 150000."
       },
       {
         type: "builder",
@@ -282,10 +279,10 @@ window.KUISKU_DUOLINGO_UNITS = [
       },
       {
         type: "mcq",
-        prompt: "Satu anggota bisa meminjam banyak buku, dan satu buku bisa dipinjam banyak anggota (di waktu berbeda). Tabel <code>peminjaman</code> berperan sebagai...",
-        options: ["Primary Table", "Tabel penghubung (junction table) relasi M:N", "Tabel backup", "Tabel 1NF saja"],
+        prompt: "Untuk menampilkan daftar <code>kategori</code> buku tanpa duplikat dari tabel <code>buku</code>, perintahnya adalah...",
+        options: ["SELECT UNIQUE kategori FROM buku;", "SELECT DISTINCT kategori FROM buku;", "SELECT ONLY kategori FROM buku;", "SELECT GROUP kategori FROM buku;"],
         answer: 1,
-        explanation: "Relasi M:N antara anggota dan buku dipecah menggunakan tabel penghubung peminjaman."
+        explanation: "SELECT DISTINCT menghilangkan nilai kategori yang kembar."
       },
       {
         type: "builder",
@@ -338,10 +335,10 @@ window.KUISKU_DUOLINGO_UNITS = [
       },
       {
         type: "mcq",
-        prompt: "Jika seorang anggota punya kolom <code>no_hp = '0812..., 0856...'</code> dalam satu sel, tabel tersebut melanggar...",
-        options: ["1NF", "2NF", "3NF", "ORDER BY"],
+        prompt: "Untuk mencari anggota yang bukan berasal dari fakultas <code>'Teknik'</code>, kondisi WHERE yang tepat adalah...",
+        options: ["WHERE fakultas != 'Teknik'", "WHERE fakultas NOT 'Teknik'", "WHERE fakultas == 'Teknik'", "HAVING fakultas != 'Teknik'"],
         answer: 0,
-        explanation: "1NF melarang lebih dari satu nilai dalam satu sel (harus atomik)."
+        explanation: "Operator != (atau <>) berarti tidak sama dengan."
       },
       {
         type: "builder",
@@ -383,10 +380,10 @@ window.KUISKU_DUOLINGO_UNITS = [
       },
       {
         type: "mcq",
-        prompt: "Di tabel <code>dokter</code>, jika ada <code>id_dokter -> kode_poli -> nama_poli</code>, maka <code>nama_poli</code> bergantung secara transitif dan harus dipisah pada tahap...",
-        options: ["1NF", "2NF", "3NF", "JOIN"],
-        answer: 2,
-        explanation: "3NF menghilangkan ketergantungan transitif antar kolom bukan kunci."
+        prompt: "Untuk mengecek pasien yang nomor teleponnya kosong (<code>NULL</code>), kondisi WHERE yang benar adalah...",
+        options: ["WHERE no_hp = NULL", "WHERE no_hp IS NULL", "WHERE no_hp == NULL", "WHERE no_hp = ''"],
+        answer: 1,
+        explanation: "Nilai NULL di SQL dicek dengan IS NULL atau IS NOT NULL."
       },
       {
         type: "builder",
@@ -432,10 +429,10 @@ window.KUISKU_DUOLINGO_UNITS = [
       },
       {
         type: "mcq",
-        prompt: "Dalam relasi 1 Dokter melayani banyak Kunjungan (1:N), Foreign Key <code>id_dokter</code> diletakkan di tabel...",
-        options: ["dokter", "kunjungan", "pasien", "tidak perlu FK"],
-        answer: 1,
-        explanation: "Pada relasi 1:N, Foreign Key selalu ditaruh di sisi Many (kunjungan)."
+        prompt: "Untuk menampilkan dokter dengan spesialis <code>'Anak'</code> atau <code>'Gigi'</code>, operator WHERE yang paling ringkas adalah...",
+        options: ["WHERE spesialis IN ('Anak', 'Gigi')", "WHERE spesialis BETWEEN 'Anak' AND 'Gigi'", "WHERE spesialis LIKE 'Anak,Gigi'", "HAVING spesialis IN ('Anak', 'Gigi')"],
+        answer: 0,
+        explanation: "IN ('Anak', 'Gigi') mencocokkan nilai dengan salah satu isi daftar."
       }
     ]
   },
@@ -456,10 +453,10 @@ window.KUISKU_DUOLINGO_UNITS = [
       },
       {
         type: "mcq",
-        prompt: "Jika Primary Key tabel nilai adalah gabungan <code>(nim, kode_mk)</code>, lalu ada kolom <code>nama_mhs</code> yang hanya bergantung pada <code>nim</code>, itu melanggar...",
-        options: ["1NF", "2NF", "3NF", "HAVING"],
+        prompt: "Untuk menampilkan 3 mahasiswa dengan nilai tertinggi setelah <code>ORDER BY nilai DESC</code>, tambahkan klausa...",
+        options: ["TOP 3", "LIMIT 3", "COUNT 3", "HAVING 3"],
         answer: 1,
-        explanation: "Ketergantungan parsial (hanya pada sebagian composite key) melanggar 2NF."
+        explanation: "LIMIT 3 membatasi hasil query menjadi 3 baris teratas."
       },
       {
         type: "builder",
@@ -567,10 +564,10 @@ window.KUISKU_DUOLINGO_UNITS = [
       },
       {
         type: "mcq",
-        prompt: "Syarat mutlak sebuah Primary Key adalah...",
-        options: ["Boleh kosong asal unik", "Unik dan tidak boleh NULL", "Harus berupa angka", "Boleh kembar jika tabelnya besar"],
-        answer: 1,
-        explanation: "Primary Key wajib unik dan NOT NULL."
+        prompt: "Untuk mengganti nama tampilan kolom <code>COUNT(*)</code> menjadi <code>jumlah</code> di hasil SELECT, kata kunci yang dipakai adalah...",
+        options: ["AS jumlah", "NAME jumlah", "ALIAS jumlah", "TO jumlah"],
+        answer: 0,
+        explanation: "Kata kunci AS digunakan untuk memberi nama alias pada kolom atau tabel."
       },
       {
         type: "builder",

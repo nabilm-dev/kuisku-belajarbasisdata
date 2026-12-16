@@ -1,63 +1,55 @@
 window.KUISKU_QUIZZES = [
   {
-    id: "kuis-erd-normalisasi",
-    title: "Kuis 1: Pemodelan Data, ERD & Normalisasi",
+    id: "kuis-sql-dasar",
+    title: "Kuis 1: SQL Dasar (SELECT, WHERE & ORDER BY)",
     course: "Basis Data",
-    durationMinutes: 20,
-    badge: "Teori & Konsep",
-    description: "Evaluasi pemahaman tentang Entity Relationship Diagram (ERD), Primary/Foreign Key, serta bentuk normal 1NF, 2NF, dan 3NF.",
+    durationMinutes: 15,
+    badge: "SQL Dasar",
+    description: "Latihan dasar pengambilan data dengan SELECT, penyaringan baris WHERE, DISTINCT, LIKE, dan pengurutan ORDER BY.",
     questions: [
       {
         id: 1,
         type: "mcq",
-        text: "Atribut atau himpunan atribut yang dapat mengidentifikasi setiap baris (tuple) secara unik dalam sebuah tabel disebut...",
+        text: "Perintah SQL untuk menampilkan kolom <code>kota</code> dari tabel <code>pelanggan</code> tanpa menampilkan nama kota yang duplikat adalah...",
         options: [
-          "Foreign Key",
-          "Primary Key",
-          "Composite Attribute",
-          "Derived Attribute"
+          "SELECT UNIQUE kota FROM pelanggan;",
+          "SELECT DISTINCT kota FROM pelanggan;",
+          "SELECT ONLY kota FROM pelanggan;",
+          "SELECT GROUP kota FROM pelanggan;"
         ],
         answer: 1,
-        explanation: "Primary Key adalah kandidat kunci yang dipilih untuk mengidentifikasi setiap baris secara unik dan tidak boleh bernilai NULL."
+        explanation: "SELECT DISTINCT digunakan untuk menghilangkan baris duplikat pada hasil query."
       },
       {
         id: 2,
         type: "mcq",
-        text: "Syarat utama agar sebuah relasi memenuhi Bentuk Normal Pertama (1NF) adalah...",
+        text: "Kata kunci untuk mengurutkan hasil query dari nilai terbesar ke terkecil (misalnya IPK tertinggi ke terendah) adalah...",
         options: [
-          "Tidak ada ketergantungan transitif antar atribut bukan kunci",
-          "Semua atribut bukan kunci bergantung penuh pada Primary Key",
-          "Setiap nilai atribut bersifat atomik (tidak bernilai ganda / multi-valued)",
-          "Semua tabel hanya memiliki satu kolom kunci"
+          "ORDER BY ipk ASC",
+          "ORDER BY ipk DESC",
+          "GROUP BY ipk DESC",
+          "WHERE ipk MAX"
         ],
-        answer: 2,
-        explanation: "1NF mengharuskan setiap sel pada tabel berisi nilai tunggal (atomik) dan tidak ada kelompok berulang (repeating groups)."
+        answer: 1,
+        explanation: "DESC (Descending) mengurutkan dari nilai terbesar ke terkecil."
       },
       {
         id: 3,
-        type: "mcq",
-        text: "Ketergantungan parsial (partial dependency) pada composite primary key dihilangkan pada tahap...",
-        options: [
-          "1NF (First Normal Form)",
-          "2NF (Second Normal Form)",
-          "3NF (Third Normal Form)",
-          "BCNF (Boyce-Codd Normal Form)"
-        ],
-        answer: 1,
-        explanation: "2NF mensyaratkan tabel sudah dalam 1NF dan setiap atribut bukan kunci bergantung penuh (fully functionally dependent) pada seluruh bagian Primary Key."
+        type: "sql",
+        text: "Tuliskan query SQL untuk menampilkan semua kolom dari tabel <code>mahasiswa</code> yang berasal dari prodi <code>'TI'</code>.",
+        placeholder: "SELECT * FROM ...",
+        sampleAnswer: "SELECT * FROM mahasiswa WHERE prodi = 'TI';",
+        requiredTokens: ["select", "*", "from", "mahasiswa", "where", "prodi", "'ti'"],
+        explanation: "Gunakan SELECT * FROM mahasiswa WHERE prodi = 'TI';"
       },
       {
         id: 4,
-        type: "mcq",
-        text: "Relasi Many-to-Many (M:N) antara entitas Mahasiswa dan MataKuliah dalam implementasi tabel relasional dipecah menggunakan...",
-        options: [
-          "Menambahkan Foreign Key di salah satu tabel saja",
-          "Menghapus Primary Key dari kedua tabel",
-          "Membuat tabel penghubung (junction/associative table) seperti KRS",
-          "Menggabungkan kedua tabel menjadi satu tabel besar"
-        ],
-        answer: 2,
-        explanation: "Relasi M:N direpresentasikan dengan tabel perantara yang menyimpan Foreign Key dari kedua entitas."
+        type: "sql",
+        text: "Tuliskan query SQL untuk menampilkan <code>nama</code> dan <code>ipk</code> dari tabel <code>mahasiswa</code> yang memiliki <code>ipk >= 3.50</code>, diurutkan dari IPK tertinggi.",
+        placeholder: "SELECT nama, ipk FROM ...",
+        sampleAnswer: "SELECT nama, ipk FROM mahasiswa WHERE ipk >= 3.50 ORDER BY ipk DESC;",
+        requiredTokens: ["select", "nama", "ipk", "from", "mahasiswa", "where", "3.5", "order by", "desc"],
+        explanation: "Gunakan WHERE ipk >= 3.50 dan ORDER BY ipk DESC."
       }
     ]
   },
@@ -126,10 +118,15 @@ window.KUISKU_QUIZZES = [
       {
         id: 1,
         type: "mcq",
-        text: "Pada tabel <code>produk(id_produk, nama_produk, kategori, harga, stok)</code>, kolom yang paling tepat menjadi Primary Key adalah...",
-        options: ["nama_produk", "kategori", "id_produk", "harga"],
-        answer: 2,
-        explanation: "id_produk unik untuk setiap produk dan tidak berubah."
+        text: "Operator SQL untuk mencari produk yang harganya antara <code>50000</code> sampai <code>150000</code> adalah...",
+        options: [
+          "WHERE harga IN (50000, 150000)",
+          "WHERE harga BETWEEN 50000 AND 150000",
+          "WHERE harga LIKE 50000-150000",
+          "HAVING harga = 50000"
+        ],
+        answer: 1,
+        explanation: "BETWEEN nilai_awal AND nilai_akhir menyaring rentang nilai secara inklusif."
       },
       {
         id: 2,
@@ -220,11 +217,11 @@ window.KUISKU_QUIZZES = [
   },
   {
     id: "kuis-evaluasi-akhir",
-    title: "Kuis 5: Evaluasi Akhir (ERD s.d GROUP BY)",
+    title: "Kuis 5: Evaluasi Akhir Query SQL (SELECT s.d GROUP BY)",
     course: "Basis Data",
     durationMinutes: 30,
     badge: "Evaluasi Lengkap",
-    description: "Ujian simulasi campuran seluruh materi: PK/FK, Normalisasi 1NF–3NF, JOIN, fungsi agregat, GROUP BY, HAVING, dan LIMIT.",
+    description: "Ujian simulasi campuran seluruh materi Query SQL: SELECT, WHERE, JOIN, fungsi agregat, GROUP BY, HAVING, dan ORDER BY.",
     questions: [
       {
         id: 1,
@@ -242,10 +239,10 @@ window.KUISKU_QUIZZES = [
       {
         id: 2,
         type: "mcq",
-        text: "Kolom bukan kunci yang bergantung pada kolom bukan kunci lainnya (<code>nim -> kode_prodi -> nama_prodi</code>) harus dipisahkan pada tahap...",
-        options: ["1NF", "2NF", "3NF", "JOIN"],
-        answer: 2,
-        explanation: "Ketergantungan transitif (transitive dependency) dihilangkan pada tahap 3NF."
+        text: "Jika ingin menampilkan 5 baris teratas setelah diurutkan dengan <code>ORDER BY ipk DESC</code>, klausa tambahan yang digunakan adalah...",
+        options: ["TOP 5", "LIMIT 5", "GROUP BY 5", "HAVING 5"],
+        answer: 1,
+        explanation: "LIMIT 5 membatasi hasil query menjadi maksimal 5 baris."
       },
       {
         id: 3,
