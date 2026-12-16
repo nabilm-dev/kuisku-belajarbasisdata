@@ -37,6 +37,18 @@
       transform: translateY(-2px);
       box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
     }
+    .duo-path-node.locked {
+      opacity: 0.65;
+      background: #f8fafc;
+    }
+    .duo-path-node.locked:hover {
+      transform: none;
+      box-shadow: none;
+    }
+    .duo-path-node.completed {
+      border-color: #86efac;
+      background: #f0fdf4;
+    }
     .duo-node-circle {
       width: 56px;
       height: 56px;
@@ -229,23 +241,38 @@
       function renderPath() {
         saveState();
         const list = document.getElementById('unitsList');
-        list.innerHTML = units.map(u => {
+        list.innerHTML = units.map((u, idx) => {
           const done = state.completedUnits.includes(u.id);
+          const prevUnit = idx > 0 ? units[idx - 1] : null;
+          const unlocked = idx === 0 || (prevUnit && state.completedUnits.includes(prevUnit.id));
+          const cardClass = done ? 'completed' : (!unlocked ? 'locked' : '');
+
+          let actionHtml = '';
+          if (done) {
+            actionHtml = `<button type="button" class="btn btn-outline-success duo-btn-3d start-unit-btn" data-unit="${u.id}"><i class="bi bi-arrow-repeat me-1"></i> Latih Lagi</button>`;
+          } else if (unlocked) {
+            actionHtml = `<button type="button" class="btn btn-primary duo-btn-3d start-unit-btn" data-unit="${u.id}">Mulai</button>`;
+          } else {
+            actionHtml = `<button type="button" class="btn btn-secondary duo-btn-3d" disabled><i class="bi bi-lock-fill me-1"></i> Terkunci</button>`;
+          }
+
           return `
-            <div class="duo-path-node p-3 p-md-4 d-flex align-items-center justify-content-between gap-3 flex-wrap">
+            <div class="duo-path-node ${cardClass} p-3 p-md-4 d-flex align-items-center justify-content-between gap-3 flex-wrap">
               <div class="d-flex align-items-center gap-3">
-                <div class="duo-node-circle" style="background-color: ${u.color};">
-                  <i class="bi ${done ? 'bi-check-lg' : u.icon}"></i>
+                <div class="duo-node-circle" style="background-color: ${unlocked ? u.color : '#94a3b8'};">
+                  <i class="bi ${done ? 'bi-check-lg' : (!unlocked ? 'bi-lock-fill' : u.icon)}"></i>
                 </div>
                 <div>
-                  <div class="small fw-bold text-uppercase" style="color: ${u.color};">Level ${u.level} ${done ? '• Selesai' : ''}</div>
+                  <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <span class="small fw-bold text-uppercase" style="color: ${unlocked ? u.color : '#64748b'};">Level ${u.level}</span>
+                    ${done ? '<span class="badge bg-success"><i class="bi bi-check-circle-fill me-1"></i> Selesai</span>' : ''}
+                    ${!unlocked ? `<span class="badge bg-secondary">Selesaikan Level ${u.level - 1} dulu</span>` : ''}
+                  </div>
                   <h2 class="h6 fw-bold mb-0">${u.title}</h2>
                   <div class="small text-muted">${u.subtitle}</div>
                 </div>
               </div>
-              <button type="button" class="btn ${done ? 'btn-outline-success' : 'btn-primary'} duo-btn-3d start-unit-btn" data-unit="${u.id}">
-                ${done ? 'Latih Lagi' : 'Mulai'}
-              </button>
+              ${actionHtml}
             </div>
           `;
         }).join('');
