@@ -126,6 +126,9 @@
         <span class="fw-bold d-none d-sm-inline ms-1">Belajar Basis Data</span>
       </div>
       <div class="d-flex align-items-center gap-2">
+        <button type="button" id="toggleUnlimitedBtn" class="btn btn-sm btn-outline-danger rounded-pill fw-bold" title="Aktifkan/Nonaktifkan Hati Unlimited">
+          <i class="bi bi-infinity me-1"></i> <span id="unlimitedBtnText">Mode Unlimited</span>
+        </button>
         <div class="duo-pill text-danger" title="Nyawa / Hati">
           <i class="bi bi-heart-fill"></i> <span id="heartsCount">5</span>
         </div>
@@ -209,16 +212,29 @@
       const units = window.KUISKU_DUOLINGO_UNITS || [];
       let state = JSON.parse(localStorage.getItem('kuisku_duo_state') || 'null') || {
         hearts: 5,
+        unlimitedHearts: false,
         xp: 0,
         completedUnits: []
       };
 
       function saveState() {
         localStorage.setItem('kuisku_duo_state', JSON.stringify(state));
-        document.getElementById('heartsCount').textContent = state.hearts;
+        document.getElementById('heartsCount').textContent = state.unlimitedHearts ? '∞' : state.hearts;
         document.getElementById('xpCount').textContent = state.xp;
         document.getElementById('streakCount').textContent = state.completedUnits.length;
-        document.getElementById('noHeartsBanner').classList.toggle('d-none', state.hearts > 0);
+        document.getElementById('noHeartsBanner').classList.toggle('d-none', state.unlimitedHearts || state.hearts > 0);
+
+        const toggleBtn = document.getElementById('toggleUnlimitedBtn');
+        const toggleText = document.getElementById('unlimitedBtnText');
+        if (state.unlimitedHearts) {
+          toggleBtn.classList.remove('btn-outline-danger');
+          toggleBtn.classList.add('btn-danger', 'text-white');
+          toggleText.textContent = 'Unlimited ON';
+        } else {
+          toggleBtn.classList.add('btn-outline-danger');
+          toggleBtn.classList.remove('btn-danger', 'text-white');
+          toggleText.textContent = 'Mode Unlimited';
+        }
       }
 
       function renderPath() {
@@ -259,7 +275,7 @@
       let earnedThisLesson = 0;
 
       function startUnit(unitId) {
-        if (state.hearts <= 0) {
+        if (!state.unlimitedHearts && state.hearts <= 0) {
           window.scrollTo({ top: 0, behavior: 'smooth' });
           return;
         }
@@ -408,10 +424,12 @@
             </div>
           `;
         } else {
-          state.hearts = Math.max(0, state.hearts - 1);
+          if (!state.unlimitedHearts) {
+            state.hearts = Math.max(0, state.hearts - 1);
+          }
           feedback.innerHTML = `
             <div class="duo-feedback-bar bg-danger bg-opacity-10 border border-danger text-danger">
-              <div class="fw-bold mb-1"><i class="bi bi-x-circle-fill me-1"></i> Kurang tepat (-1 Hati)</div>
+              <div class="fw-bold mb-1"><i class="bi bi-x-circle-fill me-1"></i> Kurang tepat ${state.unlimitedHearts ? '(Hati Unlimited ∞)' : '(-1 Hati)'}</div>
               <div class="small text-dark mb-1"><strong>Jawaban benar:</strong> <code>${expectedText}</code></div>
               <div class="small text-dark">${step.explanation}</div>
             </div>
@@ -426,7 +444,7 @@
       });
 
       document.getElementById('continueBtn').addEventListener('click', () => {
-        if (state.hearts <= 0) {
+        if (!state.unlimitedHearts && state.hearts <= 0) {
           document.getElementById('lessonView').classList.add('d-none');
           document.getElementById('pathView').classList.remove('d-none');
           renderPath();
@@ -466,6 +484,14 @@
 
       document.getElementById('restoreHeartsBtn').addEventListener('click', () => {
         state.hearts = 5;
+        saveState();
+      });
+
+      document.getElementById('toggleUnlimitedBtn').addEventListener('click', () => {
+        state.unlimitedHearts = !state.unlimitedHearts;
+        if (state.unlimitedHearts && state.hearts <= 0) {
+          state.hearts = 5;
+        }
         saveState();
       });
 
