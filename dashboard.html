@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - KUISKU</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/app.css" rel="stylesheet">
+  <script>
+    if (!localStorage.getItem('kuisku_user')) {
+      window.location.replace('login.html?auth=required');
+    }
+  </script>
+</head>
+<body>
+  <div class="kuisku-shell">
+    <!-- Sidebar -->
+    <aside class="kuisku-sidebar" id="sidebar">
+      <div class="brand">
+        <span class="brand-icon"><i class="bi bi-terminal-fill"></i></span>
+        <div>
+          <div class="fw-bold text-white lh-sm">KUISKU</div>
+          <small class="text-secondary" style="font-size: 0.72rem;">Basis Data</small>
+        </div>
+      </div>
+
+      <div class="nav-section">Menu Utama</div>
+      <nav class="nav flex-column">
+        <a href="#overview" class="nav-link active" data-tab="overview">
+          <i class="bi bi-speedometer2"></i> Dashboard
+        </a>
+        <a href="learn.html" class="nav-link text-success fw-semibold">
+          <i class="bi bi-trophy"></i> Belajar Ala Duolingo
+        </a>
+        <a href="#materials" class="nav-link" data-tab="materials">
+          <i class="bi bi-book"></i> Materi Belajar
+        </a>
+        <a href="#quizzes" class="nav-link" data-tab="quizzes">
+          <i class="bi bi-journal-check"></i> Daftar Kuis
+        </a>
+        <a href="#sql-sandbox" class="nav-link" data-tab="sql-sandbox">
+          <i class="bi bi-code-square"></i> Latihan SQL
+        </a>
+        <a href="#history" class="nav-link" data-tab="history">
+          <i class="bi bi-clock-history"></i> Riwayat Nilai
+        </a>
+      </nav>
+
+      <div class="nav-section mt-3">Akun</div>
+      <nav class="nav flex-column mb-3">
+        <a href="#" id="logoutBtn" class="nav-link text-danger">
+          <i class="bi bi-box-arrow-left"></i> Keluar
+        </a>
+      </nav>
+
+      <div class="mt-auto p-3 border-top border-secondary border-opacity-25">
+        <div class="small text-secondary">Salinan Lokal Untuk Belajar</div>
+        <div class="small text-light fw-semibold" id="sidebarUserName">Mahasiswa</div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="kuisku-main">
+      <header class="kuisku-topbar">
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-outline-secondary btn-sm d-lg-none" id="mobileMenuBtn" type="button" aria-label="Toggle menu">
+            <i class="bi bi-list fs-5"></i>
+          </button>
+          <h1 class="h5 fw-bold mb-0" id="pageTitle">Dashboard Pembelajaran</h1>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill">
+            <i class="bi bi-database me-1"></i> Mata Kuliah: Basis Data
+          </span>
+          <div class="d-none sm-d-flex align-items-center gap-2">
+            <i class="bi bi-person-circle fs-5 text-secondary"></i>
+            <span class="small fw-semibold" id="topbarUserName">Mahasiswa</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="p-4 flex-grow-1">
+        <!-- Tab: Overview -->
+        <section id="tab-overview" class="tab-section">
+          <div class="alert alert-info border-0 shadow-sm d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
+            <div>
+              <i class="bi bi-info-circle-fill me-2"></i>
+              <strong>Mode Belajar Lokal:</strong> Ini adalah salinan antarmuka KUISKU lengkap dengan kuis & latihan SQL Basis Data interaktif.
+            </div>
+            <div class="d-flex gap-2 flex-wrap">
+              <a href="learn.html" class="btn btn-sm btn-success fw-semibold">
+                <i class="bi bi-trophy me-1"></i> Belajar Ala Duolingo
+              </a>
+              <button type="button" class="btn btn-sm btn-outline-primary fw-semibold" id="goToMaterialsBtn">
+                <i class="bi bi-book me-1"></i> Baca Materi Dulu
+              </button>
+              <a href="exam.html?id=kuis-sql-dml-query" class="btn btn-sm btn-primary fw-semibold">
+                Mulai Kuis SQL <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Stats -->
+          <div class="row g-3 mb-4">
+            <div class="col-sm-6 col-xl-3">
+              <div class="stat-card p-3">
+                <div class="text-muted small mb-1">Total Kuis Tersedia</div>
+                <div class="h3 fw-bold mb-0 text-primary" id="statTotalQuizzes">3</div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+              <div class="stat-card p-3">
+                <div class="text-muted small mb-1">Kuis Selesai</div>
+                <div class="h3 fw-bold mb-0 text-success" id="statCompleted">0</div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+              <div class="stat-card p-3">
+                <div class="text-muted small mb-1">Rata-rata Nilai</div>
+                <div class="h3 fw-bold mb-0" id="statAvgScore">-</div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+              <div class="stat-card p-3">
+                <div class="text-muted small mb-1">Status Semester</div>
+                <div class="h3 fw-bold mb-0 text-info">Aktif</div>
+              </div>
+            </div>
+          </div>
+
+          <h2 class="h6 fw-bold text-uppercase text-muted mb-3">Kuis Basis Data Tersedia</h2>
+          <div class="row g-3" id="overviewQuizList"></div>
+        </section>
+
+        <!-- Tab: Materi Belajar -->
+        <section id="tab-materials" class="tab-section d-none">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <div>
+              <h2 class="h5 fw-bold mb-1">Materi Belajar Basis Data</h2>
+              <p class="text-muted small mb-0">Pelajari ringkasan konsep & sintaks SQL di bawah ini sebelum mengerjakan kuis.</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary fw-semibold" id="goToQuizzesFromMatBtn">
+              Lanjut ke Daftar Kuis <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </div>
+          <div class="d-flex flex-column gap-4" id="materialsContainer"></div>
+        </section>
+
+        <!-- Tab: Daftar Kuis -->
+        <section id="tab-quizzes" class="tab-section d-none">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h5 fw-bold mb-0">Daftar Kuis & Evaluasi</h2>
+          </div>
+          <div class="row g-3" id="fullQuizList"></div>
+        </section>
+
+        <!-- Tab: Latihan SQL -->
+        <section id="tab-sql-sandbox" class="tab-section d-none">
+          <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+              <h2 class="h5 fw-bold mb-1">Editor Latihan Query SQL</h2>
+              <p class="text-muted small mb-3">
+                Latih penulisan sintaks SQL (SELECT, JOIN, GROUP BY, HAVING, ORDER BY) dengan gaya editor kode KUISKU.
+              </p>
+              <div class="mb-3">
+                <label for="sandboxSql" class="form-label fw-semibold">Query SQL</label>
+                <textarea id="sandboxSql" class="form-control code-editor" rows="7">SELECT m.nim, m.nama, p.nama_prodi
+FROM mahasiswa m
+INNER JOIN prodi p ON m.kode_prodi = p.kode_prodi
+WHERE m.ipk >= 3.50
+ORDER BY m.ipk DESC;</textarea>
+              </div>
+              <div class="d-flex gap-2 flex-wrap">
+                <button type="button" class="btn btn-primary fw-semibold" id="checkSyntaxBtn">
+                  <i class="bi bi-play-fill me-1"></i> Cek Struktur Query
+                </button>
+                <button type="button" class="btn btn-outline-secondary" id="resetSandboxBtn">
+                  Reset Contoh
+                </button>
+              </div>
+              <div id="sandboxOutput" class="mt-3"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab: Riwayat Nilai -->
+        <section id="tab-history" class="tab-section d-none">
+          <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h5 fw-bold mb-0">Riwayat Pengerjaan Kuis</h2>
+                <button class="btn btn-sm btn-outline-danger" id="clearHistoryBtn">Hapus Riwayat</button>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                  <thead class="table-light">
+                    <tr>
+                      <th>Kuis</th>
+                      <th>Tanggal</th>
+                      <th>Benar</th>
+                      <th>Nilai</th>
+                      <th>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="historyTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/materials.js"></script>
+  <script src="assets/js/quizzes.js"></script>
+  <script>
+    (function () {
+      const user = JSON.parse(localStorage.getItem('kuisku_user') || '{}');
+      const displayName = user.name || 'Mahasiswa';
+      document.getElementById('sidebarUserName').textContent = displayName;
+      document.getElementById('topbarUserName').textContent = displayName;
+
+      const quizzes = window.KUISKU_QUIZZES || [];
+      const history = JSON.parse(localStorage.getItem('kuisku_history') || '[]');
+
+      document.getElementById('statTotalQuizzes').textContent = quizzes.length;
+      document.getElementById('statCompleted').textContent = history.length;
+      if (history.length > 0) {
+        const avg = Math.round(history.reduce((sum, item) => sum + item.score, 0) / history.length);
+        document.getElementById('statAvgScore').textContent = avg;
+      }
+
+      function renderQuizCards(containerId) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = quizzes.map(q => `
+          <div class="col-md-6 col-xl-4">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body d-flex flex-column p-4">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <span class="badge bg-primary bg-opacity-10 text-primary">${q.badge}</span>
+                  <small class="text-muted"><i class="bi bi-clock me-1"></i>${q.durationMinutes} mnt</small>
+                </div>
+                <h3 class="h6 fw-bold mb-2">${q.title}</h3>
+                <p class="text-muted small flex-grow-1 mb-3">${q.description}</p>
+                <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                  <small class="text-muted">${q.questions.length} Soal</small>
+                  <a href="exam.html?id=${encodeURIComponent(q.id)}" class="btn btn-sm btn-primary fw-semibold">
+                    Kerjakan <i class="bi bi-arrow-right ms-1"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      renderQuizCards('overviewQuizList');
+      renderQuizCards('fullQuizList');
+
+      function renderHistory() {
+        const tbody = document.getElementById('historyTableBody');
+        if (history.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted py-4">Belum ada riwayat pengerjaan kuis.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = history.slice().reverse().map(item => `
+          <tr>
+            <td class="fw-semibold">${item.title}</td>
+            <td class="small text-muted">${new Date(item.finishedAt).toLocaleString('id-ID')}</td>
+            <td>${item.correct} / ${item.total}</td>
+            <td><span class="badge ${item.score >= 70 ? 'bg-success' : 'bg-warning text-dark'}">${item.score}</span></td>
+            <td><a href="exam.html?id=${encodeURIComponent(item.quizId)}" class="btn btn-sm btn-outline-primary">Ulangi</a></td>
+          </tr>
+        `).join('');
+      }
+      renderHistory();
+
+      // Sidebar navigation
+      const navLinks = document.querySelectorAll('.kuisku-sidebar .nav-link[data-tab]');
+      const sections = document.querySelectorAll('.tab-section');
+      const titles = {
+        overview: 'Dashboard Pembelajaran',
+        materials: 'Materi Belajar Basis Data',
+        quizzes: 'Daftar Kuis & Evaluasi',
+        'sql-sandbox': 'Latihan SQL',
+        history: 'Riwayat Nilai'
+      };
+
+      function switchTab(target) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const activeLink = document.querySelector(`.kuisku-sidebar .nav-link[data-tab="${target}"]`);
+        if (activeLink) activeLink.classList.add('active');
+        sections.forEach(sec => sec.classList.add('d-none'));
+        document.getElementById('tab-' + target).classList.remove('d-none');
+        document.getElementById('pageTitle').textContent = titles[target] || 'Dashboard';
+        document.getElementById('sidebar').classList.remove('show-mobile');
+      }
+
+      navLinks.forEach(link => {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          switchTab(this.dataset.tab);
+        });
+      });
+
+      document.getElementById('goToMaterialsBtn').addEventListener('click', () => switchTab('materials'));
+      document.getElementById('goToQuizzesFromMatBtn').addEventListener('click', () => switchTab('quizzes'));
+
+      const materials = window.KUISKU_MATERIALS || [];
+      document.getElementById('materialsContainer').innerHTML = materials.map(m => `
+        <div class="card border-0 shadow-sm">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+              <h3 class="h5 fw-bold mb-0">${m.title}</h3>
+              <span class="badge bg-primary bg-opacity-10 text-primary">${m.badge}</span>
+            </div>
+            <p class="text-muted small mb-3">${m.summary}</p>
+            ${m.sections.map(sec => `
+              <div class="mb-3">
+                <h4 class="h6 fw-bold text-dark mb-2">${sec.heading}</h4>
+                <ul class="mb-0 ps-3 d-flex flex-column gap-1 small">
+                  ${sec.points.map(p => `<li>${p}</li>`).join('')}
+                </ul>
+              </div>
+            `).join('')}
+            ${m.codeExample ? `
+              <div class="mb-3">
+                <div class="small fw-semibold text-muted mb-1">Contoh Sintaks:</div>
+                <pre class="code-editor mb-0" style="min-height: auto; white-space: pre-wrap;">${m.codeExample}</pre>
+              </div>
+            ` : ''}
+            <div class="alert alert-warning border-0 small mb-0">
+              <i class="bi bi-lightbulb-fill me-1"></i> <strong>Tips Cepat:</strong> ${m.tip}
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('mobileMenuBtn').addEventListener('click', function () {
+        document.getElementById('sidebar').classList.toggle('show-mobile');
+      });
+
+      document.getElementById('logoutBtn').addEventListener('click', function (e) {
+        e.preventDefault();
+        localStorage.removeItem('kuisku_user');
+        window.location.href = 'login.html';
+      });
+
+      document.getElementById('clearHistoryBtn').addEventListener('click', function () {
+        localStorage.removeItem('kuisku_history');
+        history.length = 0;
+        document.getElementById('statCompleted').textContent = '0';
+        document.getElementById('statAvgScore').textContent = '-';
+        renderHistory();
+      });
+
+      // SQL Sandbox check
+      document.getElementById('checkSyntaxBtn').addEventListener('click', function () {
+        const sql = document.getElementById('sandboxSql').value.trim();
+        const lower = sql.toLowerCase();
+        const out = document.getElementById('sandboxOutput');
+        if (!sql) {
+          out.innerHTML = '<div class="alert alert-warning mb-0">Silakan tulis query SQL terlebih dahulu.</div>';
+          return;
+        }
+        const hasMainClause = /^(select|insert|update|delete|create|alter|drop)\b/.test(lower);
+        const endsWithSemicolon = sql.endsWith(';');
+        if (hasMainClause) {
+          out.innerHTML = `<div class="alert alert-success mb-0">
+            <strong>Struktur dasar SQL valid.</strong>
+            ${endsWithSemicolon ? 'Diakhiri dengan titik koma (;).' : 'Tips: biasakan mengakhiri query SQL dengan tanda titik koma (;).'}
+          </div>`;
+        } else {
+          out.innerHTML = '<div class="alert alert-danger mb-0">Query harus diawali perintah SQL seperti SELECT, INSERT, UPDATE, DELETE, atau CREATE.</div>';
+        }
+      });
+
+      document.getElementById('resetSandboxBtn').addEventListener('click', function () {
+        document.getElementById('sandboxSql').value =
+`SELECT m.nim, m.nama, p.nama_prodi
+FROM mahasiswa m
+INNER JOIN prodi p ON m.kode_prodi = p.kode_prodi
+WHERE m.ipk >= 3.50
+ORDER BY m.ipk DESC;`;
+        document.getElementById('sandboxOutput').innerHTML = '';
+      });
+    })();
+  </script>
+</body>
+</html>
