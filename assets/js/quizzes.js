@@ -45,6 +45,24 @@ window.KUISKU_QUIZZES = [
         sampleAnswer: "SELECT * FROM mahasiswa WHERE prodi = 'Informatika' AND ipk >= 3.00 AND semester = 2;",
         requiredTokens: ["select", "*", "from", "mahasiswa", "where", "prodi", "'informatika'", "and", "ipk", ">=", "3", "semester", "2"],
         explanation: "Latihan Praktikum 5b: gabungkan seluruh syarat dengan operator AND."
+      },
+      {
+        id: 5,
+        type: "sql",
+        text: "Latihan Dosen 5d: Tampilkan mahasiswa <code>semester = 2</code> atau <code>semester = 4</code> yang memiliki <code>ipk > 3.00</code> (gunakan tanda kurung pada OR).",
+        placeholder: "SELECT * FROM mahasiswa WHERE (...)",
+        sampleAnswer: "SELECT * FROM mahasiswa WHERE (semester = 2 OR semester = 4) AND ipk > 3.00;",
+        requiredTokens: ["select", "*", "from", "mahasiswa", "where", "(", "semester = 2", "or", "semester = 4", ")", "and", "ipk > 3"],
+        explanation: "Karena AND lebih kuat dari OR, kondisi (semester = 2 OR semester = 4) wajib dibungkus tanda kurung."
+      },
+      {
+        id: 6,
+        type: "sql",
+        text: "Latihan Dosen 5d: Tampilkan mahasiswa yang berada di <code>semester = 4</code> atau <code>6</code>, tetapi bukan dari prodi <code>'Manajemen'</code>.",
+        placeholder: "SELECT * FROM mahasiswa WHERE (...)",
+        sampleAnswer: "SELECT * FROM mahasiswa WHERE (semester = 4 OR semester = 6) AND prodi <> 'Manajemen';",
+        requiredTokens: ["select", "*", "from", "mahasiswa", "where", "(", "semester = 4", "or", "semester = 6", ")", "and", "prodi", "'manajemen'"],
+        explanation: "Gunakan (semester = 4 OR semester = 6) AND prodi <> 'Manajemen' (atau != 'Manajemen')."
       }
     ]
   },
@@ -94,6 +112,24 @@ window.KUISKU_QUIZZES = [
         sampleAnswer: "SELECT * FROM mahasiswa WHERE ipk BETWEEN 3.20 AND 3.80;",
         requiredTokens: ["select", "*", "from", "mahasiswa", "where", "ipk", "between", "3.2", "and", "3.8"],
         explanation: "Latihan Praktikum 5c: WHERE ipk BETWEEN 3.20 AND 3.80;"
+      },
+      {
+        id: 5,
+        type: "sql",
+        text: "Latihan Dosen 5c: Tampilkan mahasiswa yang namanya <strong>diakhiri huruf a</strong> menggunakan <code>LIKE</code>.",
+        placeholder: "SELECT * FROM mahasiswa WHERE ...",
+        sampleAnswer: "SELECT * FROM mahasiswa WHERE nama LIKE '%a';",
+        requiredTokens: ["select", "*", "from", "mahasiswa", "where", "nama", "like", "'%a'"],
+        explanation: "Wildcard % di depan ('%a') mencari teks yang diakhiri huruf a."
+      },
+      {
+        id: 6,
+        type: "sql",
+        text: "Latihan Dosen 5c: Tampilkan mahasiswa dari prodi <code>'Informatika'</code> dan <code>'Manajemen'</code> menggunakan operator <code>IN</code>.",
+        placeholder: "SELECT * FROM mahasiswa WHERE ...",
+        sampleAnswer: "SELECT * FROM mahasiswa WHERE prodi IN ('Informatika', 'Manajemen');",
+        requiredTokens: ["select", "*", "from", "mahasiswa", "where", "prodi", "in", "'informatika'", "'manajemen'"],
+        explanation: "Gunakan WHERE prodi IN ('Informatika', 'Manajemen');"
       }
     ]
   },
@@ -148,6 +184,24 @@ window.KUISKU_QUIZZES = [
         sampleAnswer: "SELECT AVG(total_harga) AS rata_rata FROM transaksi WHERE total_harga > 1000000;",
         requiredTokens: ["select", "avg(", "total_harga", "from", "transaksi", "where", "total_harga", ">", "1000000"],
         explanation: "Gunakan AVG(total_harga) dengan WHERE total_harga > 1000000."
+      },
+      {
+        id: 5,
+        type: "sql",
+        text: "Latihan Dosen 7.1: Hitung <strong>total seluruh barang yang terjual</strong> menggunakan <code>SUM()</code> pada kolom <code>jumlah</code> di tabel <code>transaksi</code>.",
+        placeholder: "SELECT SUM(jumlah) ...",
+        sampleAnswer: "SELECT SUM(jumlah) AS total_barang FROM transaksi;",
+        requiredTokens: ["select", "sum(", "jumlah", "from", "transaksi"],
+        explanation: "Gunakan SUM(jumlah) untuk menjumlahkan kolom jumlah barang terjual."
+      },
+      {
+        id: 6,
+        type: "sql",
+        text: "Latihan Dosen 7.1: Hitung <strong>jumlah produk berbeda</strong> yang pernah ditransaksikan menggunakan <code>COUNT(DISTINCT id_produk)</code>.",
+        placeholder: "SELECT COUNT(DISTINCT id_produk) ...",
+        sampleAnswer: "SELECT COUNT(DISTINCT id_produk) AS produk_berbeda FROM transaksi;",
+        requiredTokens: ["select", "count(", "distinct", "id_produk", "from", "transaksi"],
+        explanation: "COUNT(DISTINCT id_produk) menghitung berapa jenis produk berbeda di tabel transaksi."
       }
     ]
   },
@@ -202,6 +256,24 @@ window.KUISKU_QUIZZES = [
         sampleAnswer: "SELECT id_produk, SUM(total_harga) AS total_penjualan FROM transaksi GROUP BY id_produk HAVING SUM(total_harga) > 1000000 ORDER BY total_penjualan DESC;",
         requiredTokens: ["select", "id_produk", "sum(", "total_harga", "from", "transaksi", "group by", "id_produk", "having", "1000000", "order by", "desc"],
         explanation: "Contoh query Praktikum 7: GROUP BY -> HAVING SUM(total_harga) > 1000000 -> ORDER BY total_penjualan DESC;"
+      },
+      {
+        id: 5,
+        type: "sql",
+        text: "Latihan Dosen 7.2: Tampilkan total penjualan (<code>SUM(total_harga)</code>) berdasarkan <code>tanggal</code> transaksi.",
+        placeholder: "SELECT tanggal, SUM(total_harga) ...",
+        sampleAnswer: "SELECT tanggal, SUM(total_harga) AS total_penjualan FROM transaksi GROUP BY tanggal;",
+        requiredTokens: ["select", "tanggal", "sum(", "total_harga", "from", "transaksi", "group by", "tanggal"],
+        explanation: "Gunakan GROUP BY tanggal untuk mengelompokkan penjualan per hari."
+      },
+      {
+        id: 6,
+        type: "sql",
+        text: "Contoh Dosen 7.6: Tampilkan <code>id_produk</code> yang total penjualannya lebih dari <code>1000000</code> <strong>DAN</strong> jumlah transaksinya lebih dari <code>2</code>.",
+        placeholder: "SELECT id_produk ... HAVING ...",
+        sampleAnswer: "SELECT id_produk, COUNT(*) AS jumlah_transaksi, SUM(total_harga) AS total_penjualan FROM transaksi GROUP BY id_produk HAVING SUM(total_harga) > 1000000 AND COUNT(*) > 2;",
+        requiredTokens: ["select", "id_produk", "from", "transaksi", "group by", "id_produk", "having", "sum(", "1000000", "and", "count(", "2"],
+        explanation: "HAVING mendukung operator AND dan OR untuk menggabungkan beberapa syarat agregat."
       }
     ]
   },
@@ -256,6 +328,15 @@ window.KUISKU_QUIZZES = [
         sampleAnswer: "SELECT produk.nama_produk, SUM(transaksi.total_harga) AS total_penjualan FROM transaksi JOIN produk ON transaksi.id_produk = produk.id_produk GROUP BY produk.id_produk, produk.nama_produk HAVING SUM(transaksi.total_harga) > 2000000;",
         requiredTokens: ["select", "nama_produk", "sum(", "total_harga", "from", "transaksi", "join", "produk", "on", "id_produk", "group by", "having", "2000000"],
         explanation: "Contoh Praktikum 7 bagian 8: tambahkan HAVING SUM(transaksi.total_harga) > 2000000;"
+      },
+      {
+        id: 5,
+        type: "sql",
+        text: "Latihan Dosen 7.4: Tampilkan <code>kategori.nama_kategori</code> dan total penjualan (<code>SUM(transaksi.total_harga)</code>) untuk setiap kategori (JOIN 3 tabel: <code>transaksi</code> -> <code>produk</code> -> <code>kategori</code>).",
+        placeholder: "SELECT kategori.nama_kategori, SUM(...) ...",
+        sampleAnswer: "SELECT kategori.nama_kategori, SUM(transaksi.total_harga) AS total_penjualan FROM transaksi JOIN produk ON transaksi.id_produk = produk.id_produk JOIN kategori ON produk.id_kategori = kategori.id_kategori GROUP BY kategori.id_kategori, kategori.nama_kategori;",
+        requiredTokens: ["select", "nama_kategori", "sum(", "total_harga", "from", "transaksi", "join", "produk", "join", "kategori", "group by"],
+        explanation: "Hubungkan transaksi -> produk (via id_produk) lalu produk -> kategori (via id_kategori), lalu GROUP BY kategori."
       }
     ]
   }
