@@ -1,266 +1,261 @@
 window.KUISKU_QUIZZES = [
   {
-    id: "kuis-sql-dasar",
-    title: "Kuis 1: SQL Dasar (SELECT, WHERE & ORDER BY)",
+    id: "kuis-p5-where-dasar",
+    title: "Kuis 1 (Praktikum 5): WHERE, Perbandingan & Logika",
     course: "Basis Data",
     durationMinutes: 15,
-    badge: "SQL Dasar",
-    description: "Latihan dasar pengambilan data dengan SELECT, penyaringan baris WHERE, DISTINCT, LIKE, dan pengurutan ORDER BY.",
+    badge: "Praktikum 5",
+    description: "Latihan soal Praktikum 5 pada tabel mahasiswa(nim, nama, prodi, semester, ipk) dengan operator perbandingan dan AND/OR/NOT.",
     questions: [
       {
         id: 1,
         type: "mcq",
-        text: "Perintah SQL untuk menampilkan kolom <code>kota</code> dari tabel <code>pelanggan</code> tanpa menampilkan nama kota yang duplikat adalah...",
-        options: [
-          "SELECT UNIQUE kota FROM pelanggan;",
-          "SELECT DISTINCT kota FROM pelanggan;",
-          "SELECT ONLY kota FROM pelanggan;",
-          "SELECT GROUP kota FROM pelanggan;"
-        ],
+        text: "Pada SQL, operator logika yang memiliki prioritas eksekusi lebih tinggi daripada <code>OR</code> sehingga perlu tanda kurung saat digabung adalah...",
+        options: ["NOT", "AND", "LIKE", "IN"],
         answer: 1,
-        explanation: "SELECT DISTINCT digunakan untuk menghilangkan baris duplikat pada hasil query."
+        explanation: "Sesuai catatan Praktikum 5: operator AND memiliki prioritas lebih tinggi daripada OR."
       },
       {
         id: 2,
         type: "mcq",
-        text: "Kata kunci untuk mengurutkan hasil query dari nilai terbesar ke terkecil (misalnya IPK tertinggi ke terendah) adalah...",
+        text: "Query yang tepat untuk menampilkan mahasiswa yang TIDAK berada pada <code>semester = 2</code> adalah...",
         options: [
-          "ORDER BY ipk ASC",
-          "ORDER BY ipk DESC",
-          "GROUP BY ipk DESC",
-          "WHERE ipk MAX"
-        ],
-        answer: 1,
-        explanation: "DESC (Descending) mengurutkan dari nilai terbesar ke terkecil."
-      },
-      {
-        id: 3,
-        type: "sql",
-        text: "Tuliskan query SQL untuk menampilkan semua kolom dari tabel <code>mahasiswa</code> yang berasal dari prodi <code>'TI'</code>.",
-        placeholder: "SELECT * FROM ...",
-        sampleAnswer: "SELECT * FROM mahasiswa WHERE prodi = 'TI';",
-        requiredTokens: ["select", "*", "from", "mahasiswa", "where", "prodi", "'ti'"],
-        explanation: "Gunakan SELECT * FROM mahasiswa WHERE prodi = 'TI';"
-      },
-      {
-        id: 4,
-        type: "sql",
-        text: "Tuliskan query SQL untuk menampilkan <code>nama</code> dan <code>ipk</code> dari tabel <code>mahasiswa</code> yang memiliki <code>ipk >= 3.50</code>, diurutkan dari IPK tertinggi.",
-        placeholder: "SELECT nama, ipk FROM ...",
-        sampleAnswer: "SELECT nama, ipk FROM mahasiswa WHERE ipk >= 3.50 ORDER BY ipk DESC;",
-        requiredTokens: ["select", "nama", "ipk", "from", "mahasiswa", "where", "3.5", "order by", "desc"],
-        explanation: "Gunakan WHERE ipk >= 3.50 dan ORDER BY ipk DESC."
-      }
-    ]
-  },
-  {
-    id: "kuis-sql-dml-query",
-    title: "Kuis 2: Query SQL (SELECT, JOIN & Agregasi)",
-    course: "Basis Data",
-    durationMinutes: 25,
-    badge: "SQL Praktikum",
-    description: "Latihan penulisan dan pemahaman perintah SELECT, WHERE, JOIN, GROUP BY, dan HAVING pada sistem basis data relasional.",
-    questions: [
-      {
-        id: 1,
-        type: "mcq",
-        text: "Klausa SQL yang digunakan untuk menyaring hasil pengelompokan setelah fungsi agregat (seperti COUNT, SUM, AVG) dijalankan adalah...",
-        options: [
-          "WHERE",
-          "ORDER BY",
-          "HAVING",
-          "DISTINCT"
-        ],
-        answer: 2,
-        explanation: "WHERE menyaring baris sebelum pengelompokan, sedangkan HAVING menyaring grup setelah GROUP BY dan fungsi agregat."
-      },
-      {
-        id: 2,
-        type: "mcq",
-        text: "Jenis JOIN yang mengembalikan seluruh baris dari tabel kiri dan hanya baris yang cocok dari tabel kanan (bernilai NULL jika tidak cocok) adalah...",
-        options: [
-          "INNER JOIN",
-          "LEFT JOIN",
-          "RIGHT JOIN",
-          "CROSS JOIN"
-        ],
-        answer: 1,
-        explanation: "LEFT JOIN mempertahankan semua baris dari tabel kiri meskipun tidak ada pasangan yang cocok di tabel kanan."
-      },
-      {
-        id: 3,
-        type: "sql",
-        text: "Tuliskan query SQL untuk menampilkan kolom <code>nama</code> dan <code>ipk</code> dari tabel <code>mahasiswa</code> yang memiliki <code>ipk</code> lebih besar atau sama dengan <code>3.50</code>, diurutkan dari IPK tertinggi.",
-        placeholder: "SELECT ...",
-        sampleAnswer: "SELECT nama, ipk FROM mahasiswa WHERE ipk >= 3.50 ORDER BY ipk DESC;",
-        requiredTokens: ["select", "nama", "ipk", "from", "mahasiswa", "where", "3.5", "order by", "desc"],
-        explanation: "Gunakan SELECT nama, ipk FROM mahasiswa WHERE ipk >= 3.50 ORDER BY ipk DESC;"
-      },
-      {
-        id: 4,
-        type: "sql",
-        text: "Tuliskan query SQL untuk menghitung jumlah mahasiswa pada setiap <code>prodi</code> dari tabel <code>mahasiswa</code> (gunakan GROUP BY).",
-        placeholder: "SELECT prodi, COUNT(*) ...",
-        sampleAnswer: "SELECT prodi, COUNT(*) AS jumlah FROM mahasiswa GROUP BY prodi;",
-        requiredTokens: ["select", "prodi", "count(", "from", "mahasiswa", "group by", "prodi"],
-        explanation: "Gunakan fungsi agregat COUNT(*) bersama GROUP BY prodi."
-      }
-    ]
-  },
-  {
-    id: "kuis-toko-online",
-    title: "Kuis 3: Studi Kasus Toko Online",
-    course: "Basis Data",
-    durationMinutes: 20,
-    badge: "Use Case E-Commerce",
-    description: "Latihan query pada tabel produk, pelanggan, dan pesanan (WHERE, IN, ORDER BY, SUM, AVG, GROUP BY).",
-    questions: [
-      {
-        id: 1,
-        type: "mcq",
-        text: "Operator SQL untuk mencari produk yang harganya antara <code>50000</code> sampai <code>150000</code> adalah...",
-        options: [
-          "WHERE harga IN (50000, 150000)",
-          "WHERE harga BETWEEN 50000 AND 150000",
-          "WHERE harga LIKE 50000-150000",
-          "HAVING harga = 50000"
-        ],
-        answer: 1,
-        explanation: "BETWEEN nilai_awal AND nilai_akhir menyaring rentang nilai secara inklusif."
-      },
-      {
-        id: 2,
-        type: "mcq",
-        text: "Operator SQL untuk mencari pelanggan yang berasal dari <code>'Jakarta'</code> atau <code>'Bandung'</code> secara ringkas adalah...",
-        options: [
-          "WHERE kota IN ('Jakarta', 'Bandung')",
-          "WHERE kota BETWEEN 'Jakarta' AND 'Bandung'",
-          "WHERE kota = 'Jakarta' AND 'Bandung'",
-          "HAVING kota = 'Jakarta'"
+          "SELECT * FROM mahasiswa WHERE NOT semester = 2;",
+          "SELECT * FROM mahasiswa WHERE semester != '2';",
+          "SELECT * FROM mahasiswa HAVING semester <> 2;",
+          "SELECT * FROM mahasiswa WHERE semester IS NOT 2;"
         ],
         answer: 0,
-        explanation: "IN ('Jakarta', 'Bandung') mengecek kecocokan dengan salah satu nilai di dalam daftar."
+        explanation: "WHERE NOT semester = 2 (atau WHERE semester <> 2) membalikkan kondisi semester = 2."
       },
       {
         id: 3,
         type: "sql",
-        text: "Tuliskan query SQL untuk menampilkan <code>nama_produk</code> dan <code>harga</code> dari tabel <code>produk</code> yang stoknya habis (<code>stok = 0</code>), diurutkan dari harga termurah.",
-        placeholder: "SELECT nama_produk, harga FROM ...",
-        sampleAnswer: "SELECT nama_produk, harga FROM produk WHERE stok = 0 ORDER BY harga ASC;",
-        requiredTokens: ["select", "nama_produk", "harga", "from", "produk", "where", "stok", "0", "order by", "harga"],
-        explanation: "Gunakan WHERE stok = 0 lalu ORDER BY harga ASC."
+        text: "Tuliskan query untuk menampilkan semua kolom dari tabel <code>mahasiswa</code> yang memiliki <code>ipk</code> lebih dari <code>3.20</code>.",
+        placeholder: "SELECT * FROM mahasiswa ...",
+        sampleAnswer: "SELECT * FROM mahasiswa WHERE ipk > 3.20;",
+        requiredTokens: ["select", "*", "from", "mahasiswa", "where", "ipk", ">", "3.2"],
+        explanation: "Latihan Praktikum 5a: SELECT * FROM mahasiswa WHERE ipk > 3.20;"
       },
       {
         id: 4,
         type: "sql",
-        text: "Tuliskan query SQL untuk menghitung rata-rata <code>harga</code> produk per <code>kategori</code> pada tabel <code>produk</code>.",
-        placeholder: "SELECT kategori, AVG(harga) ...",
-        sampleAnswer: "SELECT kategori, AVG(harga) AS rata_harga FROM produk GROUP BY kategori;",
-        requiredTokens: ["select", "kategori", "avg(", "harga", "from", "produk", "group by", "kategori"],
-        explanation: "Gunakan AVG(harga) dan GROUP BY kategori."
+        text: "Tuliskan query untuk menampilkan <code>mahasiswa</code> dari prodi <code>'Informatika'</code> dengan <code>ipk >= 3.00</code> dan <code>semester = 2</code>.",
+        placeholder: "SELECT * FROM mahasiswa WHERE ...",
+        sampleAnswer: "SELECT * FROM mahasiswa WHERE prodi = 'Informatika' AND ipk >= 3.00 AND semester = 2;",
+        requiredTokens: ["select", "*", "from", "mahasiswa", "where", "prodi", "'informatika'", "and", "ipk", ">=", "3", "semester", "2"],
+        explanation: "Latihan Praktikum 5b: gabungkan seluruh syarat dengan operator AND."
       }
     ]
   },
   {
-    id: "kuis-perpustakaan-klinik",
-    title: "Kuis 4: Studi Kasus Perpustakaan & Klinik",
+    id: "kuis-p5-like-in-between",
+    title: "Kuis 2 (Praktikum 5): LIKE, IN, BETWEEN & IS NULL",
+    course: "Basis Data",
+    durationMinutes: 15,
+    badge: "Praktikum 5",
+    description: "Latihan pencarian pola karakter (% dan _), operator IN, BETWEEN, IS NULL, serta kombinasi WHERE.",
+    questions: [
+      {
+        id: 1,
+        type: "mcq",
+        text: "Pada operator <code>LIKE</code>, karakter wildcard yang mewakili <strong>tepat satu karakter</strong> (contoh: <code>'A__'</code> untuk nama 3 huruf diawali A) adalah...",
+        options: ["%", "*", "_", "?"],
+        answer: 2,
+        explanation: "Wildcard _ mewakili tepat satu karakter, sedangkan % mewakili nol, satu, atau banyak karakter."
+      },
+      {
+        id: 2,
+        type: "mcq",
+        text: "Query untuk menampilkan mahasiswa yang belum memiliki nilai <code>ipk</code> (bernilai NULL) adalah...",
+        options: [
+          "SELECT * FROM mahasiswa WHERE ipk = NULL;",
+          "SELECT * FROM mahasiswa WHERE ipk IS NULL;",
+          "SELECT * FROM mahasiswa WHERE ipk == 0;",
+          "SELECT * FROM mahasiswa WHERE NOT ipk;"
+        ],
+        answer: 1,
+        explanation: "Gunakan IS NULL (atau IS NOT NULL) untuk memeriksa nilai NULL."
+      },
+      {
+        id: 3,
+        type: "sql",
+        text: "Tuliskan query untuk menampilkan <code>mahasiswa</code> yang namanya mengandung huruf <code>a</code> menggunakan <code>LIKE</code>.",
+        placeholder: "SELECT * FROM mahasiswa WHERE ...",
+        sampleAnswer: "SELECT * FROM mahasiswa WHERE nama LIKE '%a%';",
+        requiredTokens: ["select", "*", "from", "mahasiswa", "where", "nama", "like", "'%a%'"],
+        explanation: "Percobaan Praktikum 5: WHERE nama LIKE '%a%';"
+      },
+      {
+        id: 4,
+        type: "sql",
+        text: "Tuliskan query untuk menampilkan <code>mahasiswa</code> dengan <code>ipk</code> antara <code>3.20</code> sampai <code>3.80</code> menggunakan <code>BETWEEN</code>.",
+        placeholder: "SELECT * FROM mahasiswa WHERE ...",
+        sampleAnswer: "SELECT * FROM mahasiswa WHERE ipk BETWEEN 3.20 AND 3.80;",
+        requiredTokens: ["select", "*", "from", "mahasiswa", "where", "ipk", "between", "3.2", "and", "3.8"],
+        explanation: "Latihan Praktikum 5c: WHERE ipk BETWEEN 3.20 AND 3.80;"
+      }
+    ]
+  },
+  {
+    id: "kuis-p7-aggregate",
+    title: "Kuis 3 (Praktikum 7): Aggregate Function (SUM, AVG, COUNT)",
+    course: "Basis Data",
+    durationMinutes: 15,
+    badge: "Praktikum 7",
+    description: "Latihan soal Praktikum 7 pada database db_penjualan (tabel transaksi) menggunakan SUM, AVG, COUNT, dan COUNT(DISTINCT).",
+    questions: [
+      {
+        id: 1,
+        type: "mcq",
+        text: "Fungsi agregat yang digunakan untuk menghitung <strong>jumlah produk berbeda</strong> (unik dan tidak NULL) pada tabel <code>transaksi</code> adalah...",
+        options: [
+          "COUNT(*)",
+          "COUNT(id_produk)",
+          "COUNT(DISTINCT id_produk)",
+          "SUM(id_produk)"
+        ],
+        answer: 2,
+        explanation: "Sesuai tabel 4.3 Praktikum 7: COUNT(DISTINCT kolom) menghitung jumlah nilai unik yang tidak NULL."
+      },
+      {
+        id: 2,
+        type: "mcq",
+        text: "Perbedaan utama antara <code>COUNT(*)</code> dan <code>SUM(total_harga)</code> adalah...",
+        options: [
+          "COUNT(*) menghitung jumlah baris, sedangkan SUM() menjumlahkan nilai numerik",
+          "COUNT(*) hanya untuk angka, SUM() untuk teks",
+          "Keduanya menghasilkan angka yang selalu sama",
+          "SUM() tidak bisa dipakai bersama WHERE"
+        ],
+        answer: 0,
+        explanation: "COUNT() menghitung banyaknya baris, sedangkan SUM() menjumlahkan nilai numeriknya."
+      },
+      {
+        id: 3,
+        type: "sql",
+        text: "Tuliskan query untuk menghitung total seluruh penjualan pada kolom <code>total_harga</code> dari tabel <code>transaksi</code> dengan nama alias <code>total_pendapatan</code>.",
+        placeholder: "SELECT SUM(total_harga) AS ...",
+        sampleAnswer: "SELECT SUM(total_harga) AS total_pendapatan FROM transaksi;",
+        requiredTokens: ["select", "sum(", "total_harga", "as", "total_pendapatan", "from", "transaksi"],
+        explanation: "Latihan Praktikum 7: SELECT SUM(total_harga) AS total_pendapatan FROM transaksi;"
+      },
+      {
+        id: 4,
+        type: "sql",
+        text: "Tuliskan query untuk menghitung rata-rata <code>total_harga</code> transaksi yang nilainya di atas <code>1000000</code>.",
+        placeholder: "SELECT AVG(total_harga) ...",
+        sampleAnswer: "SELECT AVG(total_harga) AS rata_rata FROM transaksi WHERE total_harga > 1000000;",
+        requiredTokens: ["select", "avg(", "total_harga", "from", "transaksi", "where", "total_harga", ">", "1000000"],
+        explanation: "Gunakan AVG(total_harga) dengan WHERE total_harga > 1000000."
+      }
+    ]
+  },
+  {
+    id: "kuis-p7-groupby-having",
+    title: "Kuis 4 (Praktikum 7): GROUP BY, HAVING & ORDER BY",
     course: "Basis Data",
     durationMinutes: 20,
-    badge: "Use Case JOIN & Filter",
-    description: "Evaluasi penggunaan LIKE, BETWEEN, DISTINCT, LEFT JOIN, serta HAVING pada kasus perpustakaan dan klinik.",
+    badge: "Praktikum 7",
+    description: "Latihan mengelompokkan data transaksi per produk/tanggal, menyaring dengan HAVING, dan membedakan WHERE vs HAVING.",
     questions: [
       {
         id: 1,
         type: "mcq",
-        text: "Untuk mencari buku yang judulnya mengandung kata <code>'Basis Data'</code> di mana saja, klausa WHERE yang tepat adalah...",
+        text: "Manakah pernyataan yang BENAR mengenai perbedaan <code>WHERE</code> dan <code>HAVING</code> sesuai Praktikum 7?",
         options: [
-          "WHERE judul = 'Basis Data'",
-          "WHERE judul LIKE '%Basis Data%'",
-          "WHERE judul IN ('Basis Data')",
-          "WHERE judul BETWEEN 'Basis Data'"
+          "WHERE digunakan setelah GROUP BY, HAVING sebelum GROUP BY",
+          "WHERE menyaring baris sebelum GROUP BY, sedangkan HAVING menyaring hasil kelompok setelah GROUP BY",
+          "WHERE dapat memfilter SUM() dan AVG(), sedangkan HAVING tidak",
+          "HAVING hanya bisa dipakai tanpa GROUP BY"
         ],
         answer: 1,
-        explanation: "Wildcard % di depan dan belakang mencocokkan teks apa pun sebelum dan sesudah kata tersebut."
+        explanation: "WHERE menyaring baris sebelum GROUP BY; HAVING menyaring hasil kelompok setelah GROUP BY dan bisa memakai SUM/AVG/COUNT."
       },
       {
         id: 2,
         type: "mcq",
-        text: "Klausa SQL untuk menampilkan daftar <code>kota</code> pasien tanpa duplikat adalah...",
+        text: "Untuk mencari produk yang memiliki jumlah transaksi lebih dari satu pada tabel <code>transaksi</code>, klausa HAVING yang tepat adalah...",
         options: [
-          "SELECT UNIQUE kota FROM pasien",
-          "SELECT DISTINCT kota FROM pasien",
-          "SELECT ONLY kota FROM pasien",
-          "SELECT GROUP kota FROM pasien"
+          "HAVING SUM(id_produk) > 1",
+          "HAVING COUNT(*) > 1",
+          "WHERE COUNT(*) > 1",
+          "ORDER BY COUNT(*) > 1"
         ],
         answer: 1,
-        explanation: "SELECT DISTINCT menghapus baris duplikat pada hasil."
+        explanation: "Jumlah transaksi dihitung dengan COUNT(*), disaring setelah GROUP BY dengan HAVING COUNT(*) > 1."
       },
       {
         id: 3,
         type: "sql",
-        text: "Tuliskan query SQL untuk menampilkan semua kolom dari tabel <code>pasien</code> yang umurnya antara <code>20</code> dan <code>40</code> (gunakan BETWEEN).",
-        placeholder: "SELECT * FROM pasien WHERE ...",
-        sampleAnswer: "SELECT * FROM pasien WHERE umur BETWEEN 20 AND 40;",
-        requiredTokens: ["select", "*", "from", "pasien", "where", "umur", "between", "20", "and", "40"],
-        explanation: "Gunakan WHERE umur BETWEEN 20 AND 40."
+        text: "Tuliskan query untuk menampilkan <code>id_produk</code> dan total penjualan (<code>SUM(total_harga)</code>) per <code>id_produk</code> dari tabel <code>transaksi</code>.",
+        placeholder: "SELECT id_produk, SUM(total_harga) ...",
+        sampleAnswer: "SELECT id_produk, SUM(total_harga) AS total_penjualan FROM transaksi GROUP BY id_produk;",
+        requiredTokens: ["select", "id_produk", "sum(", "total_harga", "from", "transaksi", "group by", "id_produk"],
+        explanation: "Latihan 2 Praktikum 7: GROUP BY id_produk."
       },
       {
         id: 4,
         type: "sql",
-        text: "Tuliskan query SQL untuk menampilkan <code>kategori</code> dan jumlah buku (<code>COUNT(*)</code>) dari tabel <code>buku</code> yang jumlah bukunya lebih dari <code>10</code>.",
-        placeholder: "SELECT kategori, COUNT(*) ...",
-        sampleAnswer: "SELECT kategori, COUNT(*) FROM buku GROUP BY kategori HAVING COUNT(*) > 10;",
-        requiredTokens: ["select", "kategori", "count(", "from", "buku", "group by", "kategori", "having", "10"],
-        explanation: "Saring kelompok berdasarkan COUNT(*) > 10 menggunakan HAVING."
+        text: "Tuliskan query untuk menampilkan <code>id_produk</code> dan <code>SUM(total_harga) AS total_penjualan</code> yang total penjualannya lebih dari <code>1000000</code>, urutkan dari terbesar ke terkecil.",
+        placeholder: "SELECT id_produk, SUM(total_harga) ...",
+        sampleAnswer: "SELECT id_produk, SUM(total_harga) AS total_penjualan FROM transaksi GROUP BY id_produk HAVING SUM(total_harga) > 1000000 ORDER BY total_penjualan DESC;",
+        requiredTokens: ["select", "id_produk", "sum(", "total_harga", "from", "transaksi", "group by", "id_produk", "having", "1000000", "order by", "desc"],
+        explanation: "Contoh query Praktikum 7: GROUP BY -> HAVING SUM(total_harga) > 1000000 -> ORDER BY total_penjualan DESC;"
       }
     ]
   },
   {
-    id: "kuis-evaluasi-akhir",
-    title: "Kuis 5: Evaluasi Akhir Query SQL (SELECT s.d GROUP BY)",
+    id: "kuis-p7-join-laporan",
+    title: "Kuis 5 (Praktikum 7): JOIN, Aggregate & HAVING (db_penjualan)",
     course: "Basis Data",
-    durationMinutes: 30,
-    badge: "Evaluasi Lengkap",
-    description: "Ujian simulasi campuran seluruh materi Query SQL: SELECT, WHERE, JOIN, fungsi agregat, GROUP BY, HAVING, dan ORDER BY.",
+    durationMinutes: 25,
+    badge: "Praktikum 7 • Lanjutan",
+    description: "Latihan 4 Praktikum 7: menggabungkan tabel transaksi, produk, dan kategori bersama GROUP BY dan HAVING.",
     questions: [
       {
         id: 1,
         type: "mcq",
-        text: "Urutan penulisan klausa SQL yang BENAR dari awal hingga akhir adalah...",
+        text: "Pada <code>db_penjualan</code>, saat menggabungkan tabel <code>transaksi</code> dan <code>produk</code> dengan JOIN, kolom penghubung yang dicocokkan pada klausa <code>ON</code> adalah...",
         options: [
-          "SELECT -> WHERE -> FROM -> GROUP BY -> HAVING -> ORDER BY",
-          "SELECT -> FROM -> WHERE -> GROUP BY -> HAVING -> ORDER BY",
-          "FROM -> SELECT -> WHERE -> GROUP BY -> HAVING -> ORDER BY",
-          "SELECT -> FROM -> HAVING -> WHERE -> GROUP BY -> ORDER BY"
+          "transaksi.id_transaksi = produk.id_produk",
+          "transaksi.id_produk = produk.id_produk",
+          "transaksi.total_harga = produk.harga",
+          "produk.id_kategori = transaksi.jumlah"
         ],
         answer: 1,
-        explanation: "Urutan standar SQL: SELECT -> FROM -> WHERE -> GROUP BY -> HAVING -> ORDER BY."
+        explanation: "Kolom id_produk pada tabel transaksi merujuk ke id_produk pada tabel produk."
       },
       {
         id: 2,
         type: "mcq",
-        text: "Jika ingin menampilkan 5 baris teratas setelah diurutkan dengan <code>ORDER BY ipk DESC</code>, klausa tambahan yang digunakan adalah...",
-        options: ["TOP 5", "LIMIT 5", "GROUP BY 5", "HAVING 5"],
+        text: "Untuk menampilkan produk yang total penjualannya antara <code>1000000</code> sampai <code>5000000</code> setelah dikelompokkan, klausa yang dipakai adalah...",
+        options: [
+          "WHERE SUM(total_harga) BETWEEN 1000000 AND 5000000",
+          "HAVING SUM(total_harga) BETWEEN 1000000 AND 5000000",
+          "ORDER BY SUM(total_harga) BETWEEN 1000000 AND 5000000",
+          "GROUP BY SUM(total_harga)"
+        ],
         answer: 1,
-        explanation: "LIMIT 5 membatasi hasil query menjadi maksimal 5 baris."
+        explanation: "Latihan 3 no. 5 Praktikum 7: filter hasil agregat memakai HAVING ... BETWEEN ..."
       },
       {
         id: 3,
         type: "sql",
-        text: "Tuliskan query SQL untuk menampilkan <code>m.nama</code> dan <code>p.nama_prodi</code> dengan menggabungkan <code>mahasiswa m</code> dan <code>prodi p</code> melalui <code>kode_prodi</code> (INNER JOIN).",
-        placeholder: "SELECT m.nama, p.nama_prodi FROM ...",
-        sampleAnswer: "SELECT m.nama, p.nama_prodi FROM mahasiswa m INNER JOIN prodi p ON m.kode_prodi = p.kode_prodi;",
-        requiredTokens: ["select", "m.nama", "p.nama_prodi", "from", "mahasiswa", "join", "prodi", "on", "kode_prodi"],
-        explanation: "Gunakan INNER JOIN prodi p ON m.kode_prodi = p.kode_prodi."
+        text: "Tuliskan query untuk menampilkan <code>produk.nama_produk</code> dan <code>SUM(transaksi.total_harga) AS total_penjualan</code> dengan menggabungkan <code>transaksi</code> dan <code>produk</code> (GROUP BY <code>produk.id_produk, produk.nama_produk</code>).",
+        placeholder: "SELECT produk.nama_produk, SUM(...) ...",
+        sampleAnswer: "SELECT produk.nama_produk, SUM(transaksi.total_harga) AS total_penjualan FROM transaksi JOIN produk ON transaksi.id_produk = produk.id_produk GROUP BY produk.id_produk, produk.nama_produk;",
+        requiredTokens: ["select", "nama_produk", "sum(", "total_harga", "from", "transaksi", "join", "produk", "on", "id_produk", "group by"],
+        explanation: "Latihan 4 no. 1 Praktikum 7: gabungkan transaksi JOIN produk lalu GROUP BY."
       },
       {
         id: 4,
         type: "sql",
-        text: "Tuliskan query SQL untuk menampilkan <code>prodi</code> dan rata-rata IPK (<code>AVG(ipk)</code>) dari tabel <code>mahasiswa</code>, hanya untuk prodi yang rata-rata IPK-nya di atas <code>3.20</code>.",
-        placeholder: "SELECT prodi, AVG(ipk) ...",
-        sampleAnswer: "SELECT prodi, AVG(ipk) FROM mahasiswa GROUP BY prodi HAVING AVG(ipk) > 3.20;",
-        requiredTokens: ["select", "prodi", "avg(", "ipk", "from", "mahasiswa", "group by", "prodi", "having", "3.2"],
-        explanation: "Gunakan GROUP BY prodi dan HAVING AVG(ipk) > 3.20."
+        text: "Tuliskan query untuk menampilkan <code>produk.nama_produk</code> dan <code>SUM(transaksi.total_harga) AS total_penjualan</code> hanya untuk produk dengan total penjualan lebih dari <code>2000000</code>.",
+        placeholder: "SELECT produk.nama_produk, SUM(...) ...",
+        sampleAnswer: "SELECT produk.nama_produk, SUM(transaksi.total_harga) AS total_penjualan FROM transaksi JOIN produk ON transaksi.id_produk = produk.id_produk GROUP BY produk.id_produk, produk.nama_produk HAVING SUM(transaksi.total_harga) > 2000000;",
+        requiredTokens: ["select", "nama_produk", "sum(", "total_harga", "from", "transaksi", "join", "produk", "on", "id_produk", "group by", "having", "2000000"],
+        explanation: "Contoh Praktikum 7 bagian 8: tambahkan HAVING SUM(transaksi.total_harga) > 2000000;"
       }
     ]
   }

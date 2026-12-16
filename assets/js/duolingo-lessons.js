@@ -40,38 +40,38 @@ window.KUISKU_DUOLINGO_UNITS = [
   {
     id: "unit-2",
     level: 2,
-    title: "Menyaring Data dengan WHERE",
-    subtitle: "Operator =, >=, LIKE, BETWEEN & IN",
+    title: "Praktikum 5: WHERE, AND/OR/NOT & LIKE",
+    subtitle: "Perbandingan, logika, wildcard % dan _, IN, BETWEEN, IS NULL",
     icon: "bi-funnel",
     color: "#2563eb",
     steps: [
       {
         type: "info",
-        badge: "Filter Data",
-        title: "Menyaring Baris Tertentu",
-        body: "Klausa <code>WHERE</code> ditaruh setelah <code>FROM</code> untuk menyaring baris. Teks wajib diapit kutip tunggal (<code>'TI'</code>), sedangkan angka ditulis langsung (<code>3.50</code>).",
-        example: "SELECT nama, ipk\nFROM mahasiswa\nWHERE ipk >= 3.50;"
+        badge: "Praktikum 5",
+        title: "WHERE, Prioritas AND/OR & Wildcard _",
+        body: "Di modul Praktikum 5:<br>• <code>AND</code> punya prioritas lebih tinggi dari <code>OR</code>, jadi pakai tanda kurung: <code>WHERE prodi = 'Informatika' AND (semester = 2 OR semester = 4)</code>.<br>• Pada <code>LIKE</code>, <code>%</code> = banyak karakter, sedangkan <code>_</code> = tepat 1 karakter (misal <code>'A__'</code>).",
+        example: "SELECT * FROM mahasiswa\nWHERE prodi IN ('Informatika', 'Sistem Informasi')\nAND ipk >= 3.20;"
       },
       {
         type: "builder",
-        prompt: "Susun query untuk menampilkan <code>nama</code> mahasiswa yang <code>prodi = 'TI'</code>:",
-        tokens: ["WHERE prodi = 'TI';", "FROM mahasiswa", "SELECT nama"],
-        correctOrder: ["SELECT nama", "FROM mahasiswa", "WHERE prodi = 'TI';"],
-        explanation: "Nilai teks 'TI' diapit tanda kutip tunggal di dalam WHERE."
+        prompt: "Susun query untuk menampilkan mahasiswa dari prodi <code>'Informatika'</code> dengan <code>ipk > 3.00</code>:",
+        tokens: ["AND ipk > 3.00;", "WHERE prodi = 'Informatika'", "FROM mahasiswa", "SELECT *"],
+        correctOrder: ["SELECT *", "FROM mahasiswa", "WHERE prodi = 'Informatika'", "AND ipk > 3.00;"],
+        explanation: "AND mewajibkan kedua kondisi bernilai benar."
       },
       {
         type: "mcq",
-        prompt: "Operator WHERE untuk mencari nilai dalam rentang tertentu (misal <code>umur</code> 20 sampai 40) adalah...",
-        options: ["IN (20, 40)", "BETWEEN 20 AND 40", "LIKE 20-40", "RANGE 20 TO 40"],
+        prompt: "Pada operator <code>LIKE</code>, pola mana yang mencari nama dengan <strong>tepat 3 karakter</strong> dan diawali huruf A?",
+        options: ["LIKE 'A%'", "LIKE 'A__'", "LIKE '%A%'", "LIKE 'A*'"],
         answer: 1,
-        explanation: "BETWEEN 20 AND 40 menyaring nilai dari 20 hingga 40 secara inklusif."
+        explanation: "Dua tanda garis bawah (__) mewakili tepat dua karakter setelah huruf A."
       },
       {
         type: "mcq",
-        prompt: "Untuk mencari buku yang judulnya mengandung kata <code>'SQL'</code>, kondisi WHERE yang tepat adalah...",
-        options: ["WHERE judul = 'SQL'", "WHERE judul LIKE '%SQL%'", "WHERE judul IN 'SQL'", "WHERE judul == 'SQL'"],
+        prompt: "Untuk mengecek mahasiswa yang belum memiliki nilai IPK (bernilai NULL), kondisi yang benar adalah...",
+        options: ["WHERE ipk = NULL", "WHERE ipk IS NULL", "WHERE ipk == 0", "WHERE NOT ipk"],
         answer: 1,
-        explanation: "LIKE '%SQL%' mencocokkan kata SQL di bagian mana pun dalam judul."
+        explanation: "Gunakan IS NULL atau IS NOT NULL untuk memeriksa nilai NULL."
       }
     ]
   },
@@ -147,31 +147,38 @@ window.KUISKU_DUOLINGO_UNITS = [
   {
     id: "unit-5",
     level: 5,
-    title: "Hitung & Kelompokkan (GROUP BY)",
-    subtitle: "COUNT, AVG, GROUP BY & HAVING",
+    title: "Praktikum 7: Agregat, GROUP BY & HAVING",
+    subtitle: "SUM, AVG, COUNT(DISTINCT), GROUP BY & HAVING",
     icon: "bi-bar-chart-line",
     color: "#0f766e",
     steps: [
       {
         type: "info",
-        badge: "Agregasi",
-        title: "GROUP BY & HAVING",
-        body: "<code>GROUP BY</code> mengelompokkan baris yang sama (misal per <code>prodi</code>) agar bisa dihitung dengan <code>COUNT(*)</code> atau <code>AVG()</code>.<br>Ingat: untuk menyaring hasil <em>setelah</em> dihitung fungsi agregat, gunakan <strong>HAVING</strong> (bukan WHERE)!",
-        example: "SELECT prodi, COUNT(*)\nFROM mahasiswa\nGROUP BY prodi\nHAVING COUNT(*) >= 5;"
+        badge: "Praktikum 7",
+        title: "Aggregate, GROUP BY & WHERE vs HAVING",
+        body: "Di modul Praktikum 7 (<code>db_penjualan</code>):<br>• <code>COUNT(*)</code> hitung semua baris, <code>COUNT(DISTINCT kolom)</code> hitung nilai unik.<br>• <code>WHERE</code> menyaring baris <em>sebelum</em> <code>GROUP BY</code>, sedangkan <code>HAVING</code> menyaring hasil kelompok <em>setelah</em> <code>GROUP BY</code>.",
+        example: "SELECT id_produk, SUM(total_harga) AS total_penjualan\nFROM transaksi\nGROUP BY id_produk\nHAVING SUM(total_harga) > 1000000\nORDER BY total_penjualan DESC;"
       },
       {
         type: "mcq",
-        prompt: "Klausa SQL yang digunakan untuk menyaring hasil pengelompokan setelah fungsi agregat (COUNT, SUM, AVG) dijalankan adalah...",
+        prompt: "Klausa SQL yang digunakan untuk menyaring hasil pengelompokan setelah fungsi agregat (SUM, AVG, COUNT) dijalankan adalah...",
         options: ["WHERE", "ORDER BY", "HAVING", "DISTINCT"],
         answer: 2,
         explanation: "WHERE menyaring sebelum GROUP BY, sedangkan HAVING menyaring setelah GROUP BY dan agregasi."
       },
       {
+        type: "mcq",
+        prompt: "Fungsi untuk menghitung <strong>jumlah produk berbeda</strong> (nilai unik) pada tabel <code>transaksi</code> adalah...",
+        options: ["COUNT(*)", "COUNT(id_produk)", "COUNT(DISTINCT id_produk)", "SUM(id_produk)"],
+        answer: 2,
+        explanation: "COUNT(DISTINCT kolom) menghitung jumlah nilai unik yang tidak NULL."
+      },
+      {
         type: "builder",
-        prompt: "Susun query untuk menghitung jumlah mahasiswa per <code>prodi</code>:",
-        tokens: ["GROUP BY prodi;", "FROM mahasiswa", "SELECT prodi, COUNT(*)"],
-        correctOrder: ["SELECT prodi, COUNT(*)", "FROM mahasiswa", "GROUP BY prodi;"],
-        explanation: "Kolom non-agregat (prodi) yang ada di SELECT wajib ditulis ulang di GROUP BY."
+        prompt: "Susun query untuk menghitung total penjualan per <code>id_produk</code> pada tabel <code>transaksi</code>:",
+        tokens: ["GROUP BY id_produk;", "FROM transaksi", "SELECT id_produk, SUM(total_harga)"],
+        correctOrder: ["SELECT id_produk, SUM(total_harga)", "FROM transaksi", "GROUP BY id_produk;"],
+        explanation: "Kolom non-agregat (id_produk) di SELECT wajib ditulis ulang di GROUP BY."
       }
     ]
   },

@@ -1,141 +1,144 @@
 window.KUISKU_MATERIALS = [
   {
-    id: "modul-sql-select",
-    title: "Modul 1: Dasar Query SQL (SELECT, FROM, DISTINCT & LIMIT)",
-    badge: "Langkah 1 • SQL Dasar",
-    summary: "Memulai dari nol: cara mengambil data dari tabel menggunakan SELECT, memilih kolom tertentu, dan membuang duplikat.",
+    id: "modul-where-dasar",
+    title: "Modul 1 (Praktikum 5): WHERE, Perbandingan & Logika (AND, OR, NOT)",
+    badge: "Praktikum 5 • Bagian 1",
+    summary: "Materi dosen menggunakan tabel mahasiswa(nim, nama, prodi, semester, ipk) untuk menyaring data dengan WHERE.",
     sections: [
       {
-        heading: "1. Mengambil Semua atau Sebagian Kolom",
+        heading: "1. Operator Perbandingan",
         points: [
-          "<code>SELECT * FROM mahasiswa;</code> mengambil <strong>semua kolom</strong> dari tabel <code>mahasiswa</code>.",
-          "<code>SELECT nama, ipk FROM mahasiswa;</code> hanya mengambil kolom <code>nama</code> dan <code>ipk</code> saja (dipisah koma)."
+          "<code>=</code> (sama dengan), <code>!=</code> atau <code>&lt;&gt;</code> (tidak sama dengan).",
+          "<code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code> untuk angka seperti <code>ipk</code> dan <code>semester</code>.",
+          "<strong>Catatan dosen:</strong> Nilai bertipe teks pakai tanda petik satu (<code>'Informatika'</code>), sedangkan numerik tidak pakai tanda petik (<code>semester = 2</code>)."
         ]
       },
       {
-        heading: "2. DISTINCT & LIMIT",
+        heading: "2. Operator Logika: AND, OR, NOT",
         points: [
-          "<code>SELECT DISTINCT prodi FROM mahasiswa;</code> menghilangkan nilai ganda (duplikat) pada hasil query.",
-          "<code>LIMIT 5</code> membatasi hasil query agar hanya menampilkan 5 baris pertama."
+          "<code>AND</code>: seluruh kondisi harus terpenuhi.",
+          "<code>OR</code>: salah satu kondisi terpenuhi.",
+          "<code>NOT</code>: membalikkan kondisi (contoh: <code>WHERE NOT prodi = 'Informatika'</code> sama dengan <code>WHERE prodi &lt;&gt; 'Informatika'</code>).",
+          "<strong>Catatan Penting:</strong> <code>AND</code> punya prioritas lebih tinggi daripada <code>OR</code>, jadi gunakan tanda kurung: <code>WHERE prodi = 'Informatika' AND (semester = 2 OR semester = 4);</code>"
         ]
       }
     ],
-    codeExample: `-- Ambil semua kolom
-SELECT * FROM mahasiswa;
-
--- Ambil daftar prodi yang unik (tanpa duplikat)
-SELECT DISTINCT prodi FROM mahasiswa;`,
-    tip: "Selalu akhiri query SQL dengan tanda titik koma (;) sebagai kebiasaan yang rapi."
+    codeExample: `-- Contoh Praktikum 5 (tabel mahasiswa):
+SELECT * FROM mahasiswa
+WHERE prodi = 'Informatika' AND (semester = 2 OR semester = 4);`,
+    tip: "Kalau ada gabungan AND dan OR, selalu bungkus kondisi OR di dalam tanda kurung (...)."
   },
   {
-    id: "modul-sql-where",
-    title: "Modul 2: Menyaring Data dengan WHERE (LIKE, BETWEEN, IN)",
-    badge: "Langkah 2 • Filter Data",
-    summary: "Belajar menyaring baris yang memenuhi syarat tertentu menggunakan klausa WHERE dan berbagai operatornya.",
+    id: "modul-where-lanjut",
+    title: "Modul 2 (Praktikum 5): LIKE (% dan _), IN, BETWEEN & IS NULL",
+    badge: "Praktikum 5 • Bagian 2",
+    summary: "Pencarian pola karakter, daftar nilai, rentang angka, dan pengecekan nilai kosong (NULL).",
     sections: [
       {
-        heading: "1. Operator Perbandingan & Logika",
+        heading: "1. Operator LIKE (% dan _)",
         points: [
-          "Operator dasar: <code>=</code>, <code>!=</code> (atau <code>&lt;&gt;</code>), <code>&gt;</code>, <code>&gt;=</code>, <code>&lt;</code>, <code>&lt;=</code>.",
-          "Gabungkan syarat dengan <code>AND</code> (keduanya harus benar) atau <code>OR</code> (salah satu benar).",
-          "Untuk mengecek nilai kosong, gunakan <code>IS NULL</code> atau <code>IS NOT NULL</code> (bukan <code>= NULL</code>)."
+          "<code>%</code> mewakili nol, satu, atau banyak karakter. Contoh: <code>'D%'</code> (diawali D), <code>'%i'</code> (diakhiri i), <code>'%an%'</code> (mengandung an).",
+          "<code>_</code> (underscore) mewakili <strong>tepat satu karakter</strong>. Contoh: <code>WHERE nama LIKE 'A__';</code> mencari nama 3 huruf yang diawali A."
         ]
       },
       {
-        heading: "2. LIKE, BETWEEN, dan IN",
+        heading: "2. Operator IN, BETWEEN & IS NULL",
         points: [
-          "<code>WHERE nama LIKE 'A%'</code> mencari nama yang diawali huruf A. Pakai <code>'%Basis Data%'</code> untuk mencari kata di posisi mana saja.",
-          "<code>WHERE umur BETWEEN 20 AND 40</code> menyaring rentang angka dari 20 sampai 40.",
-          "<code>WHERE kota IN ('Jakarta', 'Bandung')</code> mengecek apakah nilai cocok dengan salah satu isi daftar."
+          "<code>WHERE prodi IN ('Informatika', 'Sistem Informasi')</code>: alternatif ringkas dari OR berulang.",
+          "<code>WHERE ipk BETWEEN 3.00 AND 3.50</code>: rentang nilai (batas awal dan akhir ikut masuk).",
+          "<code>WHERE ipk IS NULL</code> / <code>IS NOT NULL</code>: memeriksa apakah kolom bernilai kosong (NULL) atau sudah terisi."
         ]
       }
     ],
-    codeExample: `SELECT nama, ipk
-FROM mahasiswa
-WHERE ipk >= 3.50 AND prodi IN ('TI', 'SI');`,
-    tip: "Nilai teks di SQL wajib diapit tanda kutip tunggal ('TI'), sedangkan angka ditulis langsung (3.50)."
+    codeExample: `SELECT * FROM mahasiswa
+WHERE prodi IN ('Informatika', 'Sistem Informasi')
+AND ipk >= 3.20;`,
+    tip: "Ingat bedanya: % untuk banyak karakter, _ untuk tepat 1 karakter!"
   },
   {
-    id: "modul-sql-orderby",
-    title: "Modul 3: Mengurutkan Hasil dengan ORDER BY & Alias (AS)",
-    badge: "Langkah 3 • Urutkan Data",
-    summary: "Mengatur urutan tampilan data dari terkecil ke terbesar (ASC) atau terbesar ke terkecil (DESC).",
+    id: "modul-aggregate",
+    title: "Modul 3 (Praktikum 7): Aggregate Function (SUM, AVG, COUNT)",
+    badge: "Praktikum 7 • Bagian 1",
+    summary: "Materi dosen db_penjualan menggunakan tabel kategori, produk, dan transaksi untuk menghitung laporan.",
     sections: [
       {
-        heading: "1. ASC vs DESC",
+        heading: "1. Fungsi Agregat Utama",
         points: [
-          "<code>ORDER BY kolom ASC</code>: mengurutkan dari <strong>kecil ke besar</strong> (A–Z / termurah ke termahal). Ini default jika tidak ditulis.",
-          "<code>ORDER BY kolom DESC</code>: mengurutkan dari <strong>besar ke kecil</strong> (Z–A / IPK tertinggi ke terendah)."
+          "<code>SUM(total_harga)</code>: menjumlahkan seluruh nilai kolom numerik.",
+          "<code>AVG(total_harga)</code>: menghitung nilai rata-rata.",
+          "<code>COUNT(*)</code>: menghitung jumlah baris data.",
+          "<code>MIN(kolom)</code> & <code>MAX(kolom)</code>: nilai terkecil dan terbesar."
         ]
       },
       {
-        heading: "2. Memberi Nama Alias Kolom (AS)",
+        heading: "2. Perbedaan COUNT(*), COUNT(kolom) & COUNT(DISTINCT kolom)",
         points: [
-          "<code>SELECT COUNT(*) AS jumlah_mhs</code> memberi nama kolom sementara <code>jumlah_mhs</code> pada hasil query agar lebih mudah dibaca dan bisa dipakai di <code>ORDER BY</code>."
+          "<code>COUNT(*)</code>: menghitung <strong>seluruh baris data</strong>.",
+          "<code>COUNT(kolom)</code>: menghitung baris yang kolomnya <strong>tidak NULL</strong>.",
+          "<code>COUNT(DISTINCT kolom)</code>: menghitung <strong>jumlah nilai unik</strong> yang tidak NULL (contoh: jumlah produk berbeda yang pernah ditransaksikan)."
         ]
       }
     ],
-    codeExample: `SELECT nama, ipk
-FROM mahasiswa
-WHERE ipk >= 3.00
-ORDER BY ipk DESC
-LIMIT 5;`,
-    tip: "Urutan klausa selalu: SELECT -> FROM -> WHERE -> ORDER BY -> LIMIT."
+    codeExample: `-- Contoh db_penjualan (tabel transaksi):
+SELECT SUM(total_harga) AS total_penjualan FROM transaksi WHERE total_harga > 1000000;
+SELECT COUNT(DISTINCT id_produk) AS produk_berbeda FROM transaksi;`,
+    tip: "COUNT() menghitung jumlah baris, sedangkan SUM() menjumlahkan nilai angka."
   },
   {
-    id: "modul-sql-join",
-    title: "Modul 4: Menggabungkan Tabel dengan JOIN",
-    badge: "Langkah 4 • JOIN",
-    summary: "Mengambil data dari dua tabel sekaligus berdasarkan kolom penghubung yang cocok.",
+    id: "modul-groupby-having",
+    title: "Modul 4 (Praktikum 7): GROUP BY, HAVING & Perbedaan WHERE vs HAVING",
+    badge: "Praktikum 7 • Bagian 2",
+    summary: "Mengelompokkan data transaksi dan menyaring hasil kelompok dengan HAVING serta ORDER BY.",
     sections: [
       {
-        heading: "Jenis-Jenis JOIN",
+        heading: "1. GROUP BY & Beberapa Agregat Sekaligus",
         points: [
-          "<strong>INNER JOIN:</strong> Hanya menampilkan baris yang punya pasangan cocok di <strong>kedua tabel</strong>.",
-          "<strong>LEFT JOIN:</strong> Menampilkan <strong>semua baris dari tabel kiri</strong>, dan data yang cocok dari tabel kanan (bernilai <code>NULL</code> jika tidak ada pasangan).",
-          "<strong>RIGHT JOIN:</strong> Kebalikan LEFT JOIN — semua baris dari tabel kanan tetap tampil."
+          "<code>GROUP BY id_produk</code> mengelompokkan baris berdasarkan kolom yang nilainya sama.",
+          "Kita bisa memakai <code>COUNT(*)</code>, <code>SUM()</code>, dan <code>AVG()</code> bersamaan dalam satu query."
         ]
       },
       {
-        heading: "Memakai Alias Tabel",
+        heading: "2. Perbedaan WHERE vs HAVING (Penting!)",
         points: [
-          "Tulis <code>mahasiswa m INNER JOIN prodi p ON m.kode_prodi = p.kode_prodi</code> agar query lebih singkat dan jelas."
+          "<strong>WHERE:</strong> Menyaring <strong>baris data</strong>, digunakan <strong>sebelum GROUP BY</strong>, tidak bisa memfilter hasil agregat (SUM/AVG/COUNT).",
+          "<strong>HAVING:</strong> Menyaring <strong>hasil pengelompokan</strong>, digunakan <strong>setelah GROUP BY</strong>, bisa memfilter hasil <code>SUM()</code>, <code>AVG()</code>, <code>COUNT()</code>, serta mendukung <code>AND</code>/<code>OR</code>."
         ]
       }
     ],
-    codeExample: `SELECT m.nim, m.nama, p.nama_prodi
-FROM mahasiswa m
-INNER JOIN prodi p ON m.kode_prodi = p.kode_prodi;`,
-    tip: "Bagian ON adalah syarat pencocokan antara kolom penghubung kedua tabel."
+    codeExample: `SELECT id_produk, SUM(total_harga) AS total_penjualan
+FROM transaksi
+GROUP BY id_produk
+HAVING SUM(total_harga) > 1000000
+ORDER BY total_penjualan DESC;`,
+    tip: "Urutan standar: SELECT -> FROM -> WHERE -> GROUP BY -> HAVING -> ORDER BY."
   },
   {
-    id: "modul-sql-groupby",
-    title: "Modul 5: Fungsi Agregat, GROUP BY & HAVING",
-    badge: "Langkah 5 • Agregasi",
-    summary: "Menghitung jumlah, total, rata-rata, serta mengelompokkan data per kategori dengan GROUP BY dan HAVING.",
+    id: "modul-join-groupby",
+    title: "Modul 5 (Praktikum 7): Praktikum JOIN, GROUP BY & HAVING",
+    badge: "Praktikum 7 • Bagian 3",
+    summary: "Menggabungkan tabel transaksi, produk, dan kategori pada db_penjualan untuk laporan lengkap.",
     sections: [
       {
-        heading: "1. Fungsi Agregat",
+        heading: "Struktur Tabel db_penjualan (Dosen)",
         points: [
-          "<code>COUNT(*)</code>: Menghitung jumlah baris.",
-          "<code>SUM(kolom)</code>: Menjumlahkan total angka.",
-          "<code>AVG(kolom)</code>: Menghitung rata-rata.",
-          "<code>MAX(kolom)</code> & <code>MIN(kolom)</code>: Nilai terbesar & terkecil."
+          "<code>kategori(id_kategori, nama_kategori)</code>",
+          "<code>produk(id_produk, nama_produk, id_kategori, harga)</code>",
+          "<code>transaksi(id_transaksi, tanggal, id_produk, jumlah, total_harga)</code>"
         ]
       },
       {
-        heading: "2. GROUP BY & WHERE vs HAVING",
+        heading: "Menggabungkan JOIN + GROUP BY + HAVING",
         points: [
-          "Setiap kolom biasa di <code>SELECT</code> (selain di dalam <code>COUNT/SUM/AVG</code>) wajib ditulis ulang di <code>GROUP BY</code>.",
-          "<strong>WHERE</strong> menyaring baris <em>sebelum</em> dikelompokkan. <strong>HAVING</strong> menyaring kelompok <em>setelah</em> <code>GROUP BY</code> dan fungsi agregat."
+          "Gabungkan <code>transaksi</code> dengan <code>produk</code> lewat <code>ON transaksi.id_produk = produk.id_produk</code>.",
+          "Semua kolom non-agregat di <code>SELECT</code> (misal <code>produk.id_produk, produk.nama_produk</code>) ikut ditulis di <code>GROUP BY</code>."
         ]
       }
     ],
-    codeExample: `SELECT prodi, COUNT(*) AS jumlah_mhs, AVG(ipk) AS rata_ipk
-FROM mahasiswa
-GROUP BY prodi
-HAVING COUNT(*) >= 5
-ORDER BY jumlah_mhs DESC;`,
-    tip: "Urutan lengkap query SQL: SELECT -> FROM -> JOIN -> WHERE -> GROUP BY -> HAVING -> ORDER BY -> LIMIT."
+    codeExample: `SELECT produk.nama_produk, SUM(transaksi.total_harga) AS total_penjualan
+FROM transaksi
+JOIN produk ON transaksi.id_produk = produk.id_produk
+GROUP BY produk.id_produk, produk.nama_produk
+HAVING SUM(transaksi.total_harga) > 2000000;`,
+    tip: "Untuk menghubungkan transaksi ke nama_kategori, kamu bisa JOIN ke produk dulu lalu JOIN lagi ke kategori!"
   }
 ];
