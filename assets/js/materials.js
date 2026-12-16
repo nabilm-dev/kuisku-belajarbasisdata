@@ -56,94 +56,8 @@ AND ipk >= 3.20;`,
     tip: "Ingat bedanya: % untuk banyak karakter, _ untuk tepat 1 karakter!"
   },
   {
-    id: "modul-aggregate",
-    title: "Modul 3 (Praktikum 7): Aggregate Function (SUM, AVG, COUNT)",
-    badge: "Praktikum 7 • Bagian 1",
-    summary: "Materi dosen db_penjualan menggunakan tabel kategori, produk, dan transaksi untuk menghitung laporan.",
-    sections: [
-      {
-        heading: "1. Fungsi Agregat Utama",
-        points: [
-          "<code>SUM(total_harga)</code>: menjumlahkan seluruh nilai kolom numerik.",
-          "<code>AVG(total_harga)</code>: menghitung nilai rata-rata.",
-          "<code>COUNT(*)</code>: menghitung jumlah baris data.",
-          "<code>MIN(kolom)</code> & <code>MAX(kolom)</code>: nilai terkecil dan terbesar."
-        ]
-      },
-      {
-        heading: "2. Perbedaan COUNT(*), COUNT(kolom) & COUNT(DISTINCT kolom)",
-        points: [
-          "<code>COUNT(*)</code>: menghitung <strong>seluruh baris data</strong>.",
-          "<code>COUNT(kolom)</code>: menghitung baris yang kolomnya <strong>tidak NULL</strong>.",
-          "<code>COUNT(DISTINCT kolom)</code>: menghitung <strong>jumlah nilai unik</strong> yang tidak NULL (contoh: jumlah produk berbeda yang pernah ditransaksikan)."
-        ]
-      }
-    ],
-    codeExample: `-- Contoh db_penjualan (tabel transaksi):
-SELECT SUM(total_harga) AS total_penjualan FROM transaksi WHERE total_harga > 1000000;
-SELECT COUNT(DISTINCT id_produk) AS produk_berbeda FROM transaksi;`,
-    tip: "COUNT() menghitung jumlah baris, sedangkan SUM() menjumlahkan nilai angka."
-  },
-  {
-    id: "modul-groupby-having",
-    title: "Modul 4 (Praktikum 7): GROUP BY, HAVING & Perbedaan WHERE vs HAVING",
-    badge: "Praktikum 7 • Bagian 2",
-    summary: "Mengelompokkan data transaksi dan menyaring hasil kelompok dengan HAVING serta ORDER BY.",
-    sections: [
-      {
-        heading: "1. GROUP BY & Beberapa Agregat Sekaligus",
-        points: [
-          "<code>GROUP BY id_produk</code> mengelompokkan baris berdasarkan kolom yang nilainya sama.",
-          "Kita bisa memakai <code>COUNT(*)</code>, <code>SUM()</code>, dan <code>AVG()</code> bersamaan dalam satu query."
-        ]
-      },
-      {
-        heading: "2. Perbedaan WHERE vs HAVING (Penting!)",
-        points: [
-          "<strong>WHERE:</strong> Menyaring <strong>baris data</strong>, digunakan <strong>sebelum GROUP BY</strong>, tidak bisa memfilter hasil agregat (SUM/AVG/COUNT).",
-          "<strong>HAVING:</strong> Menyaring <strong>hasil pengelompokan</strong>, digunakan <strong>setelah GROUP BY</strong>, bisa memfilter hasil <code>SUM()</code>, <code>AVG()</code>, <code>COUNT()</code>, serta mendukung <code>AND</code>/<code>OR</code>."
-        ]
-      }
-    ],
-    codeExample: `SELECT id_produk, SUM(total_harga) AS total_penjualan
-FROM transaksi
-GROUP BY id_produk
-HAVING SUM(total_harga) > 1000000
-ORDER BY total_penjualan DESC;`,
-    tip: "Urutan standar: SELECT -> FROM -> WHERE -> GROUP BY -> HAVING -> ORDER BY."
-  },
-  {
-    id: "modul-join-groupby",
-    title: "Modul 5 (Praktikum 7): Praktikum JOIN, GROUP BY & HAVING",
-    badge: "Praktikum 7 • Bagian 3",
-    summary: "Menggabungkan tabel transaksi, produk, dan kategori pada db_penjualan untuk laporan lengkap.",
-    sections: [
-      {
-        heading: "Struktur Tabel db_penjualan (Dosen)",
-        points: [
-          "<code>kategori(id_kategori, nama_kategori)</code>",
-          "<code>produk(id_produk, nama_produk, id_kategori, harga)</code>",
-          "<code>transaksi(id_transaksi, tanggal, id_produk, jumlah, total_harga)</code>"
-        ]
-      },
-      {
-        heading: "Menggabungkan JOIN + GROUP BY + HAVING",
-        points: [
-          "Gabungkan <code>transaksi</code> dengan <code>produk</code> lewat <code>ON transaksi.id_produk = produk.id_produk</code>.",
-          "Semua kolom non-agregat di <code>SELECT</code> (misal <code>produk.id_produk, produk.nama_produk</code>) ikut ditulis di <code>GROUP BY</code>."
-        ]
-      }
-    ],
-    codeExample: `SELECT produk.nama_produk, SUM(transaksi.total_harga) AS total_penjualan
-FROM transaksi
-JOIN produk ON transaksi.id_produk = produk.id_produk
-GROUP BY produk.id_produk, produk.nama_produk
-HAVING SUM(transaksi.total_harga) > 2000000;`,
-    tip: "Untuk menghubungkan transaksi ke nama_kategori, kamu bisa JOIN ke produk dulu lalu JOIN lagi ke kategori!"
-  },
-  {
     id: "modul-p6-join-orderby",
-    title: "Modul 6 (Praktikum 6): JOIN (INNER/LEFT/RIGHT), ORDER BY 2 Kolom & db_banquet_event",
+    title: "Modul 3 (Praktikum 6): JOIN (INNER/LEFT/RIGHT), ORDER BY 2 Kolom & db_banquet_event",
     badge: "Praktikum 6 • Lengkap",
     summary: "Materi dosen Praktikum 6: JOIN antar 2–4 tabel, ORDER BY multi-kolom, urutan konseptual query, dan studi kasus db_banquet_event.",
     sections: [
@@ -179,5 +93,92 @@ LEFT JOIN mahasiswa ON prodi.id_prodi = mahasiswa.id_prodi
 GROUP BY prodi.id_prodi, prodi.nama_prodi
 ORDER BY jumlah_mahasiswa DESC;`,
     tip: "Di Praktikum 6, untuk menghitung jumlah event tiap venue (termasuk venue yang 0 event), gunakan LEFT JOIN lalu COUNT(data_event.Event_id)!"
+  }
+,
+  {
+    id: "modul-aggregate",
+    title: "Modul 4 (Praktikum 7): Aggregate Function (SUM, AVG, COUNT)",
+    badge: "Praktikum 7 • Bagian 1",
+    summary: "Materi dosen db_penjualan menggunakan tabel kategori, produk, dan transaksi untuk menghitung laporan.",
+    sections: [
+      {
+        heading: "1. Fungsi Agregat Utama",
+        points: [
+          "<code>SUM(total_harga)</code>: menjumlahkan seluruh nilai kolom numerik.",
+          "<code>AVG(total_harga)</code>: menghitung nilai rata-rata.",
+          "<code>COUNT(*)</code>: menghitung jumlah baris data.",
+          "<code>MIN(kolom)</code> & <code>MAX(kolom)</code>: nilai terkecil dan terbesar."
+        ]
+      },
+      {
+        heading: "2. Perbedaan COUNT(*), COUNT(kolom) & COUNT(DISTINCT kolom)",
+        points: [
+          "<code>COUNT(*)</code>: menghitung <strong>seluruh baris data</strong>.",
+          "<code>COUNT(kolom)</code>: menghitung baris yang kolomnya <strong>tidak NULL</strong>.",
+          "<code>COUNT(DISTINCT kolom)</code>: menghitung <strong>jumlah nilai unik</strong> yang tidak NULL (contoh: jumlah produk berbeda yang pernah ditransaksikan)."
+        ]
+      }
+    ],
+    codeExample: `-- Contoh db_penjualan (tabel transaksi):
+SELECT SUM(total_harga) AS total_penjualan FROM transaksi WHERE total_harga > 1000000;
+SELECT COUNT(DISTINCT id_produk) AS produk_berbeda FROM transaksi;`,
+    tip: "COUNT() menghitung jumlah baris, sedangkan SUM() menjumlahkan nilai angka."
+  },
+  {
+    id: "modul-groupby-having",
+    title: "Modul 5 (Praktikum 7): GROUP BY, HAVING & Perbedaan WHERE vs HAVING",
+    badge: "Praktikum 7 • Bagian 2",
+    summary: "Mengelompokkan data transaksi dan menyaring hasil kelompok dengan HAVING serta ORDER BY.",
+    sections: [
+      {
+        heading: "1. GROUP BY & Beberapa Agregat Sekaligus",
+        points: [
+          "<code>GROUP BY id_produk</code> mengelompokkan baris berdasarkan kolom yang nilainya sama.",
+          "Kita bisa memakai <code>COUNT(*)</code>, <code>SUM()</code>, dan <code>AVG()</code> bersamaan dalam satu query."
+        ]
+      },
+      {
+        heading: "2. Perbedaan WHERE vs HAVING (Penting!)",
+        points: [
+          "<strong>WHERE:</strong> Menyaring <strong>baris data</strong>, digunakan <strong>sebelum GROUP BY</strong>, tidak bisa memfilter hasil agregat (SUM/AVG/COUNT).",
+          "<strong>HAVING:</strong> Menyaring <strong>hasil pengelompokan</strong>, digunakan <strong>setelah GROUP BY</strong>, bisa memfilter hasil <code>SUM()</code>, <code>AVG()</code>, <code>COUNT()</code>, serta mendukung <code>AND</code>/<code>OR</code>."
+        ]
+      }
+    ],
+    codeExample: `SELECT id_produk, SUM(total_harga) AS total_penjualan
+FROM transaksi
+GROUP BY id_produk
+HAVING SUM(total_harga) > 1000000
+ORDER BY total_penjualan DESC;`,
+    tip: "Urutan standar: SELECT -> FROM -> WHERE -> GROUP BY -> HAVING -> ORDER BY."
+  },
+  {
+    id: "modul-join-groupby",
+    title: "Modul 6 (Praktikum 7): Praktikum JOIN, GROUP BY & HAVING",
+    badge: "Praktikum 7 • Bagian 3",
+    summary: "Menggabungkan tabel transaksi, produk, dan kategori pada db_penjualan untuk laporan lengkap.",
+    sections: [
+      {
+        heading: "Struktur Tabel db_penjualan (Dosen)",
+        points: [
+          "<code>kategori(id_kategori, nama_kategori)</code>",
+          "<code>produk(id_produk, nama_produk, id_kategori, harga)</code>",
+          "<code>transaksi(id_transaksi, tanggal, id_produk, jumlah, total_harga)</code>"
+        ]
+      },
+      {
+        heading: "Menggabungkan JOIN + GROUP BY + HAVING",
+        points: [
+          "Gabungkan <code>transaksi</code> dengan <code>produk</code> lewat <code>ON transaksi.id_produk = produk.id_produk</code>.",
+          "Semua kolom non-agregat di <code>SELECT</code> (misal <code>produk.id_produk, produk.nama_produk</code>) ikut ditulis di <code>GROUP BY</code>."
+        ]
+      }
+    ],
+    codeExample: `SELECT produk.nama_produk, SUM(transaksi.total_harga) AS total_penjualan
+FROM transaksi
+JOIN produk ON transaksi.id_produk = produk.id_produk
+GROUP BY produk.id_produk, produk.nama_produk
+HAVING SUM(transaksi.total_harga) > 2000000;`,
+    tip: "Untuk menghubungkan transaksi ke nama_kategori, kamu bisa JOIN ke produk dulu lalu JOIN lagi ke kategori!"
   }
 ];
