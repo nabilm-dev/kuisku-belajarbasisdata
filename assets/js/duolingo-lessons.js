@@ -626,5 +626,102 @@ window.KUISKU_DUOLINGO_UNITS = [
         explanation: "Operator != (atau <>) berarti tidak sama dengan."
       }
     ]
+  },
+  {
+    id: "unit-11",
+    level: 11,
+    title: "Praktikum 6: db_banquet_event",
+    subtitle: "10 soal JOIN 4 tabel, GROUP BY & ORDER BY (Hotel/Event)",
+    icon: "bi-building",
+    color: "#4338ca",
+    steps: [
+      {
+        type: "info",
+        badge: "Praktikum 6 • Studi Kasus",
+        title: "Database db_banquet_event",
+        body: "Di Praktikum 6 ada 4 tabel utama:<br>• <code>data_venue(Venue_id, Nama_venue, Harga_sewa)</code><br>• <code>data_klien(Klien_id, Nama_organisasi_klien, Kategori_klien)</code><br>• <code>data_event(Event_id, Nama_event, Jenis_event, Jumlah_peserta, Venue_id, Klien_id)</code><br>• <code>booking_order(Booking_id, Event_id, Status_Booking, Total_biaya_venue, Sisa_pembayaran)</code>",
+        example: "SELECT Jenis_event, COUNT(*) AS Jumlah_Event\nFROM data_event\nGROUP BY Jenis_event\nORDER BY Jumlah_Event DESC;"
+      },
+      {
+        type: "mcq",
+        prompt: "Menurut modul Praktikum 6, urutan konseptual pemrosesan query SQL yang benar adalah...",
+        options: [
+          "SELECT -> FROM & JOIN -> ON -> GROUP BY -> ORDER BY",
+          "FROM & JOIN -> ON -> GROUP BY -> ORDER BY -> SELECT",
+          "ON -> GROUP BY -> FROM & JOIN -> ORDER BY -> SELECT",
+          "SELECT -> ORDER BY -> GROUP BY -> FROM & JOIN"
+        ],
+        answer: 1,
+        explanation: "Secara konseptual SQL memproses FROM & JOIN -> ON -> GROUP BY -> ORDER BY -> SELECT."
+      },
+      {
+        type: "builder",
+        prompt: "Tampilkan <code>Nama_venue, Harga_sewa</code> dari <code>data_venue</code> urut dari harga sewa termurah:",
+        tokens: ["ORDER BY Harga_sewa ASC;", "FROM data_venue", "SELECT Nama_venue, Harga_sewa"],
+        correctOrder: ["SELECT Nama_venue, Harga_sewa", "FROM data_venue", "ORDER BY Harga_sewa ASC;"],
+        explanation: "Percobaan 3 ORDER BY Praktikum 6: gunakan ORDER BY Harga_sewa ASC."
+      },
+      {
+        type: "builder",
+        prompt: "Gabungkan <code>data_event</code> dengan <code>data_venue</code> lewat <code>Venue_id</code>:",
+        tokens: ["ON data_event.Venue_id = data_venue.Venue_id;", "INNER JOIN data_venue", "FROM data_event"],
+        correctOrder: ["FROM data_event", "INNER JOIN data_venue", "ON data_event.Venue_id = data_venue.Venue_id;"],
+        explanation: "INNER JOIN mencocokkan Venue_id di kedua tabel."
+      },
+      {
+        type: "mcq",
+        prompt: "Agar semua klien tetap muncul di hasil query meskipun belum pernah menyelenggarakan event, gunakan...",
+        options: ["INNER JOIN", "LEFT JOIN dari data_klien ke data_event", "RIGHT JOIN dari data_klien ke data_event", "WHERE Klien_id IS NULL"],
+        answer: 1,
+        explanation: "LEFT JOIN dari tabel data_klien mempertahankan seluruh data klien."
+      },
+      {
+        type: "builder",
+        prompt: "Hitung total <code>Jumlah_peserta</code> berdasarkan <code>Jenis_event</code>:",
+        tokens: ["GROUP BY Jenis_event;", "FROM data_event", "SELECT Jenis_event, SUM(Jumlah_peserta)"],
+        correctOrder: ["SELECT Jenis_event, SUM(Jumlah_peserta)", "FROM data_event", "GROUP BY Jenis_event;"],
+        explanation: "SUM(Jumlah_peserta) dijumlahkan per Jenis_event."
+      },
+      {
+        type: "builder",
+        prompt: "Tampilkan <code>Status_Booking</code> dan total biaya venue dari <code>booking_order</code>:",
+        tokens: ["GROUP BY Status_Booking;", "FROM booking_order", "SELECT Status_Booking, SUM(Total_biaya_venue)"],
+        correctOrder: ["SELECT Status_Booking, SUM(Total_biaya_venue)", "FROM booking_order", "GROUP BY Status_Booking;"],
+        explanation: "Percobaan 6 Praktikum 6: GROUP BY Status_Booking."
+      },
+      {
+        type: "mcq",
+        prompt: "Pada <code>ORDER BY id_prodi ASC, nama DESC;</code> yang terjadi adalah...",
+        options: [
+          "Diurutkan berdasarkan id_prodi naik dulu, lalu nama turun di tiap id_prodi",
+          "Diurutkan berdasarkan nama dulu, baru id_prodi",
+          "Hanya kolom terakhir yang dipakai",
+          "Query error"
+        ],
+        answer: 0,
+        explanation: "ORDER BY multi-kolom mengurutkan dari kolom pertama ke kolom kedua."
+      },
+      {
+        type: "builder",
+        prompt: "Tampilkan event yang pesertanya minimal <code>100</code>, hitung per <code>Jenis_event</code>:",
+        tokens: ["GROUP BY Jenis_event;", "WHERE Jumlah_peserta >= 100", "FROM data_event", "SELECT Jenis_event, COUNT(*)"],
+        correctOrder: ["SELECT Jenis_event, COUNT(*)", "FROM data_event", "WHERE Jumlah_peserta >= 100", "GROUP BY Jenis_event;"],
+        explanation: "WHERE menyaring baris peserta >= 100 sebelum dikelompokkan GROUP BY."
+      },
+      {
+        type: "builder",
+        prompt: "Tampilkan <code>Jenis_event</code> yang rata-rata pesertanya lebih dari <code>150</code>:",
+        tokens: ["HAVING AVG(Jumlah_peserta) > 150;", "GROUP BY Jenis_event", "FROM data_event", "SELECT Jenis_event, AVG(Jumlah_peserta)"],
+        correctOrder: ["SELECT Jenis_event, AVG(Jumlah_peserta)", "FROM data_event", "GROUP BY Jenis_event", "HAVING AVG(Jumlah_peserta) > 150;"],
+        explanation: "Syarat rata-rata peserta > 150 memakai HAVING setelah GROUP BY."
+      },
+      {
+        type: "mcq",
+        prompt: "Untuk mencari total sisa pembayaran dari seluruh booking yang masih memiliki tagihan, kondisi WHERE yang tepat adalah...",
+        options: ["WHERE Sisa_pembayaran > 0", "WHERE Sisa_pembayaran = 0", "HAVING Sisa_pembayaran IS NULL", "ORDER BY Sisa_pembayaran"],
+        answer: 0,
+        explanation: "Booking yang masih memiliki tagihan memiliki Sisa_pembayaran > 0."
+      }
+    ]
   }
 ];

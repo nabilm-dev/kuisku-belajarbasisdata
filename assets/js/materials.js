@@ -140,5 +140,44 @@ JOIN produk ON transaksi.id_produk = produk.id_produk
 GROUP BY produk.id_produk, produk.nama_produk
 HAVING SUM(transaksi.total_harga) > 2000000;`,
     tip: "Untuk menghubungkan transaksi ke nama_kategori, kamu bisa JOIN ke produk dulu lalu JOIN lagi ke kategori!"
+  },
+  {
+    id: "modul-p6-join-orderby",
+    title: "Modul 6 (Praktikum 6): JOIN (INNER/LEFT/RIGHT), ORDER BY 2 Kolom & db_banquet_event",
+    badge: "Praktikum 6 • Lengkap",
+    summary: "Materi dosen Praktikum 6: JOIN antar 2–4 tabel, ORDER BY multi-kolom, urutan konseptual query, dan studi kasus db_banquet_event.",
+    sections: [
+      {
+        heading: "1. INNER JOIN, LEFT JOIN & RIGHT JOIN",
+        points: [
+          "<strong>INNER JOIN:</strong> Hanya data yang punya pasangan cocok di kedua tabel.",
+          "<strong>LEFT JOIN:</strong> Seluruh data tabel kiri tetap tampil (yang tidak punya pasangan bernilai <code>NULL</code>, dan jika dihitung <code>COUNT(tabel_kanan.id)</code> hasilnya <code>0</code>).",
+          "<strong>RIGHT JOIN:</strong> Kebalikan LEFT JOIN — seluruh data tabel kanan tetap tampil."
+        ]
+      },
+      {
+        heading: "2. ORDER BY 2 Kolom & Urutan Konseptual SQL",
+        points: [
+          "<strong>ORDER BY 2 kolom:</strong> <code>ORDER BY id_prodi ASC, nama DESC;</code> mengurutkan <code>id_prodi</code> naik dulu, lalu <code>nama</code> turun di tiap prodi.",
+          "<strong>Urutan proses konseptual SQL:</strong> 1) <code>FROM</code> & <code>JOIN</code> → 2) <code>ON</code> → 3) <code>GROUP BY</code> → 4) <code>ORDER BY</code> → 5) <code>SELECT</code>. <em>(Catatan: saat menulis query, <code>SELECT</code> tetap ditulis paling awal!)</em>"
+        ]
+      },
+      {
+        heading: "3. Tabel Studi Kasus db_banquet_event (Praktikum 6)",
+        points: [
+          "<code>data_venue(venue_id, nama_venue, jenis_venue, kapasitas_max, harga_sewa, lokasi)</code>",
+          "<code>data_klien(klien_id, nama_organisasi_klien, kategori_klien, nama_pic, kota)</code>",
+          "<code>data_event(event_id, nama_event, jenis_event, tanggal_event, jumlah_peserta, venue_id, klien_id)</code>",
+          "<code>booking_order(booking_id, event_id, status_booking, total_biaya_venue, sisa_pembayaran)</code>"
+        ]
+      }
+    ],
+    codeExample: `-- Contoh Praktikum 6 (LEFT JOIN + GROUP BY + ORDER BY):
+SELECT prodi.nama_prodi, COUNT(mahasiswa.nim) AS jumlah_mahasiswa
+FROM prodi
+LEFT JOIN mahasiswa ON prodi.id_prodi = mahasiswa.id_prodi
+GROUP BY prodi.id_prodi, prodi.nama_prodi
+ORDER BY jumlah_mahasiswa DESC;`,
+    tip: "Di Praktikum 6, untuk menghitung jumlah event tiap venue (termasuk venue yang 0 event), gunakan LEFT JOIN lalu COUNT(data_event.Event_id)!"
   }
 ];

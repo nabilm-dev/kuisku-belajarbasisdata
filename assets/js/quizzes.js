@@ -339,5 +339,81 @@ window.KUISKU_QUIZZES = [
         explanation: "Hubungkan transaksi -> produk (via id_produk) lalu produk -> kategori (via id_kategori), lalu GROUP BY kategori."
       }
     ]
+  },
+  {
+    id: "kuis-p6-join-orderby",
+    title: "Kuis 6 (Praktikum 6): JOIN, ORDER BY & db_banquet_event",
+    course: "Basis Data",
+    durationMinutes: 25,
+    badge: "Praktikum 6",
+    description: "Latihan soal Praktikum 6: INNER/LEFT/RIGHT JOIN, ORDER BY 2 kolom, urutan konseptual SQL, serta studi kasus db_banquet_event.",
+    questions: [
+      {
+        id: 1,
+        type: "mcq",
+        text: "Berdasarkan catatan Praktikum 6, manakah <strong>urutan pemrosesan konseptual</strong> query SQL yang benar?",
+        options: [
+          "SELECT -> FROM & JOIN -> ON -> GROUP BY -> ORDER BY",
+          "FROM & JOIN -> ON -> GROUP BY -> ORDER BY -> SELECT",
+          "ON -> FROM & JOIN -> SELECT -> GROUP BY -> ORDER BY",
+          "GROUP BY -> FROM & JOIN -> ON -> ORDER BY -> SELECT"
+        ],
+        answer: 1,
+        explanation: "Secara konseptual SQL memproses FROM & JOIN -> ON -> GROUP BY -> ORDER BY -> SELECT (meski SELECT tetap ditulis paling awal)."
+      },
+      {
+        id: 2,
+        type: "mcq",
+        text: "Pada <code>ORDER BY id_prodi ASC, nama DESC;</code>, bagaimana urutan data yang dihasilkan?",
+        options: [
+          "Semua nama diurutkan Z–A terlebih dahulu, baru id_prodi A–Z",
+          "id_prodi diurutkan menaik (ASC), lalu di dalam tiap id_prodi, nama diurutkan menurun (DESC)",
+          "Hanya id_prodi yang diurutkan, nama diabaikan",
+          "Terjadi error karena tidak boleh ada 2 kolom di ORDER BY"
+        ],
+        answer: 1,
+        explanation: "Pengurutan dilakukan berurutan dari kolom pertama (id_prodi ASC), lalu kolom kedua (nama DESC) untuk tiap kelompok."
+      },
+      {
+        id: 3,
+        type: "mcq",
+        text: "Agar program studi yang belum memiliki mahasiswa tetap tampil dengan jumlah <code>0</code>, query yang tepat adalah...",
+        options: [
+          "FROM prodi INNER JOIN mahasiswa ... COUNT(*)",
+          "FROM prodi LEFT JOIN mahasiswa ... COUNT(mahasiswa.nim)",
+          "FROM prodi RIGHT JOIN mahasiswa ... COUNT(*)",
+          "FROM mahasiswa LEFT JOIN prodi ... COUNT(*)"
+        ],
+        answer: 1,
+        explanation: "LEFT JOIN dari prodi ke mahasiswa mempertahankan semua prodi, dan COUNT(mahasiswa.nim) bernilai 0 jika tidak ada mahasiswa."
+      },
+      {
+        id: 4,
+        type: "sql",
+        text: "Latihan Praktikum 6 (<code>db_banquet_event</code>): Tampilkan <code>data_event.Event_id</code>, <code>data_event.Nama_event</code>, dan <code>data_venue.Nama_venue</code> menggunakan <code>INNER JOIN</code>.",
+        placeholder: "SELECT data_event.Event_id, ...",
+        sampleAnswer: "SELECT data_event.Event_id, data_event.Nama_event, data_venue.Nama_venue FROM data_event INNER JOIN data_venue ON data_event.Venue_id = data_venue.Venue_id;",
+        requiredTokens: ["select", "event_id", "nama_event", "nama_venue", "from", "data_event", "inner join", "data_venue", "on", "venue_id"],
+        explanation: "Percobaan 1 Praktikum 6: gabungkan data_event dan data_venue lewat Venue_id."
+      },
+      {
+        id: 5,
+        type: "sql",
+        text: "Latihan Praktikum 6: Hitung total <code>Total_biaya_venue</code> berdasarkan <code>Status_Booking</code> dari tabel <code>booking_order</code>.",
+        placeholder: "SELECT Status_Booking, SUM(...) ...",
+        sampleAnswer: "SELECT Status_Booking, SUM(Total_biaya_venue) AS Total_Biaya FROM booking_order GROUP BY Status_Booking;",
+        requiredTokens: ["select", "status_booking", "sum(", "total_biaya_venue", "from", "booking_order", "group by", "status_booking"],
+        explanation: "Percobaan 6 Praktikum 6: GROUP BY Status_Booking."
+      },
+      {
+        id: 6,
+        type: "sql",
+        text: "Latihan Praktikum 6: Tampilkan <code>Jenis_event</code> dan <code>AVG(Jumlah_peserta) AS Rata_Rata_Peserta</code> dari <code>data_event</code> yang rata-rata pesertanya lebih dari <code>150</code>, urutkan dari rata-rata tertinggi.",
+        placeholder: "SELECT Jenis_event, AVG(Jumlah_peserta) ...",
+        sampleAnswer: "SELECT Jenis_event, AVG(Jumlah_peserta) AS Rata_Rata_Peserta FROM data_event GROUP BY Jenis_event HAVING AVG(Jumlah_peserta) > 150 ORDER BY Rata_Rata_Peserta DESC;",
+        requiredTokens: ["select", "jenis_event", "avg(", "jumlah_peserta", "from", "data_event", "group by", "jenis_event", "having", "150", "order by", "desc"],
+        explanation: "Percobaan 6 (HAVING) Praktikum 6: GROUP BY Jenis_event HAVING AVG(Jumlah_peserta) > 150 ORDER BY Rata_Rata_Peserta DESC;"
+      }
+    ]
   }
 ];
