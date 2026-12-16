@@ -126,9 +126,6 @@
         <span class="fw-bold d-none d-sm-inline ms-1">Belajar Basis Data</span>
       </div>
       <div class="d-flex align-items-center gap-2">
-        <button type="button" id="toggleUnlimitedBtn" class="btn btn-sm btn-outline-danger rounded-pill fw-bold" title="Aktifkan/Nonaktifkan Hati Unlimited">
-          <i class="bi bi-infinity me-1"></i> <span id="unlimitedBtnText">Mode Unlimited</span>
-        </button>
         <div class="duo-pill text-danger" title="Nyawa / Hati">
           <i class="bi bi-heart-fill"></i> <span id="heartsCount">5</span>
         </div>
@@ -210,12 +207,16 @@
   <script>
     (function () {
       const units = window.KUISKU_DUOLINGO_UNITS || [];
+      const currentUser = JSON.parse(localStorage.getItem('kuisku_user') || '{}');
       let state = JSON.parse(localStorage.getItem('kuisku_duo_state') || 'null') || {
         hearts: 5,
-        unlimitedHearts: false,
+        unlimitedHearts: !!currentUser.unlimited,
         xp: 0,
         completedUnits: []
       };
+      if (currentUser.unlimited) {
+        state.unlimitedHearts = true;
+      }
 
       function saveState() {
         localStorage.setItem('kuisku_duo_state', JSON.stringify(state));
@@ -223,18 +224,6 @@
         document.getElementById('xpCount').textContent = state.xp;
         document.getElementById('streakCount').textContent = state.completedUnits.length;
         document.getElementById('noHeartsBanner').classList.toggle('d-none', state.unlimitedHearts || state.hearts > 0);
-
-        const toggleBtn = document.getElementById('toggleUnlimitedBtn');
-        const toggleText = document.getElementById('unlimitedBtnText');
-        if (state.unlimitedHearts) {
-          toggleBtn.classList.remove('btn-outline-danger');
-          toggleBtn.classList.add('btn-danger', 'text-white');
-          toggleText.textContent = 'Unlimited ON';
-        } else {
-          toggleBtn.classList.add('btn-outline-danger');
-          toggleBtn.classList.remove('btn-danger', 'text-white');
-          toggleText.textContent = 'Mode Unlimited';
-        }
       }
 
       function renderPath() {
@@ -484,14 +473,6 @@
 
       document.getElementById('restoreHeartsBtn').addEventListener('click', () => {
         state.hearts = 5;
-        saveState();
-      });
-
-      document.getElementById('toggleUnlimitedBtn').addEventListener('click', () => {
-        state.unlimitedHearts = !state.unlimitedHearts;
-        if (state.unlimitedHearts && state.hearts <= 0) {
-          state.hearts = 5;
-        }
         saveState();
       });
 
