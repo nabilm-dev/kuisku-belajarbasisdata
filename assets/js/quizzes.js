@@ -19,34 +19,34 @@ window.KUISKU_QUIZZES = [
       {
         id: 2,
         type: "sql",
-        text: "Tuliskan query untuk menampilkan kolom <code>nama</code> dan <code>semester</code> dari tabel <code>mahasiswa</code> yang <strong>tidak</strong> berada pada <code>semester = 2</code> (gunakan <code>NOT</code> atau <code>&lt;&gt;</code>).",
-        placeholder: "SELECT nama, semester FROM mahasiswa WHERE ...",
-        sampleAnswer: "SELECT nama, semester FROM mahasiswa WHERE NOT semester = 2;",
-        requiredTokens: ["select", "nama", "semester", "from", "mahasiswa", "where", "semester", "2"],
-        explanation: "Bisa memakai WHERE NOT semester = 2; atau WHERE semester <> 2;"
+        text: "Dari tabel <code>produk</code> (<code>id_produk, nama_produk, id_kategori, harga</code>), tampilkan <code>nama_produk</code> dan <code>harga</code> untuk produk yang harganya di atas <code>1000000</code>.",
+        placeholder: "SELECT nama_produk, harga FROM produk WHERE ...",
+        sampleAnswer: "SELECT nama_produk, harga FROM produk WHERE harga > 1000000;",
+        requiredTokens: ["select", "nama_produk", "harga", "from", "produk", "where", "harga", ">", "1000000"],
+        explanation: "Gunakan WHERE harga > 1000000 pada tabel produk."
       },
       {
         id: 3,
         type: "sql",
-        text: "Latihan Dosen 5a: Tuliskan query untuk menampilkan <code>nama</code>, <code>prodi</code>, dan <code>ipk</code> dari tabel <code>mahasiswa</code> yang memiliki <code>ipk > 3.20</code>, diurutkan dari IPK tertinggi.",
-        placeholder: "SELECT nama, prodi, ipk FROM mahasiswa ...",
-        sampleAnswer: "SELECT nama, prodi, ipk FROM mahasiswa WHERE ipk > 3.20 ORDER BY ipk DESC;",
-        requiredTokens: ["select", "nama", "prodi", "ipk", "from", "mahasiswa", "where", "ipk", ">", "3.2", "order by", "desc"],
-        explanation: "Gabungkan pemilihan kolom, WHERE ipk > 3.20, dan ORDER BY ipk DESC;"
+        text: "Dari tabel <code>data_venue</code> (<code>Venue_id, Nama_venue, Jenis_venue, Kapasitas_max, Harga_sewa, Lokasi</code>), tampilkan <code>Nama_venue</code> dan <code>Kapasitas_max</code> yang kapasitasnya <code>>= 200</code>, urutkan dari kapasitas terbesar.",
+        placeholder: "SELECT Nama_venue, Kapasitas_max FROM data_venue ...",
+        sampleAnswer: "SELECT Nama_venue, Kapasitas_max FROM data_venue WHERE Kapasitas_max >= 200 ORDER BY Kapasitas_max DESC;",
+        requiredTokens: ["select", "nama_venue", "kapasitas_max", "from", "data_venue", "where", "kapasitas_max", ">=", "200", "order by", "desc"],
+        explanation: "Gunakan WHERE Kapasitas_max >= 200 ORDER BY Kapasitas_max DESC;"
       },
       {
         id: 4,
         type: "sql",
-        text: "Latihan Dosen 5b: Tuliskan query untuk menampilkan <code>nim</code> dan <code>nama</code> mahasiswa prodi <code>'Informatika'</code> dengan <code>ipk >= 3.00</code> dan <code>semester = 2</code>.",
-        placeholder: "SELECT nim, nama FROM mahasiswa WHERE ...",
-        sampleAnswer: "SELECT nim, nama FROM mahasiswa WHERE prodi = 'Informatika' AND ipk >= 3.00 AND semester = 2;",
-        requiredTokens: ["select", "nim", "nama", "from", "mahasiswa", "where", "prodi", "'informatika'", "and", "ipk", ">=", "3", "semester", "2"],
-        explanation: "Gabungkan seluruh syarat dengan operator AND."
+        text: "Dari tabel <code>booking_order</code> (<code>Booking_id, Event_id, Status_Booking, Total_biaya_venue, Sisa_pembayaran</code>), tampilkan <code>Booking_id</code> dan <code>Status_Booking</code> yang statusnya <strong>bukan</strong> <code>'Confirmed'</code> (pakai <code>&lt;&gt;</code> atau <code>NOT</code>).",
+        placeholder: "SELECT Booking_id, Status_Booking FROM booking_order WHERE ...",
+        sampleAnswer: "SELECT Booking_id, Status_Booking FROM booking_order WHERE Status_Booking <> 'Confirmed';",
+        requiredTokens: ["select", "booking_id", "status_booking", "from", "booking_order", "where", "status_booking", "'confirmed'"],
+        explanation: "Gunakan WHERE Status_Booking <> 'Confirmed'; (atau != 'Confirmed' atau NOT Status_Booking = 'Confirmed')."
       },
       {
         id: 5,
         type: "sql",
-        text: "Latihan Dosen 5d: Tampilkan <code>nama</code>, <code>semester</code>, dan <code>ipk</code> mahasiswa pada <code>semester = 2</code> atau <code>semester = 4</code> yang memiliki <code>ipk > 3.00</code> (gunakan tanda kurung pada OR).",
+        text: "Latihan Dosen 5d: Dari tabel <code>mahasiswa</code>, tampilkan <code>nama</code>, <code>semester</code>, dan <code>ipk</code> untuk <code>semester = 2</code> atau <code>semester = 4</code> yang memiliki <code>ipk > 3.00</code> (pakai tanda kurung pada OR).",
         placeholder: "SELECT nama, semester, ipk FROM mahasiswa WHERE (...)",
         sampleAnswer: "SELECT nama, semester, ipk FROM mahasiswa WHERE (semester = 2 OR semester = 4) AND ipk > 3.00;",
         requiredTokens: ["select", "nama", "semester", "ipk", "from", "mahasiswa", "where", "(", "semester = 2", "or", "semester = 4", ")", "and", "ipk > 3"],
@@ -55,11 +55,11 @@ window.KUISKU_QUIZZES = [
       {
         id: 6,
         type: "sql",
-        text: "Latihan Dosen 5d: Tampilkan <code>nim</code>, <code>nama</code>, dan <code>prodi</code> mahasiswa yang berada di <code>semester = 4</code> atau <code>6</code>, tetapi bukan dari prodi <code>'Manajemen'</code>.",
-        placeholder: "SELECT nim, nama, prodi FROM mahasiswa WHERE (...)",
-        sampleAnswer: "SELECT nim, nama, prodi FROM mahasiswa WHERE (semester = 4 OR semester = 6) AND prodi <> 'Manajemen';",
-        requiredTokens: ["select", "nim", "nama", "prodi", "from", "mahasiswa", "where", "(", "semester = 4", "or", "semester = 6", ")", "and", "prodi", "'manajemen'"],
-        explanation: "Gunakan (semester = 4 OR semester = 6) AND prodi <> 'Manajemen'."
+        text: "Dari tabel <code>data_event</code> (<code>Event_id, Nama_event, Jenis_event, Jumlah_peserta</code>), tampilkan <code>Nama_event</code> dan <code>Jenis_event</code> untuk jenis <code>'Seminar'</code> atau <code>'Wedding'</code> yang pesertanya <code>>= 100</code>.",
+        placeholder: "SELECT Nama_event, Jenis_event FROM data_event WHERE (...)",
+        sampleAnswer: "SELECT Nama_event, Jenis_event FROM data_event WHERE (Jenis_event = 'Seminar' OR Jenis_event = 'Wedding') AND Jumlah_peserta >= 100;",
+        requiredTokens: ["select", "nama_event", "jenis_event", "from", "data_event", "where", "jenis_event", "'seminar'", "'wedding'", "jumlah_peserta", ">=", "100"],
+        explanation: "Gabungkan (Jenis_event = 'Seminar' OR Jenis_event = 'Wedding') AND Jumlah_peserta >= 100;"
       }
     ]
   },
@@ -74,16 +74,16 @@ window.KUISKU_QUIZZES = [
       {
         id: 1,
         type: "sql",
-        text: "Tuliskan query untuk menampilkan daftar <code>prodi</code> yang unik (tanpa duplikat) dari tabel <code>mahasiswa</code> menggunakan <code>DISTINCT</code>.",
-        placeholder: "SELECT DISTINCT ...",
-        sampleAnswer: "SELECT DISTINCT prodi FROM mahasiswa;",
-        requiredTokens: ["select", "distinct", "prodi", "from", "mahasiswa"],
-        explanation: "SELECT DISTINCT prodi FROM mahasiswa; menghilangkan nama prodi yang kembar."
+        text: "Dari tabel <code>data_klien</code> (<code>Klien_id, Nama_organisasi_klien, Kategori_klien, Kota</code>), tampilkan daftar <code>Kota</code> yang unik (tanpa duplikat) menggunakan <code>DISTINCT</code>.",
+        placeholder: "SELECT DISTINCT Kota FROM data_klien;",
+        sampleAnswer: "SELECT DISTINCT Kota FROM data_klien;",
+        requiredTokens: ["select", "distinct", "kota", "from", "data_klien"],
+        explanation: "SELECT DISTINCT Kota FROM data_klien; menghilangkan nama kota yang kembar."
       },
       {
         id: 2,
         type: "sql",
-        text: "Tuliskan query untuk menampilkan <code>nim</code> dan <code>nama</code> mahasiswa yang namanya memiliki <strong>tepat 3 karakter</strong> dan diawali huruf <code>E</code> menggunakan <code>LIKE</code>.",
+        text: "Dari tabel <code>mahasiswa</code>, tampilkan <code>nim</code> dan <code>nama</code> mahasiswa yang namanya memiliki <strong>tepat 3 karakter</strong> dan diawali huruf <code>E</code> menggunakan <code>LIKE</code>.",
         placeholder: "SELECT nim, nama FROM mahasiswa WHERE ...",
         sampleAnswer: "SELECT nim, nama FROM mahasiswa WHERE nama LIKE 'E__';",
         requiredTokens: ["select", "nim", "nama", "from", "mahasiswa", "where", "nama", "like", "'e__'"],
@@ -92,38 +92,38 @@ window.KUISKU_QUIZZES = [
       {
         id: 3,
         type: "sql",
-        text: "Tuliskan query untuk menampilkan <code>nama</code> dan <code>prodi</code> mahasiswa yang namanya mengandung huruf <code>a</code> menggunakan <code>LIKE</code>, urutkan berdasarkan <code>nama</code> secara alfabetis (<code>ASC</code>).",
-        placeholder: "SELECT nama, prodi FROM mahasiswa WHERE ...",
-        sampleAnswer: "SELECT nama, prodi FROM mahasiswa WHERE nama LIKE '%a%' ORDER BY nama ASC;",
-        requiredTokens: ["select", "nama", "prodi", "from", "mahasiswa", "where", "nama", "like", "'%a%'", "order by", "nama"],
-        explanation: "Gabungkan WHERE nama LIKE '%a%' dengan ORDER BY nama ASC;"
+        text: "Dari tabel <code>data_venue</code>, tampilkan <code>Nama_venue</code> dan <code>Jenis_venue</code> yang namanya mengandung kata <code>'Ballroom'</code> menggunakan <code>LIKE</code>.",
+        placeholder: "SELECT Nama_venue, Jenis_venue FROM data_venue WHERE ...",
+        sampleAnswer: "SELECT Nama_venue, Jenis_venue FROM data_venue WHERE Nama_venue LIKE '%Ballroom%';",
+        requiredTokens: ["select", "nama_venue", "jenis_venue", "from", "data_venue", "where", "nama_venue", "like", "'%ballroom%'"],
+        explanation: "Wildcard % di depan dan belakang ('%Ballroom%') mencari kata Ballroom di posisi mana saja."
       },
       {
         id: 4,
         type: "sql",
-        text: "Tuliskan query untuk menampilkan <code>nama</code> dan <code>ipk</code> mahasiswa dengan <code>ipk</code> antara <code>3.20</code> sampai <code>3.80</code> menggunakan <code>BETWEEN</code>, lalu batasi hanya <code>3</code> baris teratas (<code>LIMIT 3</code>).",
-        placeholder: "SELECT nama, ipk FROM mahasiswa WHERE ...",
-        sampleAnswer: "SELECT nama, ipk FROM mahasiswa WHERE ipk BETWEEN 3.20 AND 3.80 LIMIT 3;",
-        requiredTokens: ["select", "nama", "ipk", "from", "mahasiswa", "where", "ipk", "between", "3.2", "and", "3.8", "limit", "3"],
-        explanation: "Gunakan WHERE ipk BETWEEN 3.20 AND 3.80 LIMIT 3;"
+        text: "Dari tabel <code>produk</code>, tampilkan <code>nama_produk</code> dan <code>harga</code> yang harganya antara <code>150000</code> sampai <code>1500000</code> menggunakan <code>BETWEEN</code>, urutkan dari termurah.",
+        placeholder: "SELECT nama_produk, harga FROM produk WHERE ...",
+        sampleAnswer: "SELECT nama_produk, harga FROM produk WHERE harga BETWEEN 150000 AND 1500000 ORDER BY harga ASC;",
+        requiredTokens: ["select", "nama_produk", "harga", "from", "produk", "where", "harga", "between", "150000", "and", "1500000", "order by", "harga"],
+        explanation: "Gunakan WHERE harga BETWEEN 150000 AND 1500000 ORDER BY harga ASC;"
       },
       {
         id: 5,
         type: "sql",
-        text: "Latihan Dosen 5c: Tampilkan <code>nim</code> dan <code>nama</code> mahasiswa yang namanya <strong>diakhiri huruf a</strong> menggunakan <code>LIKE</code>.",
-        placeholder: "SELECT nim, nama FROM mahasiswa WHERE ...",
-        sampleAnswer: "SELECT nim, nama FROM mahasiswa WHERE nama LIKE '%a';",
-        requiredTokens: ["select", "nim", "nama", "from", "mahasiswa", "where", "nama", "like", "'%a'"],
-        explanation: "Wildcard % di depan ('%a') mencari teks yang diakhiri huruf a."
+        text: "Dari tabel <code>transaksi</code> (<code>id_transaksi, tanggal, id_produk, jumlah, total_harga</code>), tampilkan <code>id_transaksi</code> dan <code>total_harga</code> yang jumlah barangnya (<code>jumlah</code>) antara <code>2</code> sampai <code>5</code>, batasi <code>3</code> baris (<code>LIMIT 3</code>).",
+        placeholder: "SELECT id_transaksi, total_harga FROM transaksi WHERE ...",
+        sampleAnswer: "SELECT id_transaksi, total_harga FROM transaksi WHERE jumlah BETWEEN 2 AND 5 LIMIT 3;",
+        requiredTokens: ["select", "id_transaksi", "total_harga", "from", "transaksi", "where", "jumlah", "between", "2", "and", "5", "limit", "3"],
+        explanation: "Gunakan WHERE jumlah BETWEEN 2 AND 5 LIMIT 3;"
       },
       {
         id: 6,
         type: "sql",
-        text: "Latihan Dosen 5c: Tampilkan <code>nama</code>, <code>prodi</code>, dan <code>ipk</code> mahasiswa dari prodi <code>'Informatika'</code> dan <code>'Manajemen'</code> menggunakan operator <code>IN</code>.",
-        placeholder: "SELECT nama, prodi, ipk FROM mahasiswa WHERE ...",
-        sampleAnswer: "SELECT nama, prodi, ipk FROM mahasiswa WHERE prodi IN ('Informatika', 'Manajemen');",
-        requiredTokens: ["select", "nama", "prodi", "ipk", "from", "mahasiswa", "where", "prodi", "in", "'informatika'", "'manajemen'"],
-        explanation: "WHERE prodi IN ('Informatika', 'Manajemen');"
+        text: "Dari tabel <code>data_klien</code>, tampilkan <code>Nama_organisasi_klien</code>, <code>Nama_pic</code>, dan <code>Kota</code> untuk klien yang berasal dari kota <code>'Jakarta'</code> atau <code>'Bandung'</code> menggunakan operator <code>IN</code>.",
+        placeholder: "SELECT Nama_organisasi_klien, Nama_pic, Kota FROM data_klien WHERE ...",
+        sampleAnswer: "SELECT Nama_organisasi_klien, Nama_pic, Kota FROM data_klien WHERE Kota IN ('Jakarta', 'Bandung');",
+        requiredTokens: ["select", "nama_organisasi_klien", "nama_pic", "kota", "from", "data_klien", "where", "kota", "in", "'jakarta'", "'bandung'"],
+        explanation: "WHERE Kota IN ('Jakarta', 'Bandung');"
       }
     ]
   },
