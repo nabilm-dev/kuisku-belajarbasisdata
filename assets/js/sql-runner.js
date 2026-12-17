@@ -1,9 +1,6 @@
 (function () {
-  let dbReady = false;
-
   function initKuiskuDb() {
-    if (dbReady || typeof alasql === 'undefined') return;
-    dbReady = true;
+    if (typeof alasql === 'undefined') return;
 
     alasql('CREATE TABLE IF NOT EXISTS prodi (id_prodi STRING, nama_prodi STRING)');
     alasql('DELETE FROM prodi');
@@ -207,6 +204,17 @@
     booking_order: ['Booking_id', 'Event_id', 'Status_Booking', 'Total_biaya_venue', 'Sisa_pembayaran']
   };
 
+  function detectDmlTarget(sql) {
+    const normalized = sql.replace(/--.*$/gm, '').trim();
+    let match = normalized.match(/^INSERT\s+INTO\s+([a-zA-Z0-9_]+)/i);
+    if (match) return { dmlType: 'INSERT', targetTable: match[1] };
+    match = normalized.match(/^UPDATE\s+([a-zA-Z0-9_]+)/i);
+    if (match) return { dmlType: 'UPDATE', targetTable: match[1] };
+    match = normalized.match(/^DELETE\s+FROM\s+([a-zA-Z0-9_]+)/i);
+    if (match) return { dmlType: 'DELETE', targetTable: match[1] };
+    return null;
+  }
+
   window.runKuiskuSql = function (sql) {
     if (typeof alasql === 'undefined') {
       return { ok: false, error: 'Mesin SQL (AlaSQL) belum termuat.' };
@@ -217,7 +225,24 @@
       return { ok: false, error: 'Query kosong.' };
     }
     try {
+      const dmlInfo = detectDmlTarget(cleaned);
       const res = alasql(cleaned);
+
+      if (dmlInfo && typeof res === 'number') {
+        const previewRows = alasql('SELECT * FROM ' + dmlInfo.targetTable);
+        const rows = Array.isArray(previewRows) ? previewRows : [];
+        const columns = rows.length > 0 ? Object.keys(rows[0]) : [];
+        return {
+          ok: true,
+          isDml: true,
+          dmlType: dmlInfo.dmlType,
+          targetTable: dmlInfo.targetTable,
+          affectedRows: res,
+          columns,
+          rows
+        };
+      }
+
       const rows = Array.isArray(res) ? res : [];
       const columns = rows.length > 0 ? Object.keys(rows[0]) : [];
       return { ok: true, columns, rows };
@@ -230,8 +255,11 @@
     if (!result.ok) {
       return `<div class="alert alert-danger py-2 px-3 small mb-0"><i class="bi bi-exclamation-triangle-fill me-1"></i> <strong>Error SQL:</strong> ${escapeHtml(result.error)}</div>`;
     }
+    const dmlBanner = result.isDml
+      ? `<div class="alert alert-success py-2 px-3 small mb-2"><i class="bi bi-check-circle-fill me-1"></i> Query <strong>${escapeHtml(result.dmlType)}</strong> berhasil dijalankan (<strong>${result.affectedRows}</strong> baris terpengaruh). Kondisi tabel <code>${escapeHtml(result.targetTable)}</code> setelah diubah:</div>`
+      : '';
     if (result.rows.length === 0) {
-      return `<div class="alert alert-secondary py-2 px-3 small mb-0">${emptyMsg || 'Query berhasil dijalankan, tetapi menghasilkan 0 baris.'}</div>`;
+      return dmlBanner + `<div class="alert alert-secondary py-2 px-3 small mb-0">${emptyMsg || 'Query berhasil dijalankan, tetapi menghasilkan 0 baris.'}</div>`;
     }
     const headers = result.columns.map(c => `<th class="text-nowrap">${escapeHtml(c)}</th>`).join('');
     const body = result.rows.map(r => {
@@ -239,6 +267,7 @@
       return `<tr>${cells}</tr>`;
     }).join('');
     return `
+      ${dmlBanner}
       <div class="table-responsive border rounded">
         <table class="table table-sm table-striped table-hover mb-0 small">
           <thead class="table-primary"><tr>${headers}</tr></thead>

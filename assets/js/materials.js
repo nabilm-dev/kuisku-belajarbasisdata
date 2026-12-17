@@ -180,5 +180,32 @@ JOIN produk ON transaksi.id_produk = produk.id_produk
 GROUP BY produk.id_produk, produk.nama_produk
 HAVING SUM(transaksi.total_harga) > 2000000;`,
     tip: "Untuk menghubungkan transaksi ke nama_kategori, kamu bisa JOIN ke produk dulu lalu JOIN lagi ke kategori!"
+  },
+  {
+    id: "modul-dml-crud",
+    title: "Modul 7: Manipulasi Data (INSERT, UPDATE, DELETE)",
+    badge: "DML • Lengkap",
+    summary: "Perintah Data Manipulation Language (DML) untuk menambah baris baru, mengubah nilai kolom, dan menghapus baris data.",
+    sections: [
+      {
+        heading: "1. Menambah Data (INSERT INTO)",
+        points: [
+          "<code>INSERT INTO nama_tabel (kolom1, kolom2) VALUES (nilai1, nilai2);</code>",
+          "Nilai teks wajib diapit tanda petik satu (<code>'Jakarta'</code>), sedangkan angka ditulis langsung (<code>4.8</code>)."
+        ]
+      },
+      {
+        heading: "2. Mengubah & Menghapus Data (UPDATE & DELETE)",
+        points: [
+          "<code>UPDATE nama_tabel SET kolom1 = nilai_baru WHERE kondisi;</code>",
+          "<code>DELETE FROM nama_tabel WHERE kondisi;</code>",
+          "<strong>Peringatan Penting:</strong> Selalu sertakan klausa <code>WHERE</code> pada <code>UPDATE</code> dan <code>DELETE</code> agar tidak mengubah/menghapus seluruh baris tabel!"
+        ]
+      }
+    ],
+    codeExample: `INSERT INTO driver (id_driver, nama_driver, kota, rating, kendaraan) VALUES ('DRV06', 'Nadia', 'Yogyakarta', 4.8, 'Motor');
+UPDATE menu SET harga = 25000 WHERE id_menu = 'M01';
+DELETE FROM perjalanan WHERE status = 'Dibatalkan';`,
+    tip: "Sebelum menjalankan UPDATE atau DELETE di database nyata, biasakan cek dulu datanya pakai SELECT dengan kondisi WHERE yang sama!"
   }
 ];

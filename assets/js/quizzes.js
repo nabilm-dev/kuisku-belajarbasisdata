@@ -598,5 +598,105 @@ window.KUISKU_QUIZZES = [
         explanation: "Gabungkan perjalanan dan driver, GROUP BY driver.kendaraan, hitung COUNT dan SUM(tarif), lalu urutkan DESC."
       }
     ]
+  },
+  {
+    id: "kuis-dml-insert-update-delete",
+    title: "Kuis 7: Manipulasi Data (INSERT, UPDATE, DELETE)",
+    course: "Basis Data",
+    durationMinutes: 25,
+    badge: "DML • 10 Soal",
+    description: "10 soal full query SQL untuk menambah data baru, memperbarui isi kolom, dan menghapus baris data dengan syarat tertentu.",
+    questions: [
+      {
+        id: 1,
+        type: "sql",
+        text: "Tambahkan 1 baris data baru ke tabel <code>driver</code> (<code>id_driver, nama_driver, kota, rating, kendaraan</code>) dengan nilai: <code>id_driver</code> <code>'DRV06'</code>, <code>nama_driver</code> <code>'Nadia'</code>, <code>kota</code> <code>'Yogyakarta'</code>, <code>rating</code> <code>4.8</code>, dan <code>kendaraan</code> <code>'Motor'</code>.",
+        placeholder: "Tulis query SQL...",
+        sampleAnswer: "INSERT INTO driver (id_driver, nama_driver, kota, rating, kendaraan) VALUES ('DRV06', 'Nadia', 'Yogyakarta', 4.8, 'Motor');",
+        requiredTokens: ["insert", "into", "driver", "values", "'drv06'", "'nadia'", "'yogyakarta'", "4.8", "'motor'"],
+        explanation: "Gunakan perintah INSERT INTO driver (...) VALUES (...); dengan urutan kolom dan nilai yang sesuai."
+      },
+      {
+        id: 2,
+        type: "sql",
+        text: "Masukkan 1 menu baru ke tabel <code>menu</code> (<code>id_menu, nama_menu, kategori, harga</code>) dengan <code>id_menu</code> <code>'M06'</code>, <code>nama_menu</code> <code>'Red Velvet Latte'</code>, <code>kategori</code> <code>'Minuman'</code>, dan <code>harga</code> <code>30000</code>.",
+        placeholder: "Tulis query SQL...",
+        sampleAnswer: "INSERT INTO menu (id_menu, nama_menu, kategori, harga) VALUES ('M06', 'Red Velvet Latte', 'Minuman', 30000);",
+        requiredTokens: ["insert", "into", "menu", "values", "'m06'", "'red velvet latte'", "'minuman'", "30000"],
+        explanation: "Gunakan INSERT INTO menu (id_menu, nama_menu, kategori, harga) VALUES ('M06', 'Red Velvet Latte', 'Minuman', 30000);"
+      },
+      {
+        id: 3,
+        type: "sql",
+        text: "Tambahkan 1 artis baru ke tabel <code>artis</code> (<code>id_artis, nama_artis, negara</code>) dengan <code>id_artis</code> <code>'ART05'</code>, <code>nama_artis</code> <code>'Tulus'</code>, dan <code>negara</code> <code>'Indonesia'</code>.",
+        placeholder: "Tulis query SQL...",
+        sampleAnswer: "INSERT INTO artis (id_artis, nama_artis, negara) VALUES ('ART05', 'Tulus', 'Indonesia');",
+        requiredTokens: ["insert", "into", "artis", "values", "'art05'", "'tulus'", "'indonesia'"],
+        explanation: "Gunakan INSERT INTO artis (id_artis, nama_artis, negara) VALUES ('ART05', 'Tulus', 'Indonesia');"
+      },
+      {
+        id: 4,
+        type: "sql",
+        text: "Perbarui data pada tabel <code>menu</code> (<code>id_menu, nama_menu, kategori, harga</code>): ubah <code>harga</code> menjadi <code>25000</code> khusus untuk menu yang memiliki <code>id_menu</code> <code>'M01'</code>.",
+        placeholder: "Tulis query SQL...",
+        sampleAnswer: "UPDATE menu SET harga = 25000 WHERE id_menu = 'M01';",
+        requiredTokens: ["update", "menu", "set", "harga", "25000", "where", "id_menu", "'m01'"],
+        explanation: "Gunakan UPDATE menu SET harga = 25000 WHERE id_menu = 'M01'; agar hanya menu M01 yang berubah."
+      },
+      {
+        id: 5,
+        type: "sql",
+        text: "Ubah data pada tabel <code>driver</code> (<code>id_driver, nama_driver, kota, rating, kendaraan</code>): atur <code>rating</code> menjadi <code>4.9</code> dan <code>kota</code> menjadi <code>'Jakarta'</code> untuk pengemudi dengan <code>id_driver</code> <code>'DRV02'</code>.",
+        placeholder: "Tulis query SQL...",
+        sampleAnswer: "UPDATE driver SET rating = 4.9, kota = 'Jakarta' WHERE id_driver = 'DRV02';",
+        requiredTokens: ["update", "driver", "set", "rating", "4.9", "kota", "'jakarta'", "where", "id_driver", "'drv02'"],
+        explanation: "Beberapa kolom bisa diubah sekaligus dipisahkan tanda koma di klausa SET."
+      },
+      {
+        id: 6,
+        type: "sql",
+        text: "Perbarui tabel <code>pemain</code> (<code>id_pemain, nickname, role, id_tim, poin_kill</code>): tambahkan <code>10</code> ke nilai <code>poin_kill</code> saat ini khusus untuk pemain ber-nickname <code>'Kuro'</code>.",
+        placeholder: "Tulis query SQL...",
+        sampleAnswer: "UPDATE pemain SET poin_kill = poin_kill + 10 WHERE nickname = 'Kuro';",
+        requiredTokens: ["update", "pemain", "set", "poin_kill", "+", "10", "where", "nickname", "'kuro'"],
+        explanation: "Gunakan ekspresi poin_kill = poin_kill + 10 dengan WHERE nickname = 'Kuro'."
+      },
+      {
+        id: 7,
+        type: "sql",
+        text: "Perbarui tabel <code>lagu</code> (<code>id_lagu, judul, genre, id_artis, durasi_detik, jumlah_putar</code>): ubah <code>genre</code> menjadi <code>'Alternative'</code> untuk semua lagu yang saat ini bergenre <code>'Indie'</code>.",
+        placeholder: "Tulis query SQL...",
+        sampleAnswer: "UPDATE lagu SET genre = 'Alternative' WHERE genre = 'Indie';",
+        requiredTokens: ["update", "lagu", "set", "genre", "'alternative'", "where", "genre", "'indie'"],
+        explanation: "Gunakan UPDATE lagu SET genre = 'Alternative' WHERE genre = 'Indie';"
+      },
+      {
+        id: 8,
+        type: "sql",
+        text: "Hapus baris data pada tabel <code>perjalanan</code> (<code>id_trip, id_driver, tanggal, jarak_km, tarif, status</code>) khusus untuk perjalanan yang memiliki <code>status</code> <code>'Dibatalkan'</code>.",
+        placeholder: "Tulis query SQL...",
+        sampleAnswer: "DELETE FROM perjalanan WHERE status = 'Dibatalkan';",
+        requiredTokens: ["delete", "from", "perjalanan", "where", "status", "'dibatalkan'"],
+        explanation: "Selalu sertakan klausa WHERE pada DELETE FROM agar tidak menghapus seluruh isi tabel."
+      },
+      {
+        id: 9,
+        type: "sql",
+        text: "Hapus data pesanan pada tabel <code>pesanan_kafe</code> (<code>id_order, id_menu, tanggal, qty, total_bayar, metode_bayar</code>) yang dibayar menggunakan <code>'Debit'</code>.",
+        placeholder: "Tulis query SQL...",
+        sampleAnswer: "DELETE FROM pesanan_kafe WHERE metode_bayar = 'Debit';",
+        requiredTokens: ["delete", "from", "pesanan_kafe", "where", "metode_bayar", "'debit'"],
+        explanation: "Gunakan DELETE FROM pesanan_kafe WHERE metode_bayar = 'Debit';"
+      },
+      {
+        id: 10,
+        type: "sql",
+        text: "Hapus data pemain pada tabel <code>pemain</code> (<code>id_pemain, nickname, role, id_tim, poin_kill</code>) yang memiliki <code>poin_kill</code> kurang dari <code>50</code>.",
+        placeholder: "Tulis query SQL...",
+        sampleAnswer: "DELETE FROM pemain WHERE poin_kill < 50;",
+        requiredTokens: ["delete", "from", "pemain", "where", "poin_kill", "<", "50"],
+        explanation: "Gunakan DELETE FROM pemain WHERE poin_kill < 50;"
+      }
+    ]
   }
 ];
