@@ -176,11 +176,23 @@
           const currentVal = answers[q.id] || '';
           area.innerHTML = `
             <label for="sqlAnswerInput" class="form-label fw-semibold small text-muted">Jawaban Query SQL:</label>
-            <textarea id="sqlAnswerInput" class="form-control code-editor" rows="6" placeholder="${q.placeholder || 'Tulis SQL di sini...'}">${currentVal}</textarea>
+            <textarea id="sqlAnswerInput" class="form-control code-editor mb-2" rows="6" placeholder="${q.placeholder || 'Tulis SQL di sini...'}">${currentVal}</textarea>
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <button type="button" class="btn btn-sm btn-outline-primary fw-semibold" id="runSqlBtn">
+                <i class="bi bi-play-fill me-1"></i> Run Code (Lihat Hasil Tabel)
+              </button>
+              <small class="text-muted">Uji query kamu dulu sebelum lanjut/selesai.</small>
+            </div>
+            <div id="liveSqlOutput"></div>
           `;
           document.getElementById('sqlAnswerInput').addEventListener('input', function () {
             answers[q.id] = this.value;
             renderNav();
+          });
+          document.getElementById('runSqlBtn').addEventListener('click', function () {
+            const sql = document.getElementById('sqlAnswerInput').value.trim();
+            const out = document.getElementById('liveSqlOutput');
+            out.innerHTML = window.renderSqlTable(window.runKuiskuSql(sql));
           });
         }
 
