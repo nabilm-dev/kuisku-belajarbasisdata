@@ -5,97 +5,97 @@ window.KUISKU_QUIZZES = [
     course: "Basis Data",
     durationMinutes: 25,
     badge: "Praktikum 5 • 10 Soal",
-    description: "10 soal full query SQL Praktikum 5 tanpa bocoran kata kunci: tentukan sendiri operator perbandingan dan logika yang tepat.",
+    description: "10 soal full query SQL dengan studi kasus baru (Ojek Online, Streaming Musik, Kafe & E-Sports) untuk melatih logika penyaringan.",
     questions: [
       {
         id: 1,
         type: "sql",
-        text: "Dari tabel <code>mahasiswa</code>, tampilkan <code>nim</code>, <code>nama</code>, dan <code>ipk</code> untuk mahasiswa program studi <code>'Informatika'</code> yang memiliki <code>ipk</code> di atas <code>3.00</code>, lalu urutkan dari IPK tertinggi.",
+        text: "Dari tabel <code>driver</code> (<code>id_driver, nama_driver, kota, rating, kendaraan</code>), tampilkan <code>nama_driver</code> dan <code>rating</code> untuk pengemudi di kota <code>'Jakarta'</code> yang memiliki <code>rating</code> di atas <code>4.7</code>, urutkan dari rating tertinggi.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT nim, nama, ipk FROM mahasiswa WHERE prodi = 'Informatika' AND ipk > 3.00 ORDER BY ipk DESC;",
-        requiredTokens: ["select", "nim", "nama", "ipk", "from", "mahasiswa", "where", "prodi", "'informatika'", "ipk", ">", "3", "order by", "desc"],
-        explanation: "Gunakan WHERE prodi = 'Informatika' AND ipk > 3.00 ORDER BY ipk DESC;"
+        sampleAnswer: "SELECT nama_driver, rating FROM driver WHERE kota = 'Jakarta' AND rating > 4.7 ORDER BY rating DESC;",
+        requiredTokens: ["select", "nama_driver", "rating", "from", "driver", "where", "kota", "'jakarta'", "rating", ">", "4.7", "order by", "desc"],
+        explanation: "Gunakan WHERE kota = 'Jakarta' AND rating > 4.7 ORDER BY rating DESC;"
       },
       {
         id: 2,
         type: "sql",
-        text: "Dari tabel <code>produk</code>, tampilkan <code>nama_produk</code> dan <code>harga</code> untuk produk yang harganya lebih dari <code>1000000</code>, urutkan dari harga termurah.",
+        text: "Dari tabel <code>menu</code> (<code>id_menu, nama_menu, kategori, harga</code>), tampilkan <code>nama_menu</code> dan <code>harga</code> untuk menu dengan <code>harga</code> maksimal <code>25000</code>, urutkan dari yang termurah.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT nama_produk, harga FROM produk WHERE harga > 1000000 ORDER BY harga ASC;",
-        requiredTokens: ["select", "nama_produk", "harga", "from", "produk", "where", "harga", ">", "1000000", "order by", "harga"],
-        explanation: "Gunakan WHERE harga > 1000000 ORDER BY harga ASC;"
+        sampleAnswer: "SELECT nama_menu, harga FROM menu WHERE harga <= 25000 ORDER BY harga ASC;",
+        requiredTokens: ["select", "nama_menu", "harga", "from", "menu", "where", "harga", "<=", "25000", "order by", "harga"],
+        explanation: "Maksimal 25000 berarti <= 25000, lalu ORDER BY harga ASC."
       },
       {
         id: 3,
         type: "sql",
-        text: "Dari tabel <code>data_venue</code>, tampilkan <code>Nama_venue</code>, <code>Lokasi</code>, dan <code>Kapasitas_max</code> untuk venue dengan kapasitas minimal <code>200</code> orang, urutkan dari kapasitas terbesar.",
+        text: "Dari tabel <code>lagu</code> (<code>id_lagu, judul, genre, id_artis, durasi_detik, jumlah_putar</code>), tampilkan <code>judul</code> dan <code>jumlah_putar</code> untuk lagu yang diputar minimal <code>1000000</code> kali, urutkan dari yang paling populer.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT Nama_venue, Lokasi, Kapasitas_max FROM data_venue WHERE Kapasitas_max >= 200 ORDER BY Kapasitas_max DESC;",
-        requiredTokens: ["select", "nama_venue", "lokasi", "kapasitas_max", "from", "data_venue", "where", "kapasitas_max", ">=", "200", "order by", "desc"],
-        explanation: "Minimal 200 berarti >= 200, urutkan terbesar dengan ORDER BY Kapasitas_max DESC;"
+        sampleAnswer: "SELECT judul, jumlah_putar FROM lagu WHERE jumlah_putar >= 1000000 ORDER BY jumlah_putar DESC;",
+        requiredTokens: ["select", "judul", "jumlah_putar", "from", "lagu", "where", "jumlah_putar", ">=", "1000000", "order by", "desc"],
+        explanation: "Minimal 1000000 berarti >= 1000000, urutkan populer dengan ORDER BY jumlah_putar DESC."
       },
       {
         id: 4,
         type: "sql",
-        text: "Dari tabel <code>booking_order</code>, tampilkan <code>Booking_id</code>, <code>Status_Booking</code>, dan <code>Sisa_pembayaran</code> untuk pesanan yang statusnya selain <code>'Confirmed'</code>.",
+        text: "Dari tabel <code>perjalanan</code> (<code>id_trip, id_driver, tanggal, jarak_km, tarif, status</code>), tampilkan <code>id_trip</code>, <code>tarif</code>, dan <code>status</code> untuk perjalanan yang statusnya selain <code>'Dibatalkan'</code>.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT Booking_id, Status_Booking, Sisa_pembayaran FROM booking_order WHERE Status_Booking <> 'Confirmed';",
-        requiredTokens: ["select", "booking_id", "status_booking", "sisa_pembayaran", "from", "booking_order", "where", "status_booking", "'confirmed'"],
-        explanation: "Selain 'Confirmed' bisa ditulis Status_Booking <> 'Confirmed', != 'Confirmed', atau NOT Status_Booking = 'Confirmed'."
+        sampleAnswer: "SELECT id_trip, tarif, status FROM perjalanan WHERE status <> 'Dibatalkan';",
+        requiredTokens: ["select", "id_trip", "tarif", "status", "from", "perjalanan", "where", "status", "'dibatalkan'"],
+        explanation: "Selain 'Dibatalkan' bisa ditulis status <> 'Dibatalkan' atau != 'Dibatalkan' atau NOT status = 'Dibatalkan'."
       },
       {
         id: 5,
         type: "sql",
-        text: "Bagian akademik ingin melihat <code>nama</code>, <code>semester</code>, dan <code>ipk</code> dari tabel <code>mahasiswa</code> yang berada di <code>semester</code> <code>2</code> atau <code>4</code> serta memiliki <code>ipk</code> di atas <code>3.00</code>.",
+        text: "Dari tabel <code>driver</code>, tampilkan <code>nama_driver</code>, <code>kota</code>, dan <code>kendaraan</code> untuk pengemudi di kota <code>'Jakarta'</code> atau <code>'Bandung'</code> yang mengendarai <code>'Motor'</code>.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT nama, semester, ipk FROM mahasiswa WHERE (semester = 2 OR semester = 4) AND ipk > 3.00;",
-        requiredTokens: ["select", "nama", "semester", "ipk", "from", "mahasiswa", "where", "(", "semester", "2", "4", ")", "ipk", "3"],
-        explanation: "Gunakan tanda kurung pada (semester = 2 OR semester = 4) sebelum digabung AND ipk > 3.00."
+        sampleAnswer: "SELECT nama_driver, kota, kendaraan FROM driver WHERE (kota = 'Jakarta' OR kota = 'Bandung') AND kendaraan = 'Motor';",
+        requiredTokens: ["select", "nama_driver", "kota", "kendaraan", "from", "driver", "where", "(", "kota", "'jakarta'", "'bandung'", ")", "kendaraan", "'motor'"],
+        explanation: "Bungkus (kota = 'Jakarta' OR kota = 'Bandung') dengan kurung sebelum digabung AND kendaraan = 'Motor'."
       },
       {
         id: 6,
         type: "sql",
-        text: "Dari tabel <code>data_event</code>, tampilkan <code>Nama_event</code>, <code>Jenis_event</code>, dan <code>Jumlah_peserta</code> untuk acara berjenis <code>'Seminar'</code> atau <code>'Wedding'</code> dengan jumlah peserta minimal <code>100</code>.",
+        text: "Dari tabel <code>pemain</code> (<code>id_pemain, nickname, role, id_tim, poin_kill</code>), tampilkan <code>nickname</code>, <code>role</code>, dan <code>poin_kill</code> untuk pemain ber-role <code>'Jungler'</code> atau <code>'Goldlaner'</code> yang poin kill-nya di atas <code>100</code>.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT Nama_event, Jenis_event, Jumlah_peserta FROM data_event WHERE (Jenis_event = 'Seminar' OR Jenis_event = 'Wedding') AND Jumlah_peserta >= 100;",
-        requiredTokens: ["select", "nama_event", "jenis_event", "jumlah_peserta", "from", "data_event", "where", "jenis_event", "'seminar'", "'wedding'", "jumlah_peserta", ">=", "100"],
-        explanation: "Gunakan (Jenis_event = 'Seminar' OR Jenis_event = 'Wedding') AND Jumlah_peserta >= 100;"
+        sampleAnswer: "SELECT nickname, role, poin_kill FROM pemain WHERE (role = 'Jungler' OR role = 'Goldlaner') AND poin_kill > 100;",
+        requiredTokens: ["select", "nickname", "role", "poin_kill", "from", "pemain", "where", "role", "'jungler'", "'goldlaner'", "poin_kill", ">", "100"],
+        explanation: "Gunakan (role = 'Jungler' OR role = 'Goldlaner') AND poin_kill > 100;"
       },
       {
         id: 7,
         type: "sql",
-        text: "Dari tabel <code>transaksi</code>, tampilkan <code>id_transaksi</code>, <code>tanggal</code>, dan <code>total_harga</code> untuk transaksi dengan <code>jumlah</code> barang minimal <code>5</code> dan total harga maksimal <code>2000000</code>.",
+        text: "Dari tabel <code>pesanan_kafe</code> (<code>id_order, id_menu, tanggal, qty, total_bayar, metode_bayar</code>), tampilkan <code>id_order</code>, <code>qty</code>, dan <code>total_bayar</code> yang dibayar memakai <code>'QRIS'</code> dengan <code>qty >= 3</code>.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT id_transaksi, tanggal, total_harga FROM transaksi WHERE jumlah >= 5 AND total_harga <= 2000000;",
-        requiredTokens: ["select", "id_transaksi", "tanggal", "total_harga", "from", "transaksi", "where", "jumlah", ">=", "5", "total_harga", "<=", "2000000"],
-        explanation: "Minimal 5 (>= 5) dan maksimal 2000000 (<= 2000000) digabung dengan AND."
+        sampleAnswer: "SELECT id_order, qty, total_bayar FROM pesanan_kafe WHERE metode_bayar = 'QRIS' AND qty >= 3;",
+        requiredTokens: ["select", "id_order", "qty", "total_bayar", "from", "pesanan_kafe", "where", "metode_bayar", "'qris'", "qty", ">=", "3"],
+        explanation: "Gabungkan metode_bayar = 'QRIS' AND qty >= 3."
       },
       {
         id: 8,
         type: "sql",
-        text: "Dari tabel <code>data_klien</code>, tampilkan <code>Nama_organisasi_klien</code>, <code>Nama_pic</code>, dan <code>Kota</code> bagi klien berkategori <code>'Corporate'</code> atau <code>'Education'</code> yang tidak berasal dari kota <code>'Jakarta'</code>.",
+        text: "Dari tabel <code>lagu</code>, tampilkan <code>judul</code>, <code>genre</code>, dan <code>durasi_detik</code> untuk lagu bergenre <code>'Indie'</code> atau <code>'Pop'</code> yang durasinya kurang dari <code>200</code> detik.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT Nama_organisasi_klien, Nama_pic, Kota FROM data_klien WHERE (Kategori_klien = 'Corporate' OR Kategori_klien = 'Education') AND Kota <> 'Jakarta';",
-        requiredTokens: ["select", "nama_organisasi_klien", "nama_pic", "kota", "from", "data_klien", "where", "kategori_klien", "'corporate'", "'education'", "kota", "'jakarta'"],
-        explanation: "Gabungkan kategori dengan kurung lalu tambahkan AND Kota <> 'Jakarta'."
+        sampleAnswer: "SELECT judul, genre, durasi_detik FROM lagu WHERE (genre = 'Indie' OR genre = 'Pop') AND durasi_detik < 200;",
+        requiredTokens: ["select", "judul", "genre", "durasi_detik", "from", "lagu", "where", "genre", "'indie'", "'pop'", "durasi_detik", "<", "200"],
+        explanation: "Gunakan (genre = 'Indie' OR genre = 'Pop') AND durasi_detik < 200;"
       },
       {
         id: 9,
         type: "sql",
-        text: "Dari tabel <code>mahasiswa</code>, tampilkan <code>nim</code>, <code>nama</code>, dan <code>prodi</code> untuk mahasiswa yang berada di <code>semester</code> <code>4</code> atau <code>6</code>, tetapi tidak berasal dari prodi <code>'Manajemen'</code>.",
+        text: "Dari tabel <code>perjalanan</code>, tampilkan <code>id_trip</code>, <code>jarak_km</code>, dan <code>tarif</code> untuk trip yang berjarak lebih dari <code>10</code> km serta tidak berstatus <code>'Dibatalkan'</code>.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT nim, nama, prodi FROM mahasiswa WHERE (semester = 4 OR semester = 6) AND prodi <> 'Manajemen';",
-        requiredTokens: ["select", "nim", "nama", "prodi", "from", "mahasiswa", "where", "(", "semester", "4", "6", ")", "prodi", "'manajemen'"],
-        explanation: "Gunakan (semester = 4 OR semester = 6) AND prodi <> 'Manajemen'."
+        sampleAnswer: "SELECT id_trip, jarak_km, tarif FROM perjalanan WHERE jarak_km > 10 AND status <> 'Dibatalkan';",
+        requiredTokens: ["select", "id_trip", "jarak_km", "tarif", "from", "perjalanan", "where", "jarak_km", ">", "10", "status", "'dibatalkan'"],
+        explanation: "Gunakan jarak_km > 10 AND status <> 'Dibatalkan'."
       },
       {
         id: 10,
         type: "sql",
-        text: "Dari tabel <code>produk</code>, tampilkan <code>nama_produk</code> dan <code>harga</code> untuk produk pada <code>id_kategori</code> <code>1</code> atau <code>4</code> yang harganya di bawah <code>3000000</code>, urutkan dari yang termahal.",
+        text: "Dari tabel <code>menu</code>, tampilkan <code>nama_menu</code> dan <code>harga</code> untuk menu berkategori <code>'Minuman'</code> yang harganya tidak sama dengan <code>18000</code>, urutkan dari harga termahal.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT nama_produk, harga FROM produk WHERE (id_kategori = 1 OR id_kategori = 4) AND harga < 3000000 ORDER BY harga DESC;",
-        requiredTokens: ["select", "nama_produk", "harga", "from", "produk", "where", "id_kategori", "1", "4", "harga", "<", "3000000", "order by", "desc"],
-        explanation: "Gunakan (id_kategori = 1 OR id_kategori = 4) AND harga < 3000000 ORDER BY harga DESC;"
+        sampleAnswer: "SELECT nama_menu, harga FROM menu WHERE kategori = 'Minuman' AND harga <> 18000 ORDER BY harga DESC;",
+        requiredTokens: ["select", "nama_menu", "harga", "from", "menu", "where", "kategori", "'minuman'", "harga", "18000", "order by", "desc"],
+        explanation: "Gunakan kategori = 'Minuman' AND harga <> 18000 ORDER BY harga DESC."
       }
     ]
   },
@@ -105,97 +105,97 @@ window.KUISKU_QUIZZES = [
     course: "Basis Data",
     durationMinutes: 25,
     badge: "Praktikum 5 • 10 Soal",
-    description: "10 soal full query SQL untuk pencarian pola teks, rentang nilai, daftar pilihan, nilai unik, dan pembatasan baris tanpa bocoran fungsi.",
+    description: "10 soal full query SQL skenario baru untuk pencarian pola teks, rentang nilai, daftar pilihan, nilai unik, dan pembatasan baris.",
     questions: [
       {
         id: 1,
         type: "sql",
-        text: "Dari tabel <code>data_klien</code>, tampilkan daftar <code>Kota</code> asal klien tanpa ada nama kota yang muncul lebih dari satu kali.",
+        text: "Dari tabel <code>driver</code> (<code>id_driver, nama_driver, kota, rating, kendaraan</code>), tampilkan daftar <code>kota</code> asal pengemudi tanpa ada nama kota yang berulang.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT DISTINCT Kota FROM data_klien;",
-        requiredTokens: ["select", "distinct", "kota", "from", "data_klien"],
-        explanation: "Gunakan DISTINCT untuk menghilangkan baris duplikat."
+        sampleAnswer: "SELECT DISTINCT kota FROM driver;",
+        requiredTokens: ["select", "distinct", "kota", "from", "driver"],
+        explanation: "Gunakan DISTINCT untuk menampilkan nilai unik."
       },
       {
         id: 2,
         type: "sql",
-        text: "Dari tabel <code>mahasiswa</code>, tampilkan <code>nim</code> dan <code>nama</code> bagi mahasiswa yang namanya terdiri dari <strong>tepat 3 huruf</strong> dan berawalan huruf <code>E</code>.",
+        text: "Dari tabel <code>pemain</code> (<code>id_pemain, nickname, role, id_tim, poin_kill</code>), tampilkan <code>nickname</code> dan <code>role</code> bagi pemain yang nickname-nya terdiri dari <strong>tepat 3 huruf</strong> dan berawalan huruf <code>R</code>.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT nim, nama FROM mahasiswa WHERE nama LIKE 'E__';",
-        requiredTokens: ["select", "nim", "nama", "from", "mahasiswa", "where", "nama", "like", "'e__'"],
-        explanation: "Gunakan LIKE 'E__' (dua tanda garis bawah mewakili tepat dua huruf setelah E)."
+        sampleAnswer: "SELECT nickname, role FROM pemain WHERE nickname LIKE 'R__';",
+        requiredTokens: ["select", "nickname", "role", "from", "pemain", "where", "nickname", "like", "'r__'"],
+        explanation: "Pola 'R__' mencari kata 3 huruf berawalan R (cocok dengan 'Ryu')."
       },
       {
         id: 3,
         type: "sql",
-        text: "Dari tabel <code>data_venue</code>, tampilkan <code>Nama_venue</code>, <code>Jenis_venue</code>, dan <code>Harga_sewa</code> untuk venue yang namanya mengandung kata <code>'Ballroom'</code>, urutkan dari harga termurah.",
+        text: "Dari tabel <code>menu</code> (<code>id_menu, nama_menu, kategori, harga</code>), tampilkan <code>nama_menu</code> dan <code>harga</code> untuk menu yang namanya mengandung kata <code>'Latte'</code>.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT Nama_venue, Jenis_venue, Harga_sewa FROM data_venue WHERE Nama_venue LIKE '%Ballroom%' ORDER BY Harga_sewa ASC;",
-        requiredTokens: ["select", "nama_venue", "jenis_venue", "harga_sewa", "from", "data_venue", "where", "nama_venue", "like", "'%ballroom%'", "order by", "harga_sewa"],
-        explanation: "Gunakan LIKE '%Ballroom%' dan ORDER BY Harga_sewa ASC."
+        sampleAnswer: "SELECT nama_menu, harga FROM menu WHERE nama_menu LIKE '%Latte%';",
+        requiredTokens: ["select", "nama_menu", "harga", "from", "menu", "where", "nama_menu", "like", "'%latte%'"],
+        explanation: "Gunakan LIKE '%Latte%' untuk mencari kata Latte di bagian mana saja."
       },
       {
         id: 4,
         type: "sql",
-        text: "Dari tabel <code>produk</code>, tampilkan <code>nama_produk</code> dan <code>harga</code> untuk barang yang harganya berada pada kisaran <code>150000</code> hingga <code>1500000</code>, urutkan dari harga tertinggi.",
+        text: "Dari tabel <code>perjalanan</code> (<code>id_trip, id_driver, tanggal, jarak_km, tarif, status</code>), tampilkan <code>id_trip</code>, <code>jarak_km</code>, dan <code>tarif</code> untuk perjalanan dengan <code>tarif</code> di kisaran <code>20000</code> hingga <code>65000</code>, urutkan dari tarif termurah.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT nama_produk, harga FROM produk WHERE harga BETWEEN 150000 AND 1500000 ORDER BY harga DESC;",
-        requiredTokens: ["select", "nama_produk", "harga", "from", "produk", "where", "harga", "between", "150000", "and", "1500000", "order by", "desc"],
-        explanation: "Rentang inklusif menggunakan BETWEEN 150000 AND 1500000 lalu ORDER BY harga DESC."
+        sampleAnswer: "SELECT id_trip, jarak_km, tarif FROM perjalanan WHERE tarif BETWEEN 20000 AND 65000 ORDER BY tarif ASC;",
+        requiredTokens: ["select", "id_trip", "jarak_km", "tarif", "from", "perjalanan", "where", "tarif", "between", "20000", "and", "65000", "order by", "tarif"],
+        explanation: "Gunakan BETWEEN 20000 AND 65000 ORDER BY tarif ASC."
       },
       {
         id: 5,
         type: "sql",
-        text: "Dari tabel <code>transaksi</code>, tampilkan <code>id_transaksi</code>, <code>jumlah</code>, dan <code>total_harga</code> untuk pembelian dengan <code>jumlah</code> antara <code>2</code> sampai <code>5</code> unit, ambil hanya <code>3</code> data teratas.",
+        text: "Dari tabel <code>lagu</code> (<code>id_lagu, judul, genre, id_artis, durasi_detik, jumlah_putar</code>), tampilkan <code>judul</code> dan <code>jumlah_putar</code>, urutkan dari yang paling sering diputar dan ambil hanya <code>3</code> lagu teratas.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT id_transaksi, jumlah, total_harga FROM transaksi WHERE jumlah BETWEEN 2 AND 5 LIMIT 3;",
-        requiredTokens: ["select", "id_transaksi", "jumlah", "total_harga", "from", "transaksi", "where", "jumlah", "between", "2", "and", "5", "limit", "3"],
-        explanation: "Gunakan BETWEEN 2 AND 5 serta LIMIT 3."
+        sampleAnswer: "SELECT judul, jumlah_putar FROM lagu ORDER BY jumlah_putar DESC LIMIT 3;",
+        requiredTokens: ["select", "judul", "jumlah_putar", "from", "lagu", "order by", "desc", "limit", "3"],
+        explanation: "Gunakan ORDER BY jumlah_putar DESC LIMIT 3."
       },
       {
         id: 6,
         type: "sql",
-        text: "Dari tabel <code>data_klien</code>, tampilkan <code>Nama_organisasi_klien</code>, <code>Nama_pic</code>, dan <code>Kota</code> untuk klien yang berdomisili di <code>'Jakarta'</code> atau <code>'Bandung'</code> secara ringkas dalam satu daftar kondisi.",
+        text: "Dari tabel <code>pesanan_kafe</code> (<code>id_order, id_menu, tanggal, qty, total_bayar, metode_bayar</code>), tampilkan <code>id_order</code>, <code>metode_bayar</code>, dan <code>total_bayar</code> untuk pembayaran menggunakan <code>'QRIS'</code> atau <code>'Debit'</code> dalam satu daftar kondisi.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT Nama_organisasi_klien, Nama_pic, Kota FROM data_klien WHERE Kota IN ('Jakarta', 'Bandung');",
-        requiredTokens: ["select", "nama_organisasi_klien", "nama_pic", "kota", "from", "data_klien", "where", "kota", "in", "'jakarta'", "'bandung'"],
-        explanation: "Gunakan operator IN ('Jakarta', 'Bandung')."
+        sampleAnswer: "SELECT id_order, metode_bayar, total_bayar FROM pesanan_kafe WHERE metode_bayar IN ('QRIS', 'Debit');",
+        requiredTokens: ["select", "id_order", "metode_bayar", "total_bayar", "from", "pesanan_kafe", "where", "metode_bayar", "in", "'qris'", "'debit'"],
+        explanation: "Gunakan IN ('QRIS', 'Debit')."
       },
       {
         id: 7,
         type: "sql",
-        text: "Dari tabel <code>produk</code>, tampilkan <code>id_produk</code>, <code>nama_produk</code>, dan <code>harga</code> untuk barang yang namanya diawali huruf <code>'K'</code> dan berharga di atas <code>100000</code>.",
+        text: "Dari tabel <code>tim</code> (<code>id_tim, nama_tim, region</code>), tampilkan <code>nama_tim</code> dan <code>region</code> untuk tim yang berasal dari <code>'Indonesia'</code> atau <code>'Malaysia'</code>.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT id_produk, nama_produk, harga FROM produk WHERE nama_produk LIKE 'K%' AND harga > 100000;",
-        requiredTokens: ["select", "id_produk", "nama_produk", "harga", "from", "produk", "where", "nama_produk", "like", "'k%'", "harga", ">", "100000"],
-        explanation: "Gabungkan LIKE 'K%' dan harga > 100000."
+        sampleAnswer: "SELECT nama_tim, region FROM tim WHERE region IN ('Indonesia', 'Malaysia');",
+        requiredTokens: ["select", "nama_tim", "region", "from", "tim", "where", "region", "in", "'indonesia'", "'malaysia'"],
+        explanation: "Gunakan WHERE region IN ('Indonesia', 'Malaysia')."
       },
       {
         id: 8,
         type: "sql",
-        text: "Dari tabel <code>mahasiswa</code>, tampilkan <code>nim</code>, <code>nama</code>, dan <code>ipk</code> bagi mahasiswa dengan <code>ipk</code> di rentang <code>3.20</code> sampai <code>3.80</code>, urutkan berdasarkan <code>nama</code> sesuai abjad.",
+        text: "Dari tabel <code>lagu</code>, tampilkan <code>judul</code> dan <code>durasi_detik</code> bagi lagu yang durasinya berada di rentang <code>180</code> sampai <code>240</code> detik, urutkan dari durasi terpendek.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT nim, nama, ipk FROM mahasiswa WHERE ipk BETWEEN 3.20 AND 3.80 ORDER BY nama ASC;",
-        requiredTokens: ["select", "nim", "nama", "ipk", "from", "mahasiswa", "where", "ipk", "between", "3.2", "and", "3.8", "order by", "nama"],
-        explanation: "Gunakan BETWEEN 3.20 AND 3.80 dan ORDER BY nama ASC."
+        sampleAnswer: "SELECT judul, durasi_detik FROM lagu WHERE durasi_detik BETWEEN 180 AND 240 ORDER BY durasi_detik ASC;",
+        requiredTokens: ["select", "judul", "durasi_detik", "from", "lagu", "where", "durasi_detik", "between", "180", "and", "240", "order by", "durasi_detik"],
+        explanation: "Gunakan BETWEEN 180 AND 240 ORDER BY durasi_detik ASC."
       },
       {
         id: 9,
         type: "sql",
-        text: "Dari tabel <code>data_event</code>, tampilkan <code>Nama_event</code>, <code>Jenis_event</code>, dan <code>Tanggal_event</code> khusus untuk jenis acara <code>'Seminar'</code> atau <code>'Gala Dinner'</code> yang pesertanya lebih dari <code>50</code> orang.",
+        text: "Dari tabel <code>driver</code>, tampilkan <code>nama_driver</code> dan <code>kota</code> bagi pengemudi yang namanya diakhiri huruf <code>'a'</code>.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT Nama_event, Jenis_event, Tanggal_event FROM data_event WHERE Jenis_event IN ('Seminar', 'Gala Dinner') AND Jumlah_peserta > 50;",
-        requiredTokens: ["select", "nama_event", "jenis_event", "tanggal_event", "from", "data_event", "where", "jenis_event", "in", "'seminar'", "'gala dinner'", "jumlah_peserta", ">", "50"],
-        explanation: "Gunakan IN ('Seminar', 'Gala Dinner') AND Jumlah_peserta > 50."
+        sampleAnswer: "SELECT nama_driver, kota FROM driver WHERE nama_driver LIKE '%a';",
+        requiredTokens: ["select", "nama_driver", "kota", "from", "driver", "where", "nama_driver", "like", "'%a'"],
+        explanation: "Pola '%a' mencari nama yang berakhiran huruf a."
       },
       {
         id: 10,
         type: "sql",
-        text: "Dari tabel <code>booking_order</code>, tampilkan <code>Booking_id</code>, <code>Status_Booking</code>, dan <code>Sisa_pembayaran</code> untuk pesanan yang statusnya termasuk dalam daftar <code>'Pending'</code> atau <code>'Tentative'</code>, urutkan dari sisa pembayaran terbesar.",
+        text: "Dari tabel <code>pemain</code>, tampilkan <code>nickname</code>, <code>role</code>, dan <code>poin_kill</code> untuk pemain dengan <code>poin_kill</code> antara <code>80</code> sampai <code>130</code>, urutkan berdasarkan <code>nickname</code> sesuai abjad.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT Booking_id, Status_Booking, Sisa_pembayaran FROM booking_order WHERE Status_Booking IN ('Pending', 'Tentative') ORDER BY Sisa_pembayaran DESC;",
-        requiredTokens: ["select", "booking_id", "status_booking", "sisa_pembayaran", "from", "booking_order", "where", "status_booking", "in", "'pending'", "'tentative'", "order by", "desc"],
-        explanation: "Gunakan IN ('Pending', 'Tentative') ORDER BY Sisa_pembayaran DESC."
+        sampleAnswer: "SELECT nickname, role, poin_kill FROM pemain WHERE poin_kill BETWEEN 80 AND 130 ORDER BY nickname ASC;",
+        requiredTokens: ["select", "nickname", "role", "poin_kill", "from", "pemain", "where", "poin_kill", "between", "80", "and", "130", "order by", "nickname"],
+        explanation: "Gunakan BETWEEN 80 AND 130 ORDER BY nickname ASC."
       }
     ]
   },
@@ -205,97 +205,97 @@ window.KUISKU_QUIZZES = [
     course: "Basis Data",
     durationMinutes: 30,
     badge: "Praktikum 6 • 10 Soal",
-    description: "10 soal full query SQL Praktikum 6: penggabungan 2 tabel, pengurutan multi-kolom, dan pengelompokan sederhana tanpa bocoran sintaks.",
+    description: "10 soal full query SQL Praktikum 6 dengan skenario baru: penggabungan 2 tabel, pengurutan multi-kolom, dan pengelompokan sederhana.",
     questions: [
       {
         id: 1,
         type: "sql",
-        text: "Dari tabel <code>mahasiswa</code>, tampilkan <code>id_prodi</code>, <code>nama</code>, dan <code>ipk</code>, diurutkan berdasarkan <code>id_prodi</code> menaik terlebih dahulu lalu <code>nama</code> menurun di tiap prodinya.",
+        text: "Dari tabel <code>driver</code> (<code>id_driver, nama_driver, kota, rating, kendaraan</code>), tampilkan <code>kota</code>, <code>nama_driver</code>, dan <code>rating</code>, diurutkan berdasarkan <code>kota</code> sesuai abjad lalu <code>rating</code> tertinggi di tiap kota.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT id_prodi, nama, ipk FROM mahasiswa ORDER BY id_prodi ASC, nama DESC;",
-        requiredTokens: ["select", "id_prodi", "nama", "ipk", "from", "mahasiswa", "order by", "id_prodi", "asc", "nama", "desc"],
-        explanation: "Gunakan ORDER BY id_prodi ASC, nama DESC;"
+        sampleAnswer: "SELECT kota, nama_driver, rating FROM driver ORDER BY kota ASC, rating DESC;",
+        requiredTokens: ["select", "kota", "nama_driver", "rating", "from", "driver", "order by", "kota", "asc", "rating", "desc"],
+        explanation: "Gunakan ORDER BY kota ASC, rating DESC;"
       },
       {
         id: 2,
         type: "sql",
-        text: "Gabungkan tabel <code>prodi</code> dan <code>mahasiswa</code> (berdasarkan <code>id_prodi</code>) untuk menampilkan <code>prodi.nama_prodi</code> dan <code>mahasiswa.nama</code>, pastikan seluruh program studi tetap muncul meskipun belum memiliki mahasiswa.",
+        text: "Gabungkan tabel <code>tim</code> (<code>id_tim, nama_tim, region</code>) dan <code>pemain</code> (<code>id_pemain, nickname, role, id_tim, poin_kill</code>) lewat <code>id_tim</code> untuk menampilkan <code>tim.nama_tim</code> dan <code>pemain.nickname</code>; pastikan semua tim tetap muncul meskipun belum memiliki pemain.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT prodi.nama_prodi, mahasiswa.nama FROM prodi LEFT JOIN mahasiswa ON prodi.id_prodi = mahasiswa.id_prodi;",
-        requiredTokens: ["select", "nama_prodi", "nama", "from", "prodi", "left join", "mahasiswa", "on", "id_prodi"],
-        explanation: "Gunakan LEFT JOIN dari prodi ke mahasiswa agar prodi tanpa pasangan tetap tampil."
+        sampleAnswer: "SELECT tim.nama_tim, pemain.nickname FROM tim LEFT JOIN pemain ON tim.id_tim = pemain.id_tim;",
+        requiredTokens: ["select", "nama_tim", "nickname", "from", "tim", "left join", "pemain", "on", "id_tim"],
+        explanation: "Gunakan LEFT JOIN dari tim ke pemain agar Phantom Apex (yang belum punya pemain) tetap tampil."
       },
       {
         id: 3,
         type: "sql",
-        text: "Dari tabel <code>data_venue</code>, tampilkan <code>Nama_venue</code>, <code>Jenis_venue</code>, dan <code>Harga_sewa</code>, urutkan dari biaya sewa termurah hingga termahal.",
+        text: "Gabungkan tabel <code>lagu</code> (<code>id_lagu, judul, genre, id_artis</code>) dan <code>artis</code> (<code>id_artis, nama_artis, negara</code>) lewat <code>id_artis</code> untuk menampilkan <code>lagu.judul</code>, <code>lagu.genre</code>, dan <code>artis.nama_artis</code>.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT Nama_venue, Jenis_venue, Harga_sewa FROM data_venue ORDER BY Harga_sewa ASC;",
-        requiredTokens: ["select", "nama_venue", "jenis_venue", "harga_sewa", "from", "data_venue", "order by", "harga_sewa"],
-        explanation: "Gunakan ORDER BY Harga_sewa ASC;"
+        sampleAnswer: "SELECT lagu.judul, lagu.genre, artis.nama_artis FROM lagu INNER JOIN artis ON lagu.id_artis = artis.id_artis;",
+        requiredTokens: ["select", "judul", "genre", "nama_artis", "from", "lagu", "join", "artis", "on", "id_artis"],
+        explanation: "Gabungkan lagu dan artis berdasarkan id_artis."
       },
       {
         id: 4,
         type: "sql",
-        text: "Hubungkan tabel <code>data_event</code> dan <code>data_venue</code> (melalui <code>Venue_id</code>) untuk menampilkan <code>data_event.Event_id</code>, <code>data_event.Nama_event</code>, dan <code>data_venue.Nama_venue</code> khusus yang saling berpasangan.",
+        text: "Gabungkan tabel <code>perjalanan</code> (<code>id_trip, id_driver, tarif, status</code>) dan <code>driver</code> (<code>id_driver, nama_driver, kota</code>) lewat <code>id_driver</code> untuk menampilkan <code>perjalanan.id_trip</code>, <code>driver.nama_driver</code>, dan <code>perjalanan.tarif</code> khusus perjalanan berstatus <code>'Selesai'</code>.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT data_event.Event_id, data_event.Nama_event, data_venue.Nama_venue FROM data_event INNER JOIN data_venue ON data_event.Venue_id = data_venue.Venue_id;",
-        requiredTokens: ["select", "event_id", "nama_event", "nama_venue", "from", "data_event", "join", "data_venue", "on", "venue_id"],
-        explanation: "Gunakan INNER JOIN (atau JOIN) dengan ON data_event.Venue_id = data_venue.Venue_id."
+        sampleAnswer: "SELECT perjalanan.id_trip, driver.nama_driver, perjalanan.tarif FROM perjalanan INNER JOIN driver ON perjalanan.id_driver = driver.id_driver WHERE perjalanan.status = 'Selesai';",
+        requiredTokens: ["select", "id_trip", "nama_driver", "tarif", "from", "perjalanan", "join", "driver", "on", "id_driver", "where", "'selesai'"],
+        explanation: "Gabungkan perjalanan dan driver lalu saring WHERE perjalanan.status = 'Selesai'."
       },
       {
         id: 5,
         type: "sql",
-        text: "Dari tabel <code>booking_order</code>, tampilkan setiap <code>Status_Booking</code> beserta jumlah pesanannya (beri nama kolom <code>total_booking</code>).",
+        text: "Tampilkan seluruh <code>driver.nama_driver</code> beserta <code>perjalanan.id_trip</code> yang pernah dijalankannya (hubungkan lewat <code>id_driver</code>); pengemudi yang belum pernah mengambil perjalanan harus tetap muncul.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT Status_Booking, COUNT(*) AS total_booking FROM booking_order GROUP BY Status_Booking;",
-        requiredTokens: ["select", "status_booking", "count(*)", "from", "booking_order", "group by", "status_booking"],
-        explanation: "Gunakan COUNT(*) dan GROUP BY Status_Booking."
+        sampleAnswer: "SELECT driver.nama_driver, perjalanan.id_trip FROM driver LEFT JOIN perjalanan ON driver.id_driver = perjalanan.id_driver;",
+        requiredTokens: ["select", "nama_driver", "id_trip", "from", "driver", "left join", "perjalanan", "on", "id_driver"],
+        explanation: "Gunakan LEFT JOIN dari driver ke perjalanan agar Tono tetap muncul."
       },
       {
         id: 6,
         type: "sql",
-        text: "Dari tabel <code>data_event</code>, tampilkan <code>Nama_event</code>, <code>Jenis_event</code>, dan <code>Jumlah_peserta</code> untuk event yang pesertanya <code>>= 100</code>, urutkan dari jumlah peserta terbanyak.",
+        text: "Gabungkan tabel <code>pesanan_kafe</code> (<code>id_order, id_menu, qty, total_bayar</code>) dan <code>menu</code> (<code>id_menu, nama_menu, kategori</code>) lewat <code>id_menu</code> untuk menampilkan <code>pesanan_kafe.id_order</code>, <code>menu.nama_menu</code>, dan <code>pesanan_kafe.total_bayar</code>, urutkan dari total bayar tertinggi.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT Nama_event, Jenis_event, Jumlah_peserta FROM data_event WHERE Jumlah_peserta >= 100 ORDER BY Jumlah_peserta DESC;",
-        requiredTokens: ["select", "nama_event", "jenis_event", "jumlah_peserta", "from", "data_event", "where", "jumlah_peserta", ">=", "100", "order by", "desc"],
-        explanation: "Filter WHERE Jumlah_peserta >= 100 lalu ORDER BY Jumlah_peserta DESC."
+        sampleAnswer: "SELECT pesanan_kafe.id_order, menu.nama_menu, pesanan_kafe.total_bayar FROM pesanan_kafe INNER JOIN menu ON pesanan_kafe.id_menu = menu.id_menu ORDER BY pesanan_kafe.total_bayar DESC;",
+        requiredTokens: ["select", "id_order", "nama_menu", "total_bayar", "from", "pesanan_kafe", "join", "menu", "on", "id_menu", "order by", "desc"],
+        explanation: "Gabungkan pesanan_kafe dan menu lalu ORDER BY pesanan_kafe.total_bayar DESC."
       },
       {
         id: 7,
         type: "sql",
-        text: "Tampilkan seluruh <code>data_venue.Nama_venue</code> beserta <code>data_event.Nama_event</code> yang memakainya (hubungkan lewat <code>Venue_id</code>); venue yang belum pernah dipakai harus tetap tampil.",
+        text: "Dari tabel <code>pemain</code>, tampilkan setiap <code>role</code> beserta jumlah pemainnya (alias <code>jumlah_pemain</code>), urutkan berdasarkan <code>role</code> sesuai abjad.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT data_venue.Nama_venue, data_event.Nama_event FROM data_venue LEFT JOIN data_event ON data_venue.Venue_id = data_event.Venue_id;",
-        requiredTokens: ["select", "nama_venue", "nama_event", "from", "data_venue", "left join", "data_event", "on", "venue_id"],
-        explanation: "Gunakan LEFT JOIN dari data_venue ke data_event."
+        sampleAnswer: "SELECT role, COUNT(*) AS jumlah_pemain FROM pemain GROUP BY role ORDER BY role ASC;",
+        requiredTokens: ["select", "role", "count(*)", "from", "pemain", "group by", "role", "order by", "role"],
+        explanation: "Gunakan COUNT(*) AS jumlah_pemain, GROUP BY role, ORDER BY role ASC."
       },
       {
         id: 8,
         type: "sql",
-        text: "Gabungkan <code>data_event</code> dan <code>data_klien</code> (lewat <code>Klien_id</code>) untuk menampilkan <code>data_event.Nama_event</code>, <code>data_klien.Nama_organisasi_klien</code>, dan <code>data_klien.Kota</code> khusus klien berkategori <code>'Corporate'</code>.",
+        text: "Dari tabel <code>pesanan_kafe</code>, tampilkan setiap <code>metode_bayar</code> beserta banyaknya transaksi (alias <code>jumlah_order</code>), urutkan dari metode yang paling sering dipakai.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT data_event.Nama_event, data_klien.Nama_organisasi_klien, data_klien.Kota FROM data_event INNER JOIN data_klien ON data_event.Klien_id = data_klien.Klien_id WHERE data_klien.Kategori_klien = 'Corporate';",
-        requiredTokens: ["select", "nama_event", "nama_organisasi_klien", "kota", "from", "data_event", "join", "data_klien", "on", "klien_id", "where", "'corporate'"],
-        explanation: "Gabungkan data_event dan data_klien lalu saring WHERE data_klien.Kategori_klien = 'Corporate'."
+        sampleAnswer: "SELECT metode_bayar, COUNT(*) AS jumlah_order FROM pesanan_kafe GROUP BY metode_bayar ORDER BY jumlah_order DESC;",
+        requiredTokens: ["select", "metode_bayar", "count(*)", "from", "pesanan_kafe", "group by", "metode_bayar", "order by", "desc"],
+        explanation: "Gunakan GROUP BY metode_bayar ORDER BY jumlah_order DESC."
       },
       {
         id: 9,
         type: "sql",
-        text: "Dari tabel <code>data_event</code>, tampilkan setiap <code>Jenis_event</code> dan banyaknya acara (beri alias <code>Jumlah_Event</code>), urutkan dari jenis acara yang paling banyak.",
+        text: "Dari tabel <code>pemain</code>, tampilkan <code>id_tim</code>, <code>nickname</code>, dan <code>poin_kill</code>, urutkan berdasarkan <code>id_tim</code> menaik lalu <code>poin_kill</code> tertinggi di tiap tim.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT Jenis_event, COUNT(*) AS Jumlah_Event FROM data_event GROUP BY Jenis_event ORDER BY Jumlah_Event DESC;",
-        requiredTokens: ["select", "jenis_event", "count(*)", "from", "data_event", "group by", "jenis_event", "order by", "desc"],
-        explanation: "Gunakan COUNT(*) AS Jumlah_Event, GROUP BY Jenis_event, dan ORDER BY Jumlah_Event DESC."
+        sampleAnswer: "SELECT id_tim, nickname, poin_kill FROM pemain ORDER BY id_tim ASC, poin_kill DESC;",
+        requiredTokens: ["select", "id_tim", "nickname", "poin_kill", "from", "pemain", "order by", "id_tim", "asc", "poin_kill", "desc"],
+        explanation: "Gunakan ORDER BY id_tim ASC, poin_kill DESC;"
       },
       {
         id: 10,
         type: "sql",
-        text: "Gabungkan <code>data_event</code> dan <code>booking_order</code> (lewat <code>Event_id</code>) untuk menampilkan <code>data_event.Nama_event</code>, <code>booking_order.Status_Booking</code>, dan <code>booking_order.Sisa_pembayaran</code> bagi pesanan yang masih belum lunas (<code>Sisa_pembayaran > 0</code>), urutkan dari tagihan terbesar.",
+        text: "Gabungkan <code>lagu</code> dan <code>artis</code> (lewat <code>id_artis</code>) untuk menampilkan <code>lagu.judul</code>, <code>artis.nama_artis</code>, dan <code>lagu.jumlah_putar</code> khusus artis dari negara <code>'Indonesia'</code>, urutkan dari jumlah putar terbanyak.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT data_event.Nama_event, booking_order.Status_Booking, booking_order.Sisa_pembayaran FROM data_event INNER JOIN booking_order ON data_event.Event_id = booking_order.Event_id WHERE booking_order.Sisa_pembayaran > 0 ORDER BY booking_order.Sisa_pembayaran DESC;",
-        requiredTokens: ["select", "nama_event", "status_booking", "sisa_pembayaran", "from", "data_event", "join", "booking_order", "on", "event_id", "where", "sisa_pembayaran", ">", "0", "order by", "desc"],
-        explanation: "Gabungkan data_event dan booking_order, saring Sisa_pembayaran > 0, lalu urutkan DESC."
+        sampleAnswer: "SELECT lagu.judul, artis.nama_artis, lagu.jumlah_putar FROM lagu INNER JOIN artis ON lagu.id_artis = artis.id_artis WHERE artis.negara = 'Indonesia' ORDER BY lagu.jumlah_putar DESC;",
+        requiredTokens: ["select", "judul", "nama_artis", "jumlah_putar", "from", "lagu", "join", "artis", "on", "id_artis", "where", "'indonesia'", "order by", "desc"],
+        explanation: "Gabungkan lagu dan artis, saring artis.negara = 'Indonesia', lalu urutkan jumlah_putar DESC."
       }
     ]
   },
@@ -305,97 +305,97 @@ window.KUISKU_QUIZZES = [
     course: "Basis Data",
     durationMinutes: 25,
     badge: "Praktikum 7 • 10 Soal",
-    description: "10 soal full query SQL Praktikum 7 untuk menghitung total, rata-rata, jumlah data, nilai unik, dan ekstrem tanpa bocoran nama fungsi.",
+    description: "10 soal full query SQL Praktikum 7 dengan studi kasus baru untuk menghitung total, rata-rata, jumlah data, nilai unik, dan ekstrem.",
     questions: [
       {
         id: 1,
         type: "sql",
-        text: "Dari tabel <code>transaksi</code>, hitung banyaknya seluruh transaksi yang tercatat (beri alias <code>jumlah_transaksi</code>).",
+        text: "Dari tabel <code>perjalanan</code> (<code>id_trip, id_driver, tanggal, jarak_km, tarif, status</code>), hitung total seluruh pendapatan <code>tarif</code> khusus perjalanan yang berstatus <code>'Selesai'</code> (alias <code>total_tarif</code>).",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT COUNT(*) AS jumlah_transaksi FROM transaksi;",
-        requiredTokens: ["select", "count(*)", "from", "transaksi"],
-        explanation: "Menghitung jumlah baris menggunakan COUNT(*)."
+        sampleAnswer: "SELECT SUM(tarif) AS total_tarif FROM perjalanan WHERE status = 'Selesai';",
+        requiredTokens: ["select", "sum(", "tarif", "from", "perjalanan", "where", "status", "'selesai'"],
+        explanation: "Gunakan SUM(tarif) dengan WHERE status = 'Selesai'."
       },
       {
         id: 2,
         type: "sql",
-        text: "Dari tabel <code>transaksi</code>, hitung total nilai penjualan (dari <code>total_harga</code>, alias <code>total_penjualan</code>) khusus untuk transaksi bernilai di atas <code>1000000</code>.",
+        text: "Dari tabel <code>lagu</code> (<code>id_lagu, judul, genre, id_artis, durasi_detik, jumlah_putar</code>), hitung rata-rata <code>durasi_detik</code> seluruh lagu (alias <code>rata_durasi</code>).",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT SUM(total_harga) AS total_penjualan FROM transaksi WHERE total_harga > 1000000;",
-        requiredTokens: ["select", "sum(", "total_harga", "from", "transaksi", "where", "total_harga", ">", "1000000"],
-        explanation: "Menjumlahkan kolom angka menggunakan SUM(total_harga) dengan syarat WHERE total_harga > 1000000."
+        sampleAnswer: "SELECT AVG(durasi_detik) AS rata_durasi FROM lagu;",
+        requiredTokens: ["select", "avg(", "durasi_detik", "from", "lagu"],
+        explanation: "Menghitung rata-rata menggunakan AVG(durasi_detik)."
       },
       {
         id: 3,
         type: "sql",
-        text: "Dari tabel <code>transaksi</code>, hitung keseluruhan pendapatan dari kolom <code>total_harga</code> dan beri nama kolom hasil <code>total_pendapatan</code>.",
+        text: "Dari tabel <code>pesanan_kafe</code> (<code>id_order, id_menu, tanggal, qty, total_bayar, metode_bayar</code>), hitung ada berapa jenis <code>id_menu</code> berbeda yang pernah dipesan pelanggan (alias <code>menu_terjual</code>).",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT SUM(total_harga) AS total_pendapatan FROM transaksi;",
-        requiredTokens: ["select", "sum(", "total_harga", "as", "total_pendapatan", "from", "transaksi"],
-        explanation: "Gunakan SUM(total_harga) AS total_pendapatan FROM transaksi;"
+        sampleAnswer: "SELECT COUNT(DISTINCT id_menu) AS menu_terjual FROM pesanan_kafe;",
+        requiredTokens: ["select", "count(", "distinct", "id_menu", "from", "pesanan_kafe"],
+        explanation: "Menghitung nilai unik memakai COUNT(DISTINCT id_menu)."
       },
       {
         id: 4,
         type: "sql",
-        text: "Dari tabel <code>transaksi</code>, hitung nilai rata-rata <code>total_harga</code> khusus transaksi yang nominalnya di atas <code>1000000</code> (alias <code>rata_rata</code>).",
+        text: "Dari tabel <code>pemain</code> (<code>id_pemain, nickname, role, id_tim, poin_kill</code>), tampilkan perolehan <code>poin_kill</code> tertinggi (alias <code>kill_tertinggi</code>) dan terendah (alias <code>kill_terendah</code>).",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT AVG(total_harga) AS rata_rata FROM transaksi WHERE total_harga > 1000000;",
-        requiredTokens: ["select", "avg(", "total_harga", "from", "transaksi", "where", "total_harga", ">", "1000000"],
-        explanation: "Menghitung rata-rata menggunakan AVG(total_harga)."
+        sampleAnswer: "SELECT MAX(poin_kill) AS kill_tertinggi, MIN(poin_kill) AS kill_terendah FROM pemain;",
+        requiredTokens: ["select", "max(", "poin_kill", "min(", "poin_kill", "from", "pemain"],
+        explanation: "Gunakan MAX(poin_kill) dan MIN(poin_kill)."
       },
       {
         id: 5,
         type: "sql",
-        text: "Dari tabel <code>transaksi</code>, hitung total keseluruhan unit barang yang laku terjual dari kolom <code>jumlah</code> (alias <code>total_barang</code>).",
+        text: "Dari tabel <code>pesanan_kafe</code>, hitung total seluruh unit makanan/minuman dari kolom <code>qty</code> yang dibayar menggunakan <code>'QRIS'</code> (alias <code>total_qty_qris</code>).",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT SUM(jumlah) AS total_barang FROM transaksi;",
-        requiredTokens: ["select", "sum(", "jumlah", "from", "transaksi"],
-        explanation: "Gunakan SUM(jumlah) untuk menjumlahkan seluruh unit barang."
+        sampleAnswer: "SELECT SUM(qty) AS total_qty_qris FROM pesanan_kafe WHERE metode_bayar = 'QRIS';",
+        requiredTokens: ["select", "sum(", "qty", "from", "pesanan_kafe", "where", "metode_bayar", "'qris'"],
+        explanation: "Gunakan SUM(qty) WHERE metode_bayar = 'QRIS'."
       },
       {
         id: 6,
         type: "sql",
-        text: "Dari tabel <code>transaksi</code>, hitung ada berapa jenis <code>id_produk</code> berbeda yang pernah dibeli pelanggan (alias <code>produk_berbeda</code>).",
+        text: "Dari tabel <code>perjalanan</code>, hitung rata-rata jarak tempuh dari kolom <code>jarak_km</code> khusus perjalanan dengan <code>tarif >= 30000</code> (alias <code>rata_jarak</code>).",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT COUNT(DISTINCT id_produk) AS produk_berbeda FROM transaksi;",
-        requiredTokens: ["select", "count(", "distinct", "id_produk", "from", "transaksi"],
-        explanation: "Menghitung jumlah nilai unik memakai COUNT(DISTINCT id_produk)."
+        sampleAnswer: "SELECT AVG(jarak_km) AS rata_jarak FROM perjalanan WHERE tarif >= 30000;",
+        requiredTokens: ["select", "avg(", "jarak_km", "from", "perjalanan", "where", "tarif", ">=", "30000"],
+        explanation: "Gunakan AVG(jarak_km) WHERE tarif >= 30000."
       },
       {
         id: 7,
         type: "sql",
-        text: "Dari tabel <code>mahasiswa</code>, tampilkan nilai <code>ipk</code> paling tinggi (alias <code>ipk_tertinggi</code>) dan paling rendah (alias <code>ipk_terendah</code>).",
+        text: "Dari tabel <code>driver</code>, hitung ada berapa banyak pengemudi unik yang kotanya berbeda (berdasarkan kolom <code>kota</code>, alias <code>jumlah_kota</code>).",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT MAX(ipk) AS ipk_tertinggi, MIN(ipk) AS ipk_terendah FROM mahasiswa;",
-        requiredTokens: ["select", "max(", "ipk", "min(", "ipk", "from", "mahasiswa"],
-        explanation: "Gunakan MAX(ipk) dan MIN(ipk)."
+        sampleAnswer: "SELECT COUNT(DISTINCT kota) AS jumlah_kota FROM driver;",
+        requiredTokens: ["select", "count(", "distinct", "kota", "from", "driver"],
+        explanation: "Gunakan COUNT(DISTINCT kota) FROM driver;"
       },
       {
         id: 8,
         type: "sql",
-        text: "Dari tabel <code>booking_order</code>, hitung total <code>Total_biaya_venue</code> (alias <code>total_confirmed</code>) khusus untuk pesanan yang statusnya <code>'Confirmed'</code>.",
+        text: "Dari tabel <code>lagu</code>, hitung total keseluruhan pemutaran dari kolom <code>jumlah_putar</code> khusus untuk lagu bergenre <code>'Indie'</code> (alias <code>total_putar_indie</code>).",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT SUM(Total_biaya_venue) AS total_confirmed FROM booking_order WHERE Status_Booking = 'Confirmed';",
-        requiredTokens: ["select", "sum(", "total_biaya_venue", "from", "booking_order", "where", "status_booking", "'confirmed'"],
-        explanation: "Filter WHERE Status_Booking = 'Confirmed' sebelum dijumlahkan dengan SUM()."
+        sampleAnswer: "SELECT SUM(jumlah_putar) AS total_putar_indie FROM lagu WHERE genre = 'Indie';",
+        requiredTokens: ["select", "sum(", "jumlah_putar", "from", "lagu", "where", "genre", "'indie'"],
+        explanation: "Gunakan SUM(jumlah_putar) WHERE genre = 'Indie'."
       },
       {
         id: 9,
         type: "sql",
-        text: "Dari tabel <code>produk</code>, hitung rata-rata <code>harga</code> produk (alias <code>rata_harga</code>) khusus untuk <code>id_kategori = 1</code>.",
+        text: "Dari tabel <code>menu</code>, hitung rata-rata <code>harga</code> untuk kategori <code>'Minuman'</code> (alias <code>rata_minuman</code>).",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT AVG(harga) AS rata_harga FROM produk WHERE id_kategori = 1;",
-        requiredTokens: ["select", "avg(", "harga", "from", "produk", "where", "id_kategori", "1"],
-        explanation: "Gunakan AVG(harga) dengan WHERE id_kategori = 1."
+        sampleAnswer: "SELECT AVG(harga) AS rata_minuman FROM menu WHERE kategori = 'Minuman';",
+        requiredTokens: ["select", "avg(", "harga", "from", "menu", "where", "kategori", "'minuman'"],
+        explanation: "Gunakan AVG(harga) WHERE kategori = 'Minuman'."
       },
       {
         id: 10,
         type: "sql",
-        text: "Dari tabel <code>booking_order</code>, hitung total seluruh <code>Sisa_pembayaran</code> (alias <code>total_tagihan</code>) dari pesanan yang masih memiliki tunggakan (<code>Sisa_pembayaran > 0</code>).",
+        text: "Dari tabel <code>pesanan_kafe</code>, hitung banyaknya pesanan yang nilai <code>total_bayar</code>-nya minimal <code>70000</code> (alias <code>order_besar</code>).",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT SUM(Sisa_pembayaran) AS total_tagihan FROM booking_order WHERE Sisa_pembayaran > 0;",
-        requiredTokens: ["select", "sum(", "sisa_pembayaran", "from", "booking_order", "where", "sisa_pembayaran", ">", "0"],
-        explanation: "Gunakan SUM(Sisa_pembayaran) WHERE Sisa_pembayaran > 0;"
+        sampleAnswer: "SELECT COUNT(*) AS order_besar FROM pesanan_kafe WHERE total_bayar >= 70000;",
+        requiredTokens: ["select", "count(*)", "from", "pesanan_kafe", "where", "total_bayar", ">=", "70000"],
+        explanation: "Gunakan COUNT(*) WHERE total_bayar >= 70000."
       }
     ]
   },
@@ -405,97 +405,97 @@ window.KUISKU_QUIZZES = [
     course: "Basis Data",
     durationMinutes: 30,
     badge: "Praktikum 7 • 10 Soal",
-    description: "10 soal full query SQL untuk mengelompokkan data dan menyaring hasil agregat tanpa bocoran klausa.",
+    description: "10 soal full query SQL dengan studi kasus baru untuk mengelompokkan data dan menyaring hasil agregat.",
     questions: [
       {
         id: 1,
         type: "sql",
-        text: "Dari tabel <code>transaksi</code>, tampilkan setiap <code>id_produk</code> beserta rata-rata nilai transaksinya dari kolom <code>total_harga</code> (alias <code>rata_rata</code>), urutkan dari rata-rata tertinggi.",
+        text: "Dari tabel <code>perjalanan</code>, tampilkan setiap <code>id_driver</code> beserta total pendapatan <code>tarif</code>-nya (alias <code>total_tarif</code>), urutkan dari pendapatan tertinggi.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT id_produk, AVG(total_harga) AS rata_rata FROM transaksi GROUP BY id_produk ORDER BY rata_rata DESC;",
-        requiredTokens: ["select", "id_produk", "avg(", "total_harga", "from", "transaksi", "group by", "id_produk", "order by", "desc"],
-        explanation: "Gunakan AVG(total_harga), GROUP BY id_produk, dan ORDER BY rata_rata DESC."
+        sampleAnswer: "SELECT id_driver, SUM(tarif) AS total_tarif FROM perjalanan GROUP BY id_driver ORDER BY total_tarif DESC;",
+        requiredTokens: ["select", "id_driver", "sum(", "tarif", "from", "perjalanan", "group by", "id_driver", "order by", "desc"],
+        explanation: "Gunakan SUM(tarif), GROUP BY id_driver, dan ORDER BY total_tarif DESC."
       },
       {
         id: 2,
         type: "sql",
-        text: "Dari tabel <code>transaksi</code>, tampilkan <code>id_produk</code> dan banyaknya transaksi (alias <code>jumlah_transaksi</code>) khusus untuk produk yang terjual lebih dari <code>1</code> kali transaksi.",
+        text: "Dari tabel <code>perjalanan</code>, tampilkan <code>id_driver</code> dan banyaknya trip yang dijalankannya (alias <code>jumlah_trip</code>) khusus untuk pengemudi yang memiliki lebih dari <code>1</code> trip.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT id_produk, COUNT(*) AS jumlah_transaksi FROM transaksi GROUP BY id_produk HAVING COUNT(*) > 1;",
-        requiredTokens: ["select", "id_produk", "count(*)", "from", "transaksi", "group by", "id_produk", "having", "count(*)", "1"],
-        explanation: "Menyaring hasil jumlah kelompok memakai HAVING COUNT(*) > 1."
+        sampleAnswer: "SELECT id_driver, COUNT(*) AS jumlah_trip FROM perjalanan GROUP BY id_driver HAVING COUNT(*) > 1;",
+        requiredTokens: ["select", "id_driver", "count(*)", "from", "perjalanan", "group by", "id_driver", "having", "count(*)", "1"],
+        explanation: "Saring hasil kelompok memakai HAVING COUNT(*) > 1."
       },
       {
         id: 3,
         type: "sql",
-        text: "Dari tabel <code>transaksi</code>, tampilkan setiap <code>id_produk</code> beserta total omzetnya dari <code>total_harga</code> (alias <code>total_penjualan</code>), urutkan dari omzet terbesar.",
+        text: "Dari tabel <code>pesanan_kafe</code>, tampilkan laporan per <code>tanggal</code> berupa <code>tanggal</code> dan total omzet dari <code>total_bayar</code> (alias <code>omzet_harian</code>), urutkan dari tanggal paling awal.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT id_produk, SUM(total_harga) AS total_penjualan FROM transaksi GROUP BY id_produk ORDER BY total_penjualan DESC;",
-        requiredTokens: ["select", "id_produk", "sum(", "total_harga", "from", "transaksi", "group by", "id_produk", "order by", "desc"],
-        explanation: "Gunakan SUM(total_harga), GROUP BY id_produk, dan ORDER BY total_penjualan DESC."
+        sampleAnswer: "SELECT tanggal, SUM(total_bayar) AS omzet_harian FROM pesanan_kafe GROUP BY tanggal ORDER BY tanggal ASC;",
+        requiredTokens: ["select", "tanggal", "sum(", "total_bayar", "from", "pesanan_kafe", "group by", "tanggal", "order by", "tanggal"],
+        explanation: "Gunakan GROUP BY tanggal ORDER BY tanggal ASC."
       },
       {
         id: 4,
         type: "sql",
-        text: "Dari tabel <code>transaksi</code>, tampilkan <code>id_produk</code> dan total penjualannya (dari <code>total_harga</code>, alias <code>total_penjualan</code>) hanya untuk produk dengan total penjualan di atas <code>1000000</code>, urutkan dari terbesar ke terkecil.",
+        text: "Dari tabel <code>pemain</code>, tampilkan setiap <code>id_tim</code> dan total <code>poin_kill</code>-nya (alias <code>total_kill</code>) khusus untuk tim yang total kill-nya di atas <code>200</code>.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT id_produk, SUM(total_harga) AS total_penjualan FROM transaksi GROUP BY id_produk HAVING SUM(total_harga) > 1000000 ORDER BY total_penjualan DESC;",
-        requiredTokens: ["select", "id_produk", "sum(", "total_harga", "from", "transaksi", "group by", "id_produk", "having", "1000000", "order by", "desc"],
-        explanation: "Gunakan GROUP BY id_produk, HAVING SUM(total_harga) > 1000000, dan ORDER BY total_penjualan DESC."
+        sampleAnswer: "SELECT id_tim, SUM(poin_kill) AS total_kill FROM pemain GROUP BY id_tim HAVING SUM(poin_kill) > 200;",
+        requiredTokens: ["select", "id_tim", "sum(", "poin_kill", "from", "pemain", "group by", "id_tim", "having", "200"],
+        explanation: "Gunakan GROUP BY id_tim HAVING SUM(poin_kill) > 200;"
       },
       {
         id: 5,
         type: "sql",
-        text: "Dari tabel <code>transaksi</code>, tampilkan laporan omzet harian berupa <code>tanggal</code> dan total penjualan dari <code>total_harga</code> (alias <code>total_penjualan</code>) per tanggalnya, urutkan dari tanggal paling awal.",
+        text: "Dari tabel <code>lagu</code>, tampilkan <code>genre</code> dan rata-rata pemutarannya dari <code>jumlah_putar</code> (alias <code>rata_putar</code>) khusus untuk genre yang rata-rata pemutarannya di atas <code>1000000</code>, urutkan dari tertinggi.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT tanggal, SUM(total_harga) AS total_penjualan FROM transaksi GROUP BY tanggal ORDER BY tanggal ASC;",
-        requiredTokens: ["select", "tanggal", "sum(", "total_harga", "from", "transaksi", "group by", "tanggal", "order by", "tanggal"],
-        explanation: "Kelompokkan berdasarkan tanggal dengan GROUP BY tanggal lalu ORDER BY tanggal ASC."
+        sampleAnswer: "SELECT genre, AVG(jumlah_putar) AS rata_putar FROM lagu GROUP BY genre HAVING AVG(jumlah_putar) > 1000000 ORDER BY rata_putar DESC;",
+        requiredTokens: ["select", "genre", "avg(", "jumlah_putar", "from", "lagu", "group by", "genre", "having", "1000000", "order by", "desc"],
+        explanation: "Gunakan GROUP BY genre HAVING AVG(jumlah_putar) > 1000000 ORDER BY rata_putar DESC."
       },
       {
         id: 6,
         type: "sql",
-        text: "Dari tabel <code>transaksi</code>, tampilkan <code>id_produk</code> yang total penjualannya lebih dari <code>1000000</code> <strong>dan</strong> jumlah transaksinya lebih dari <code>1</code> kali.",
+        text: "Dari tabel <code>pesanan_kafe</code>, tampilkan <code>id_menu</code> yang total pendapatannya dari <code>total_bayar</code> lebih dari <code>100000</code> <strong>dan</strong> total <code>qty</code> terjualnya minimal <code>5</code>.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT id_produk, COUNT(*) AS jumlah_transaksi, SUM(total_harga) AS total_penjualan FROM transaksi GROUP BY id_produk HAVING SUM(total_harga) > 1000000 AND COUNT(*) > 1;",
-        requiredTokens: ["select", "id_produk", "from", "transaksi", "group by", "id_produk", "having", "sum(", "1000000", "and", "count(", "1"],
+        sampleAnswer: "SELECT id_menu, SUM(qty) AS total_qty, SUM(total_bayar) AS total_omzet FROM pesanan_kafe GROUP BY id_menu HAVING SUM(total_bayar) > 100000 AND SUM(qty) >= 5;",
+        requiredTokens: ["select", "id_menu", "from", "pesanan_kafe", "group by", "id_menu", "having", "total_bayar", "100000", "and", "qty", ">=", "5"],
         explanation: "Gabungkan kedua syarat agregat di dalam HAVING menggunakan AND."
       },
       {
         id: 7,
         type: "sql",
-        text: "Dari tabel <code>mahasiswa</code>, tampilkan <code>prodi</code> dan rata-rata <code>ipk</code>-nya (alias <code>rata_ipk</code>) khusus untuk program studi yang rata-rata IPK-nya di atas <code>3.30</code>.",
+        text: "Dari tabel <code>driver</code>, tampilkan nama <code>kota</code> dan rata-rata <code>rating</code> pengemudinya (alias <code>rata_rating</code>) khusus untuk kota yang memiliki rata-rata rating di atas <code>4.70</code>.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT prodi, AVG(ipk) AS rata_ipk FROM mahasiswa GROUP BY prodi HAVING AVG(ipk) > 3.30;",
-        requiredTokens: ["select", "prodi", "avg(", "ipk", "from", "mahasiswa", "group by", "prodi", "having", "3.3"],
-        explanation: "Gunakan GROUP BY prodi HAVING AVG(ipk) > 3.30;"
+        sampleAnswer: "SELECT kota, AVG(rating) AS rata_rating FROM driver GROUP BY kota HAVING AVG(rating) > 4.70;",
+        requiredTokens: ["select", "kota", "avg(", "rating", "from", "driver", "group by", "kota", "having", "4.7"],
+        explanation: "Gunakan GROUP BY kota HAVING AVG(rating) > 4.70;"
       },
       {
         id: 8,
         type: "sql",
-        text: "Dari tabel <code>produk</code>, tampilkan setiap <code>id_kategori</code> dan banyaknya jenis produk (alias <code>jumlah_produk</code>), urutkan dari kategori dengan produk terbanyak.",
+        text: "Dari tabel <code>menu</code>, tampilkan setiap <code>kategori</code> beserta banyaknya variasi menu (alias <code>jumlah_menu</code>) dan harga rata-ratanya (alias <code>rata_harga</code>).",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT id_kategori, COUNT(*) AS jumlah_produk FROM produk GROUP BY id_kategori ORDER BY jumlah_produk DESC;",
-        requiredTokens: ["select", "id_kategori", "count(*)", "from", "produk", "group by", "id_kategori", "order by", "desc"],
-        explanation: "Gunakan COUNT(*), GROUP BY id_kategori, dan ORDER BY jumlah_produk DESC."
+        sampleAnswer: "SELECT kategori, COUNT(*) AS jumlah_menu, AVG(harga) AS rata_harga FROM menu GROUP BY kategori;",
+        requiredTokens: ["select", "kategori", "count(*)", "avg(", "harga", "from", "menu", "group by", "kategori"],
+        explanation: "Gunakan COUNT(*) dan AVG(harga) bersamaan dengan GROUP BY kategori."
       },
       {
         id: 9,
         type: "sql",
-        text: "Dari tabel <code>data_klien</code>, tampilkan nama <code>Kota</code> beserta jumlah kliennya (alias <code>jumlah_klien</code>) khusus untuk kota yang memiliki lebih dari <code>1</code> klien.",
+        text: "Dari tabel <code>perjalanan</code>, tampilkan <code>id_driver</code> dan total jarak tempuhnya dari <code>jarak_km</code> (alias <code>total_jarak</code>) khusus bagi pengemudi yang total jaraknya antara <code>15</code> sampai <code>30</code> km.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT Kota, COUNT(*) AS jumlah_klien FROM data_klien GROUP BY Kota HAVING COUNT(*) > 1;",
-        requiredTokens: ["select", "kota", "count(*)", "from", "data_klien", "group by", "kota", "having", "count(*)", "1"],
-        explanation: "Gunakan GROUP BY Kota HAVING COUNT(*) > 1;"
+        sampleAnswer: "SELECT id_driver, SUM(jarak_km) AS total_jarak FROM perjalanan GROUP BY id_driver HAVING SUM(jarak_km) BETWEEN 15 AND 30;",
+        requiredTokens: ["select", "id_driver", "sum(", "jarak_km", "from", "perjalanan", "group by", "id_driver", "having", "between", "15", "and", "30"],
+        explanation: "Gunakan HAVING SUM(jarak_km) BETWEEN 15 AND 30;"
       },
       {
         id: 10,
         type: "sql",
-        text: "Dari tabel <code>transaksi</code>, tampilkan <code>id_produk</code> dan total unit terjual dari kolom <code>jumlah</code> (alias <code>total_terjual</code>) hanya bagi produk yang laku lebih dari <code>5</code> unit, urutkan dari yang paling laris.",
+        text: "Dari tabel <code>pesanan_kafe</code>, tampilkan <code>metode_bayar</code> dan total nominal dari <code>total_bayar</code> (alias <code>total_masuk</code>) untuk metode pembayaran yang total uang masuknya lebih dari <code>100000</code>, urutkan dari terbesar.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT id_produk, SUM(jumlah) AS total_terjual FROM transaksi GROUP BY id_produk HAVING SUM(jumlah) > 5 ORDER BY total_terjual DESC;",
-        requiredTokens: ["select", "id_produk", "sum(", "jumlah", "from", "transaksi", "group by", "id_produk", "having", "sum(", "5", "order by", "desc"],
-        explanation: "Gunakan GROUP BY id_produk HAVING SUM(jumlah) > 5 ORDER BY total_terjual DESC;"
+        sampleAnswer: "SELECT metode_bayar, SUM(total_bayar) AS total_masuk FROM pesanan_kafe GROUP BY metode_bayar HAVING SUM(total_bayar) > 100000 ORDER BY total_masuk DESC;",
+        requiredTokens: ["select", "metode_bayar", "sum(", "total_bayar", "from", "pesanan_kafe", "group by", "metode_bayar", "having", "100000", "order by", "desc"],
+        explanation: "Gunakan GROUP BY metode_bayar HAVING SUM(total_bayar) > 100000 ORDER BY total_masuk DESC;"
       }
     ]
   },
@@ -505,97 +505,97 @@ window.KUISKU_QUIZZES = [
     course: "Basis Data",
     durationMinutes: 35,
     badge: "Praktikum 7 • 10 Soal",
-    description: "10 soal full query SQL tingkat lanjut: menggabungkan 2–3 tabel, agregasi, pengelompokan, penyaringan kelompok, dan pengurutan.",
+    description: "10 soal full query SQL tingkat lanjut dengan skenario baru: menggabungkan tabel, agregasi, penyaringan kelompok, dan pengurutan.",
     questions: [
       {
         id: 1,
         type: "sql",
-        text: "Dari tabel <code>transaksi</code> dan <code>produk</code> (hubungkan lewat <code>id_produk</code>), tampilkan <code>produk.nama_produk</code> dan total unit barang terjual dari <code>transaksi.jumlah</code> (alias <code>total_barang</code>) per produk, urutkan dari yang paling banyak terjual.",
+        text: "Hubungkan tabel <code>perjalanan</code> dan <code>driver</code> (lewat <code>id_driver</code>) untuk menampilkan <code>driver.nama_driver</code> beserta total pendapatan <code>perjalanan.tarif</code> (alias <code>total_tarif</code>) per pengemudi, urutkan dari yang tertinggi.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT produk.nama_produk, SUM(transaksi.jumlah) AS total_barang FROM transaksi JOIN produk ON transaksi.id_produk = produk.id_produk GROUP BY produk.id_produk, produk.nama_produk ORDER BY total_barang DESC;",
-        requiredTokens: ["select", "nama_produk", "sum(", "jumlah", "from", "transaksi", "join", "produk", "on", "id_produk", "group by", "order by", "desc"],
-        explanation: "Gabungkan transaksi dan produk, kelompokkan per produk, jumlahkan transaksi.jumlah, lalu urutkan DESC."
+        sampleAnswer: "SELECT driver.nama_driver, SUM(perjalanan.tarif) AS total_tarif FROM perjalanan JOIN driver ON perjalanan.id_driver = driver.id_driver GROUP BY driver.id_driver, driver.nama_driver ORDER BY total_tarif DESC;",
+        requiredTokens: ["select", "nama_driver", "sum(", "tarif", "from", "perjalanan", "join", "driver", "on", "id_driver", "group by", "order by", "desc"],
+        explanation: "Gabungkan perjalanan dan driver, kelompokkan per pengemudi, jumlahkan tarif, lalu urutkan DESC."
       },
       {
         id: 2,
         type: "sql",
-        text: "Dari tabel <code>transaksi</code>, tampilkan <code>id_produk</code> dan total penjualannya dari <code>total_harga</code> (alias <code>total_penjualan</code>) khusus bagi produk yang total penjualannya berada di kisaran <code>1000000</code> sampai <code>5000000</code>.",
+        text: "Hubungkan <code>pesanan_kafe</code> dan <code>menu</code> (lewat <code>id_menu</code>) untuk menampilkan <code>menu.nama_menu</code> dan total unit terjual dari <code>pesanan_kafe.qty</code> (alias <code>total_terjual</code>) khusus untuk menu yang laku lebih dari <code>3</code> unit.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT id_produk, SUM(total_harga) AS total_penjualan FROM transaksi GROUP BY id_produk HAVING SUM(total_harga) BETWEEN 1000000 AND 5000000;",
-        requiredTokens: ["select", "id_produk", "sum(", "total_harga", "from", "transaksi", "group by", "id_produk", "having", "between", "1000000", "and", "5000000"],
-        explanation: "Saring hasil kelompok memakai HAVING SUM(total_harga) BETWEEN 1000000 AND 5000000;"
+        sampleAnswer: "SELECT menu.nama_menu, SUM(pesanan_kafe.qty) AS total_terjual FROM pesanan_kafe JOIN menu ON pesanan_kafe.id_menu = menu.id_menu GROUP BY menu.id_menu, menu.nama_menu HAVING SUM(pesanan_kafe.qty) > 3;",
+        requiredTokens: ["select", "nama_menu", "sum(", "qty", "from", "pesanan_kafe", "join", "menu", "on", "id_menu", "group by", "having", "3"],
+        explanation: "Gunakan JOIN pesanan_kafe dan menu, GROUP BY, lalu HAVING SUM(pesanan_kafe.qty) > 3."
       },
       {
         id: 3,
         type: "sql",
-        text: "Dari tabel <code>transaksi</code> dan <code>produk</code> (lewat <code>id_produk</code>), tampilkan <code>produk.nama_produk</code> dan total pendapatan dari <code>transaksi.total_harga</code> (alias <code>total_penjualan</code>) untuk setiap produk.",
+        text: "Hubungkan <code>lagu</code> dan <code>artis</code> (lewat <code>id_artis</code>) untuk menampilkan <code>artis.nama_artis</code> dan total pemutaran dari <code>lagu.jumlah_putar</code> (alias <code>total_putar</code>) per artis, urutkan dari yang paling populer.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT produk.nama_produk, SUM(transaksi.total_harga) AS total_penjualan FROM transaksi JOIN produk ON transaksi.id_produk = produk.id_produk GROUP BY produk.id_produk, produk.nama_produk;",
-        requiredTokens: ["select", "nama_produk", "sum(", "total_harga", "from", "transaksi", "join", "produk", "on", "id_produk", "group by"],
-        explanation: "Gabungkan transaksi dan produk lalu GROUP BY produk.id_produk, produk.nama_produk."
+        sampleAnswer: "SELECT artis.nama_artis, SUM(lagu.jumlah_putar) AS total_putar FROM lagu JOIN artis ON lagu.id_artis = artis.id_artis GROUP BY artis.id_artis, artis.nama_artis ORDER BY total_putar DESC;",
+        requiredTokens: ["select", "nama_artis", "sum(", "jumlah_putar", "from", "lagu", "join", "artis", "on", "id_artis", "group by", "order by", "desc"],
+        explanation: "Gabungkan lagu dan artis, kelompokkan per artis, lalu ORDER BY total_putar DESC."
       },
       {
         id: 4,
         type: "sql",
-        text: "Dari tabel <code>transaksi</code> dan <code>produk</code> (lewat <code>id_produk</code>), tampilkan <code>produk.nama_produk</code> dan total penjualannya (alias <code>total_penjualan</code>) khusus untuk produk yang total penjualannya melampaui <code>2000000</code>, urutkan dari omzet tertinggi.",
+        text: "Hubungkan <code>pemain</code> dan <code>tim</code> (lewat <code>id_tim</code>) untuk menampilkan <code>tim.nama_tim</code> beserta total <code>pemain.poin_kill</code>-nya (alias <code>total_kill</code>) khusus tim yang total kill-nya di atas <code>200</code>.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT produk.nama_produk, SUM(transaksi.total_harga) AS total_penjualan FROM transaksi JOIN produk ON transaksi.id_produk = produk.id_produk GROUP BY produk.id_produk, produk.nama_produk HAVING SUM(transaksi.total_harga) > 2000000 ORDER BY total_penjualan DESC;",
-        requiredTokens: ["select", "nama_produk", "sum(", "total_harga", "from", "transaksi", "join", "produk", "on", "id_produk", "group by", "having", "2000000", "order by", "desc"],
-        explanation: "Tambahkan HAVING SUM(transaksi.total_harga) > 2000000 ORDER BY total_penjualan DESC;"
+        sampleAnswer: "SELECT tim.nama_tim, SUM(pemain.poin_kill) AS total_kill FROM pemain JOIN tim ON pemain.id_tim = tim.id_tim GROUP BY tim.id_tim, tim.nama_tim HAVING SUM(pemain.poin_kill) > 200;",
+        requiredTokens: ["select", "nama_tim", "sum(", "poin_kill", "from", "pemain", "join", "tim", "on", "id_tim", "group by", "having", "200"],
+        explanation: "Gabungkan pemain dan tim lalu saring dengan HAVING SUM(pemain.poin_kill) > 200."
       },
       {
         id: 5,
         type: "sql",
-        text: "Hubungkan <code>transaksi</code>, <code>produk</code> (via <code>id_produk</code>), dan <code>kategori</code> (via <code>id_kategori</code>) untuk menampilkan <code>kategori.nama_kategori</code> serta total pendapatannya (alias <code>total_penjualan</code>) per kategori.",
+        text: "Hubungkan <code>pesanan_kafe</code> dan <code>menu</code> (lewat <code>id_menu</code>) untuk menampilkan setiap <code>menu.kategori</code> beserta total pendapatannya dari <code>pesanan_kafe.total_bayar</code> (alias <code>total_pendapatan</code>) per kategori.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT kategori.nama_kategori, SUM(transaksi.total_harga) AS total_penjualan FROM transaksi JOIN produk ON transaksi.id_produk = produk.id_produk JOIN kategori ON produk.id_kategori = kategori.id_kategori GROUP BY kategori.id_kategori, kategori.nama_kategori;",
-        requiredTokens: ["select", "nama_kategori", "sum(", "total_harga", "from", "transaksi", "join", "produk", "join", "kategori", "group by"],
-        explanation: "Rangkai JOIN 3 tabel dari transaksi -> produk -> kategori lalu GROUP BY kategori."
+        sampleAnswer: "SELECT menu.kategori, SUM(pesanan_kafe.total_bayar) AS total_pendapatan FROM pesanan_kafe JOIN menu ON pesanan_kafe.id_menu = menu.id_menu GROUP BY menu.kategori;",
+        requiredTokens: ["select", "kategori", "sum(", "total_bayar", "from", "pesanan_kafe", "join", "menu", "on", "id_menu", "group by", "kategori"],
+        explanation: "Gabungkan pesanan_kafe dan menu lalu GROUP BY menu.kategori."
       },
       {
         id: 6,
         type: "sql",
-        text: "Hubungkan <code>transaksi</code>, <code>produk</code>, dan <code>kategori</code> untuk menampilkan <code>kategori.nama_kategori</code> dan banyaknya transaksi di tiap kategori (alias <code>jumlah_transaksi</code>), urutkan dari yang paling ramai.",
+        text: "Hubungkan <code>perjalanan</code> dan <code>driver</code> (lewat <code>id_driver</code>) untuk menampilkan <code>driver.kota</code> beserta banyaknya perjalanan (alias <code>jumlah_trip</code>) yang berstatus <code>'Selesai'</code> di tiap kota, urutkan dari kota tersibuk.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT kategori.nama_kategori, COUNT(transaksi.id_transaksi) AS jumlah_transaksi FROM transaksi JOIN produk ON transaksi.id_produk = produk.id_produk JOIN kategori ON produk.id_kategori = kategori.id_kategori GROUP BY kategori.id_kategori, kategori.nama_kategori ORDER BY jumlah_transaksi DESC;",
-        requiredTokens: ["select", "nama_kategori", "count(", "from", "transaksi", "join", "produk", "join", "kategori", "group by", "order by", "desc"],
-        explanation: "Gunakan COUNT(transaksi.id_transaksi) pada JOIN 3 tabel lalu ORDER BY jumlah_transaksi DESC."
+        sampleAnswer: "SELECT driver.kota, COUNT(perjalanan.id_trip) AS jumlah_trip FROM perjalanan JOIN driver ON perjalanan.id_driver = driver.id_driver WHERE perjalanan.status = 'Selesai' GROUP BY driver.kota ORDER BY jumlah_trip DESC;",
+        requiredTokens: ["select", "kota", "count(", "from", "perjalanan", "join", "driver", "on", "id_driver", "where", "'selesai'", "group by", "kota", "order by", "desc"],
+        explanation: "Saring WHERE perjalanan.status = 'Selesai' sebelum GROUP BY driver.kota."
       },
       {
         id: 7,
         type: "sql",
-        text: "Hubungkan <code>transaksi</code>, <code>produk</code>, dan <code>kategori</code> untuk menampilkan <code>kategori.nama_kategori</code> dan total penjualannya (alias <code>total_penjualan</code>) khusus bagi kategori yang omzetnya di atas <code>5000000</code>.",
+        text: "Hubungkan <code>lagu</code> dan <code>artis</code> (lewat <code>id_artis</code>) untuk menampilkan <code>artis.nama_artis</code> dan total pemutarannya (alias <code>total_putar</code>) khusus artis yang total pemutaran lagunya di atas <code>1500000</code>.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT kategori.nama_kategori, SUM(transaksi.total_harga) AS total_penjualan FROM transaksi JOIN produk ON transaksi.id_produk = produk.id_produk JOIN kategori ON produk.id_kategori = kategori.id_kategori GROUP BY kategori.id_kategori, kategori.nama_kategori HAVING SUM(transaksi.total_harga) > 5000000;",
-        requiredTokens: ["select", "nama_kategori", "sum(", "total_harga", "from", "transaksi", "join", "produk", "join", "kategori", "group by", "having", "5000000"],
-        explanation: "Saring hasil agregat kategori dengan HAVING SUM(transaksi.total_harga) > 5000000;"
+        sampleAnswer: "SELECT artis.nama_artis, SUM(lagu.jumlah_putar) AS total_putar FROM lagu JOIN artis ON lagu.id_artis = artis.id_artis GROUP BY artis.id_artis, artis.nama_artis HAVING SUM(lagu.jumlah_putar) > 1500000;",
+        requiredTokens: ["select", "nama_artis", "sum(", "jumlah_putar", "from", "lagu", "join", "artis", "on", "id_artis", "group by", "having", "1500000"],
+        explanation: "Gunakan HAVING SUM(lagu.jumlah_putar) > 1500000."
       },
       {
         id: 8,
         type: "sql",
-        text: "Dari tabel <code>transaksi</code> dan <code>produk</code> (via <code>id_produk</code>), tampilkan <code>produk.nama_produk</code>, total barang terjual (alias <code>jumlah_terjual</code>), dan total pendapatannya (alias <code>total_pendapatan</code>) untuk setiap produk.",
+        text: "Hubungkan <code>pesanan_kafe</code> dan <code>menu</code> (lewat <code>id_menu</code>) untuk menampilkan <code>menu.nama_menu</code>, total unit terjual dari <code>pesanan_kafe.qty</code> (alias <code>total_qty</code>), dan total pendapatannya dari <code>pesanan_kafe.total_bayar</code> (alias <code>total_omzet</code>) per menu.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT produk.nama_produk, SUM(transaksi.jumlah) AS jumlah_terjual, SUM(transaksi.total_harga) AS total_pendapatan FROM transaksi JOIN produk ON transaksi.id_produk = produk.id_produk GROUP BY produk.id_produk, produk.nama_produk;",
-        requiredTokens: ["select", "nama_produk", "sum(", "jumlah", "sum(", "total_harga", "from", "transaksi", "join", "produk", "group by"],
-        explanation: "Gunakan dua fungsi SUM() sekaligus dalam satu query GROUP BY."
+        sampleAnswer: "SELECT menu.nama_menu, SUM(pesanan_kafe.qty) AS total_qty, SUM(pesanan_kafe.total_bayar) AS total_omzet FROM pesanan_kafe JOIN menu ON pesanan_kafe.id_menu = menu.id_menu GROUP BY menu.id_menu, menu.nama_menu;",
+        requiredTokens: ["select", "nama_menu", "sum(", "qty", "sum(", "total_bayar", "from", "pesanan_kafe", "join", "menu", "group by"],
+        explanation: "Gunakan dua fungsi SUM() sekaligus pada JOIN pesanan_kafe dan menu."
       },
       {
         id: 9,
         type: "sql",
-        text: "Hubungkan <code>data_venue</code>, <code>data_event</code> (via <code>Venue_id</code>), dan <code>booking_order</code> (via <code>Event_id</code>) untuk menampilkan <code>data_venue.Nama_venue</code> beserta total biaya venunya (dari <code>Total_biaya_venue</code>, alias <code>Total_Biaya</code>), urutkan dari pendapatan venue tertinggi.",
+        text: "Hubungkan <code>tim</code> dan <code>pemain</code> (lewat <code>id_tim</code>) untuk menampilkan <code>tim.region</code> dan rata-rata <code>pemain.poin_kill</code>-nya (alias <code>rata_kill</code>) khusus untuk region yang rata-rata kill-nya di atas <code>90</code>, urutkan dari tertinggi.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT data_venue.Nama_venue, SUM(booking_order.Total_biaya_venue) AS Total_Biaya FROM data_venue INNER JOIN data_event ON data_venue.Venue_id = data_event.Venue_id INNER JOIN booking_order ON data_event.Event_id = booking_order.Event_id GROUP BY data_venue.Venue_id, data_venue.Nama_venue ORDER BY Total_Biaya DESC;",
-        requiredTokens: ["select", "nama_venue", "sum(", "total_biaya_venue", "from", "data_venue", "join", "data_event", "join", "booking_order", "group by", "order by", "desc"],
-        explanation: "JOIN 3 tabel banquet + SUM(Total_biaya_venue) + GROUP BY + ORDER BY Total_Biaya DESC."
+        sampleAnswer: "SELECT tim.region, AVG(pemain.poin_kill) AS rata_kill FROM tim JOIN pemain ON tim.id_tim = pemain.id_tim GROUP BY tim.region HAVING AVG(pemain.poin_kill) > 90 ORDER BY rata_kill DESC;",
+        requiredTokens: ["select", "region", "avg(", "poin_kill", "from", "tim", "join", "pemain", "on", "id_tim", "group by", "region", "having", "90", "order by", "desc"],
+        explanation: "Gabungkan tim dan pemain, GROUP BY tim.region, HAVING AVG(pemain.poin_kill) > 90, lalu ORDER BY rata_kill DESC."
       },
       {
         id: 10,
         type: "sql",
-        text: "Hubungkan <code>mahasiswa</code> dan <code>prodi</code> (via <code>id_prodi</code>) untuk menampilkan <code>prodi.nama_prodi</code> dan rata-rata <code>mahasiswa.ipk</code> (alias <code>rata_ipk</code>) khusus untuk prodi dengan rata-rata IPK di atas <code>3.20</code>, urutkan dari rata-rata tertinggi.",
+        text: "Hubungkan <code>perjalanan</code> dan <code>driver</code> (lewat <code>id_driver</code>) untuk menampilkan <code>driver.kendaraan</code>, banyaknya trip (alias <code>jumlah_trip</code>), dan total pendapatan dari <code>perjalanan.tarif</code> (alias <code>total_tarif</code>) per jenis kendaraan, urutkan dari total pendapatan tertinggi.",
         placeholder: "Tulis query SQL...",
-        sampleAnswer: "SELECT prodi.nama_prodi, AVG(mahasiswa.ipk) AS rata_ipk FROM mahasiswa INNER JOIN prodi ON mahasiswa.id_prodi = prodi.id_prodi GROUP BY prodi.id_prodi, prodi.nama_prodi HAVING AVG(mahasiswa.ipk) > 3.20 ORDER BY rata_ipk DESC;",
-        requiredTokens: ["select", "nama_prodi", "avg(", "ipk", "from", "mahasiswa", "join", "prodi", "on", "id_prodi", "group by", "having", "3.2", "order by", "desc"],
-        explanation: "Gabungkan mahasiswa dan prodi, GROUP BY prodi, saring dengan HAVING AVG(mahasiswa.ipk) > 3.20, lalu ORDER BY rata_ipk DESC."
+        sampleAnswer: "SELECT driver.kendaraan, COUNT(perjalanan.id_trip) AS jumlah_trip, SUM(perjalanan.tarif) AS total_tarif FROM perjalanan JOIN driver ON perjalanan.id_driver = driver.id_driver GROUP BY driver.kendaraan ORDER BY total_tarif DESC;",
+        requiredTokens: ["select", "kendaraan", "count(", "sum(", "tarif", "from", "perjalanan", "join", "driver", "on", "id_driver", "group by", "kendaraan", "order by", "desc"],
+        explanation: "Gabungkan perjalanan dan driver, GROUP BY driver.kendaraan, hitung COUNT dan SUM(tarif), lalu urutkan DESC."
       }
     ]
   }

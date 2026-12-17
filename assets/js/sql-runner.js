@@ -105,6 +105,86 @@
       { Booking_id: 'BKG004', Event_id: 'EVT004', Status_Booking: 'Pending', Total_biaya_venue: 18000000, Sisa_pembayaran: 13000000 },
       { Booking_id: 'BKG005', Event_id: 'EVT005', Status_Booking: 'Tentative', Total_biaya_venue: 6500000, Sisa_pembayaran: 6500000 }
     ];
+
+    // New case-study tables for fresh quiz scenarios
+    alasql('CREATE TABLE IF NOT EXISTS driver (id_driver STRING, nama_driver STRING, kota STRING, rating NUMBER, kendaraan STRING)');
+    alasql('DELETE FROM driver');
+    alasql.tables.driver.data = [
+      { id_driver: 'DRV01', nama_driver: 'Raka', kota: 'Jakarta', rating: 4.9, kendaraan: 'Motor' },
+      { id_driver: 'DRV02', nama_driver: 'Bagas', kota: 'Bandung', rating: 4.6, kendaraan: 'Mobil' },
+      { id_driver: 'DRV03', nama_driver: 'Sinta', kota: 'Jakarta', rating: 4.8, kendaraan: 'Mobil' },
+      { id_driver: 'DRV04', nama_driver: 'Dedi', kota: 'Surabaya', rating: 4.3, kendaraan: 'Motor' },
+      { id_driver: 'DRV05', nama_driver: 'Tono', kota: 'Bandung', rating: 4.7, kendaraan: 'Motor' }
+    ];
+
+    alasql('CREATE TABLE IF NOT EXISTS perjalanan (id_trip STRING, id_driver STRING, tanggal STRING, jarak_km INT, tarif INT, status STRING)');
+    alasql('DELETE FROM perjalanan');
+    alasql.tables.perjalanan.data = [
+      { id_trip: 'TRP01', id_driver: 'DRV01', tanggal: '2026-12-01', jarak_km: 8, tarif: 24000, status: 'Selesai' },
+      { id_trip: 'TRP02', id_driver: 'DRV02', tanggal: '2026-12-01', jarak_km: 15, tarif: 65000, status: 'Selesai' },
+      { id_trip: 'TRP03', id_driver: 'DRV01', tanggal: '2026-12-02', jarak_km: 12, tarif: 36000, status: 'Selesai' },
+      { id_trip: 'TRP04', id_driver: 'DRV03', tanggal: '2026-12-02', jarak_km: 5, tarif: 25000, status: 'Dibatalkan' },
+      { id_trip: 'TRP05', id_driver: 'DRV03', tanggal: '2026-12-03', jarak_km: 20, tarif: 90000, status: 'Selesai' },
+      { id_trip: 'TRP06', id_driver: 'DRV04', tanggal: '2026-12-03', jarak_km: 6, tarif: 18000, status: 'Selesai' }
+    ];
+
+    alasql('CREATE TABLE IF NOT EXISTS artis (id_artis STRING, nama_artis STRING, negara STRING)');
+    alasql('DELETE FROM artis');
+    alasql.tables.artis.data = [
+      { id_artis: 'ART01', nama_artis: 'Hindia', negara: 'Indonesia' },
+      { id_artis: 'ART02', nama_artis: 'NIKI', negara: 'Indonesia' },
+      { id_artis: 'ART03', nama_artis: 'Coldplay', negara: 'Inggris' },
+      { id_artis: 'ART04', nama_artis: 'YOASOBI', negara: 'Jepang' }
+    ];
+
+    alasql('CREATE TABLE IF NOT EXISTS lagu (id_lagu STRING, judul STRING, genre STRING, id_artis STRING, durasi_detik INT, jumlah_putar INT)');
+    alasql('DELETE FROM lagu');
+    alasql.tables.lagu.data = [
+      { id_lagu: 'L01', judul: 'Evaluasi', genre: 'Indie', id_artis: 'ART01', durasi_detik: 195, jumlah_putar: 850000 },
+      { id_lagu: 'L02', judul: 'Rumah Ke Rumah', genre: 'Indie', id_artis: 'ART01', durasi_detik: 240, jumlah_putar: 920000 },
+      { id_lagu: 'L03', judul: 'Lowkey', genre: 'Pop', id_artis: 'ART02', durasi_detik: 170, jumlah_putar: 1200000 },
+      { id_lagu: 'L04', judul: 'Yellow', genre: 'Rock', id_artis: 'ART03', durasi_detik: 266, jumlah_putar: 2500000 },
+      { id_lagu: 'L05', judul: 'Idol', genre: 'J-Pop', id_artis: 'ART04', durasi_detik: 213, jumlah_putar: 1800000 }
+    ];
+
+    alasql('CREATE TABLE IF NOT EXISTS menu (id_menu STRING, nama_menu STRING, kategori STRING, harga INT)');
+    alasql('DELETE FROM menu');
+    alasql.tables.menu.data = [
+      { id_menu: 'M01', nama_menu: 'Kopi Susu Gula Aren', kategori: 'Minuman', harga: 22000 },
+      { id_menu: 'M02', nama_menu: 'Matcha Latte', kategori: 'Minuman', harga: 28000 },
+      { id_menu: 'M03', nama_menu: 'Croissant Butter', kategori: 'Makanan', harga: 25000 },
+      { id_menu: 'M04', nama_menu: 'Nasi Goreng Spesial', kategori: 'Makanan', harga: 35000 },
+      { id_menu: 'M05', nama_menu: 'Espresso', kategori: 'Minuman', harga: 18000 }
+    ];
+
+    alasql('CREATE TABLE IF NOT EXISTS pesanan_kafe (id_order STRING, id_menu STRING, tanggal STRING, qty INT, total_bayar INT, metode_bayar STRING)');
+    alasql('DELETE FROM pesanan_kafe');
+    alasql.tables.pesanan_kafe.data = [
+      { id_order: 'ORD01', id_menu: 'M01', tanggal: '2026-12-01', qty: 3, total_bayar: 66000, metode_bayar: 'QRIS' },
+      { id_order: 'ORD02', id_menu: 'M04', tanggal: '2026-12-01', qty: 2, total_bayar: 70000, metode_bayar: 'Tunai' },
+      { id_order: 'ORD03', id_menu: 'M01', tanggal: '2026-12-02', qty: 5, total_bayar: 110000, metode_bayar: 'QRIS' },
+      { id_order: 'ORD04', id_menu: 'M02', tanggal: '2026-12-02', qty: 2, total_bayar: 56000, metode_bayar: 'Debit' },
+      { id_order: 'ORD05', id_menu: 'M03', tanggal: '2026-12-03', qty: 4, total_bayar: 100000, metode_bayar: 'QRIS' }
+    ];
+
+    alasql('CREATE TABLE IF NOT EXISTS tim (id_tim STRING, nama_tim STRING, region STRING)');
+    alasql('DELETE FROM tim');
+    alasql.tables.tim.data = [
+      { id_tim: 'T01', nama_tim: 'Garuda Esports', region: 'Indonesia' },
+      { id_tim: 'T02', nama_tim: 'Nusantara Five', region: 'Indonesia' },
+      { id_tim: 'T03', nama_tim: 'Dragon Squad', region: 'Malaysia' },
+      { id_tim: 'T04', nama_tim: 'Phantom Apex', region: 'Singapura' }
+    ];
+
+    alasql('CREATE TABLE IF NOT EXISTS pemain (id_pemain STRING, nickname STRING, role STRING, id_tim STRING, poin_kill INT)');
+    alasql('DELETE FROM pemain');
+    alasql.tables.pemain.data = [
+      { id_pemain: 'P01', nickname: 'Kuro', role: 'Jungler', id_tim: 'T01', poin_kill: 120 },
+      { id_pemain: 'P02', nickname: 'Vex', role: 'Midlaner', id_tim: 'T01', poin_kill: 95 },
+      { id_pemain: 'P03', nickname: 'Ryu', role: 'Goldlaner', id_tim: 'T02', poin_kill: 140 },
+      { id_pemain: 'P04', nickname: 'Zed', role: 'Roamer', id_tim: 'T03', poin_kill: 45 },
+      { id_pemain: 'P05', nickname: 'Kai', role: 'EXP', id_tim: 'T02', poin_kill: 88 }
+    ];
   }
 
   function escapeHtml(val) {
