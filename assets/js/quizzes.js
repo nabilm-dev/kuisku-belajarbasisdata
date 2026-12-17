@@ -219,11 +219,11 @@ window.KUISKU_QUIZZES = [
       {
         id: 2,
         type: "sql",
-        text: "Tampilkan <code>prodi.nama_prodi</code> dan jumlah mahasiswa (<code>COUNT(mahasiswa.nim) AS jumlah_mahasiswa</code>) menggunakan <code>LEFT JOIN</code> dari tabel <code>prodi</code> ke tabel <code>mahasiswa</code> (hubungkan lewat <code>id_prodi</code>) agar prodi yang 0 mahasiswa tetap tampil.",
-        placeholder: "SELECT prodi.nama_prodi, COUNT(mahasiswa.nim) ...",
-        sampleAnswer: "SELECT prodi.nama_prodi, COUNT(mahasiswa.nim) AS jumlah_mahasiswa FROM prodi LEFT JOIN mahasiswa ON prodi.id_prodi = mahasiswa.id_prodi GROUP BY prodi.id_prodi, prodi.nama_prodi;",
-        requiredTokens: ["select", "nama_prodi", "count(", "from", "prodi", "left join", "mahasiswa", "on", "id_prodi", "group by"],
-        explanation: "LEFT JOIN dari prodi ke mahasiswa lalu GROUP BY prodi.id_prodi, prodi.nama_prodi."
+        text: "Tampilkan <code>prodi.nama_prodi</code> dan <code>mahasiswa.nama</code> menggunakan <code>LEFT JOIN</code> dari tabel <code>prodi</code> ke tabel <code>mahasiswa</code> (hubungkan lewat <code>id_prodi</code>) agar prodi yang belum punya mahasiswa tetap tampil.",
+        placeholder: "SELECT prodi.nama_prodi, mahasiswa.nama FROM prodi LEFT JOIN ...",
+        sampleAnswer: "SELECT prodi.nama_prodi, mahasiswa.nama FROM prodi LEFT JOIN mahasiswa ON prodi.id_prodi = mahasiswa.id_prodi;",
+        requiredTokens: ["select", "nama_prodi", "nama", "from", "prodi", "left join", "mahasiswa", "on", "id_prodi"],
+        explanation: "LEFT JOIN mempertahankan seluruh baris tabel kiri (prodi) meski belum ada pasangan di tabel mahasiswa."
       },
       {
         id: 3,
@@ -237,7 +237,7 @@ window.KUISKU_QUIZZES = [
       {
         id: 4,
         type: "sql",
-        text: "Gabungkan <code>data_event</code> dan <code>data_venue</code> dengan <code>INNER JOIN</code> untuk menampilkan <code>data_event.Event_id</code>, <code>data_event.Nama_event</code>, dan <code>data_venue.Nama_venue</code>.",
+        text: "Gabungkan <code>data_event</code> dan <code>data_venue</code> dengan <code>INNER JOIN</code> (lewat <code>Venue_id</code>) untuk menampilkan <code>data_event.Event_id</code>, <code>data_event.Nama_event</code>, dan <code>data_venue.Nama_venue</code>.",
         placeholder: "SELECT data_event.Event_id, ...",
         sampleAnswer: "SELECT data_event.Event_id, data_event.Nama_event, data_venue.Nama_venue FROM data_event INNER JOIN data_venue ON data_event.Venue_id = data_venue.Venue_id;",
         requiredTokens: ["select", "event_id", "nama_event", "nama_venue", "from", "data_event", "inner join", "data_venue", "on", "venue_id"],
@@ -246,34 +246,34 @@ window.KUISKU_QUIZZES = [
       {
         id: 5,
         type: "sql",
-        text: "Dari tabel <code>booking_order</code>, hitung total <code>Total_biaya_venue</code> (<code>AS Total_Biaya</code>) berdasarkan <code>Status_Booking</code>.",
-        placeholder: "SELECT Status_Booking, SUM(...) ...",
-        sampleAnswer: "SELECT Status_Booking, SUM(Total_biaya_venue) AS Total_Biaya FROM booking_order GROUP BY Status_Booking;",
-        requiredTokens: ["select", "status_booking", "sum(", "total_biaya_venue", "from", "booking_order", "group by", "status_booking"],
-        explanation: "GROUP BY Status_Booking."
+        text: "Dari tabel <code>booking_order</code>, tampilkan <code>Status_Booking</code> dan jumlah booking (<code>COUNT(*) AS total_booking</code>) berdasarkan <code>Status_Booking</code>.",
+        placeholder: "SELECT Status_Booking, COUNT(*) ...",
+        sampleAnswer: "SELECT Status_Booking, COUNT(*) AS total_booking FROM booking_order GROUP BY Status_Booking;",
+        requiredTokens: ["select", "status_booking", "count(*)", "from", "booking_order", "group by", "status_booking"],
+        explanation: "GROUP BY Status_Booking mengelompokkan baris berdasarkan statusnya."
       },
       {
         id: 6,
         type: "sql",
-        text: "Dari tabel <code>data_event</code>, tampilkan <code>Jenis_event</code> dan <code>AVG(Jumlah_peserta) AS Rata_Rata_Peserta</code> yang rata-rata pesertanya <code>> 150</code>, urutkan dari rata-rata tertinggi.",
-        placeholder: "SELECT Jenis_event, AVG(Jumlah_peserta) ...",
-        sampleAnswer: "SELECT Jenis_event, AVG(Jumlah_peserta) AS Rata_Rata_Peserta FROM data_event GROUP BY Jenis_event HAVING AVG(Jumlah_peserta) > 150 ORDER BY Rata_Rata_Peserta DESC;",
-        requiredTokens: ["select", "jenis_event", "avg(", "jumlah_peserta", "from", "data_event", "group by", "jenis_event", "having", "150", "order by", "desc"],
-        explanation: "GROUP BY Jenis_event HAVING AVG(Jumlah_peserta) > 150 ORDER BY Rata_Rata_Peserta DESC;"
+        text: "Dari tabel <code>data_event</code>, tampilkan <code>Nama_event</code>, <code>Jenis_event</code>, dan <code>Jumlah_peserta</code>, urutkan dari jumlah peserta terbanyak.",
+        placeholder: "SELECT Nama_event, Jenis_event, Jumlah_peserta FROM data_event ...",
+        sampleAnswer: "SELECT Nama_event, Jenis_event, Jumlah_peserta FROM data_event ORDER BY Jumlah_peserta DESC;",
+        requiredTokens: ["select", "nama_event", "jenis_event", "jumlah_peserta", "from", "data_event", "order by", "jumlah_peserta", "desc"],
+        explanation: "Percobaan 2 ORDER BY Praktikum 6: ORDER BY Jumlah_peserta DESC;"
       },
       {
         id: 7,
         type: "sql",
-        text: "Tampilkan <code>data_venue.Nama_venue</code> dan <code>COUNT(data_event.Event_id) AS Jumlah_Event</code> menggunakan <code>LEFT JOIN</code> dari <code>data_venue</code> ke <code>data_event</code>.",
-        placeholder: "SELECT data_venue.Nama_venue, COUNT(...) ...",
-        sampleAnswer: "SELECT data_venue.Nama_venue, COUNT(data_event.Event_id) AS Jumlah_Event FROM data_venue LEFT JOIN data_event ON data_venue.Venue_id = data_event.Venue_id GROUP BY data_venue.Venue_id, data_venue.Nama_venue;",
-        requiredTokens: ["select", "nama_venue", "count(", "from", "data_venue", "left join", "data_event", "on", "venue_id", "group by"],
-        explanation: "Percobaan 5 Praktikum 6: LEFT JOIN membuat venue yang belum dipakai tetap muncul dengan jumlah 0."
+        text: "Tampilkan <code>data_venue.Nama_venue</code> dan <code>data_event.Nama_event</code> menggunakan <code>LEFT JOIN</code> dari <code>data_venue</code> ke <code>data_event</code> (hubungkan lewat <code>Venue_id</code>) agar venue yang belum dipakai tetap tampil.",
+        placeholder: "SELECT data_venue.Nama_venue, data_event.Nama_event FROM data_venue ...",
+        sampleAnswer: "SELECT data_venue.Nama_venue, data_event.Nama_event FROM data_venue LEFT JOIN data_event ON data_venue.Venue_id = data_event.Venue_id;",
+        requiredTokens: ["select", "nama_venue", "nama_event", "from", "data_venue", "left join", "data_event", "on", "venue_id"],
+        explanation: "Percobaan 1 LEFT JOIN Praktikum 6: semua venue tampil meskipun Nama_event bernilai NULL."
       },
       {
         id: 8,
         type: "sql",
-        text: "Gabungkan <code>data_event</code> dan <code>data_klien</code> untuk menampilkan <code>data_event.Nama_event</code>, <code>data_klien.Nama_organisasi_klien</code>, dan <code>data_klien.Kota</code> khusus klien <code>Kategori_klien = 'Corporate'</code>.",
+        text: "Gabungkan <code>data_event</code> dan <code>data_klien</code> (lewat <code>Klien_id</code>) untuk menampilkan <code>data_event.Nama_event</code>, <code>data_klien.Nama_organisasi_klien</code>, dan <code>data_klien.Kota</code> khusus klien <code>Kategori_klien = 'Corporate'</code>.",
         placeholder: "SELECT data_event.Nama_event, ...",
         sampleAnswer: "SELECT data_event.Nama_event, data_klien.Nama_organisasi_klien, data_klien.Kota FROM data_event INNER JOIN data_klien ON data_event.Klien_id = data_klien.Klien_id WHERE data_klien.Kategori_klien = 'Corporate';",
         requiredTokens: ["select", "nama_event", "nama_organisasi_klien", "kota", "from", "data_event", "join", "data_klien", "on", "klien_id", "where", "'corporate'"],
@@ -282,20 +282,20 @@ window.KUISKU_QUIZZES = [
       {
         id: 9,
         type: "sql",
-        text: "Dari tabel <code>data_event</code>, tampilkan <code>Jenis_event</code> dan <code>COUNT(*) AS Jumlah_Event</code> untuk event dengan <code>Jumlah_peserta >= 100</code>, urutkan dari jumlah event terbanyak.",
+        text: "Dari tabel <code>data_event</code>, tampilkan <code>Jenis_event</code> dan <code>COUNT(*) AS Jumlah_Event</code> untuk setiap jenis event, urutkan dari jumlah event terbanyak.",
         placeholder: "SELECT Jenis_event, COUNT(*) ...",
-        sampleAnswer: "SELECT Jenis_event, COUNT(*) AS Jumlah_Event FROM data_event WHERE Jumlah_peserta >= 100 GROUP BY Jenis_event ORDER BY Jumlah_Event DESC;",
-        requiredTokens: ["select", "jenis_event", "count(*)", "from", "data_event", "where", "jumlah_peserta", ">=", "100", "group by", "jenis_event", "order by", "desc"],
-        explanation: "Filter WHERE Jumlah_peserta >= 100 sebelum GROUP BY Jenis_event."
+        sampleAnswer: "SELECT Jenis_event, COUNT(*) AS Jumlah_Event FROM data_event GROUP BY Jenis_event ORDER BY Jumlah_Event DESC;",
+        requiredTokens: ["select", "jenis_event", "count(*)", "from", "data_event", "group by", "jenis_event", "order by", "desc"],
+        explanation: "Percobaan 5 ORDER BY Praktikum 6: GROUP BY Jenis_event ORDER BY Jumlah_Event DESC;"
       },
       {
         id: 10,
         type: "sql",
-        text: "Gabungkan 3 tabel (<code>data_event</code>, <code>data_klien</code>, <code>booking_order</code>) untuk menampilkan <code>data_event.Nama_event</code>, <code>data_klien.Nama_organisasi_klien</code>, dan <code>booking_order.Sisa_pembayaran</code> yang masih memiliki tagihan (<code>Sisa_pembayaran > 0</code>).",
+        text: "Gabungkan <code>data_event</code> dan <code>booking_order</code> (lewat <code>Event_id</code>) untuk menampilkan <code>data_event.Nama_event</code>, <code>booking_order.Status_Booking</code>, dan <code>booking_order.Sisa_pembayaran</code> yang masih memiliki tagihan (<code>Sisa_pembayaran > 0</code>).",
         placeholder: "SELECT data_event.Nama_event, ...",
-        sampleAnswer: "SELECT data_event.Nama_event, data_klien.Nama_organisasi_klien, booking_order.Sisa_pembayaran FROM data_event INNER JOIN data_klien ON data_event.Klien_id = data_klien.Klien_id INNER JOIN booking_order ON data_event.Event_id = booking_order.Event_id WHERE booking_order.Sisa_pembayaran > 0;",
-        requiredTokens: ["select", "nama_event", "nama_organisasi_klien", "sisa_pembayaran", "from", "data_event", "join", "data_klien", "join", "booking_order", "where", "sisa_pembayaran", ">", "0"],
-        explanation: "Percobaan 5 Praktikum 6: gabungkan 3 tabel lalu WHERE booking_order.Sisa_pembayaran > 0;"
+        sampleAnswer: "SELECT data_event.Nama_event, booking_order.Status_Booking, booking_order.Sisa_pembayaran FROM data_event INNER JOIN booking_order ON data_event.Event_id = booking_order.Event_id WHERE booking_order.Sisa_pembayaran > 0;",
+        requiredTokens: ["select", "nama_event", "status_booking", "sisa_pembayaran", "from", "data_event", "join", "booking_order", "on", "event_id", "where", "sisa_pembayaran", ">", "0"],
+        explanation: "Gabungkan data_event dan booking_order lewat Event_id lalu WHERE booking_order.Sisa_pembayaran > 0;"
       }
     ]
   },
