@@ -1,0 +1,159 @@
+(function () {
+  let dbReady = false;
+
+  function initKuiskuDb() {
+    if (dbReady || typeof alasql === 'undefined') return;
+    dbReady = true;
+
+    alasql('CREATE TABLE IF NOT EXISTS prodi (id_prodi STRING, nama_prodi STRING)');
+    alasql('DELETE FROM prodi');
+    alasql.tables.prodi.data = [
+      { id_prodi: 'P01', nama_prodi: 'Informatika' },
+      { id_prodi: 'P02', nama_prodi: 'Sistem Informasi' },
+      { id_prodi: 'P03', nama_prodi: 'Manajemen' }
+    ];
+
+    alasql('CREATE TABLE IF NOT EXISTS mahasiswa (nim STRING, nama STRING, prodi STRING, id_prodi STRING, semester INT, ipk NUMBER)');
+    alasql('DELETE FROM mahasiswa');
+    alasql.tables.mahasiswa.data = [
+      { nim: '23001', nama: 'Andi', prodi: 'Informatika', id_prodi: 'P01', semester: 2, ipk: 3.50 },
+      { nim: '23002', nama: 'Budi', prodi: 'Sistem Informasi', id_prodi: 'P02', semester: 4, ipk: 3.20 },
+      { nim: '23003', nama: 'Citra', prodi: 'Informatika', id_prodi: 'P01', semester: 2, ipk: 3.85 },
+      { nim: '23004', nama: 'Dinda', prodi: 'Manajemen', id_prodi: 'P03', semester: 6, ipk: 3.10 },
+      { nim: '23005', nama: 'Eko', prodi: 'Informatika', id_prodi: 'P01', semester: 4, ipk: 2.90 },
+      { nim: '23006', nama: 'Fajar', prodi: 'Sistem Informasi', id_prodi: 'P02', semester: 6, ipk: 3.75 },
+      { nim: '23007', nama: 'Gina', prodi: 'Manajemen', id_prodi: 'P03', semester: 2, ipk: 3.00 },
+      { nim: '23008', nama: 'Hendra', prodi: 'Informatika', id_prodi: 'P01', semester: 8, ipk: 3.45 },
+      { nim: '23009', nama: 'Indah', prodi: 'Sistem Informasi', id_prodi: 'P02', semester: 4, ipk: 2.85 },
+      { nim: '23010', nama: 'Joko', prodi: 'Manajemen', id_prodi: 'P03', semester: 8, ipk: 3.60 }
+    ];
+
+    alasql('CREATE TABLE IF NOT EXISTS kategori (id_kategori INT, nama_kategori STRING)');
+    alasql('DELETE FROM kategori');
+    alasql.tables.kategori.data = [
+      { id_kategori: 1, nama_kategori: 'Elektronik' },
+      { id_kategori: 2, nama_kategori: 'Aksesoris' },
+      { id_kategori: 3, nama_kategori: 'Peralatan Kantor' },
+      { id_kategori: 4, nama_kategori: 'Furniture' }
+    ];
+
+    alasql('CREATE TABLE IF NOT EXISTS produk (id_produk INT, nama_produk STRING, id_kategori INT, harga INT)');
+    alasql('DELETE FROM produk');
+    alasql.tables.produk.data = [
+      { id_produk: 101, nama_produk: 'Laptop', id_kategori: 1, harga: 5000000 },
+      { id_produk: 102, nama_produk: 'Mouse', id_kategori: 2, harga: 150000 },
+      { id_produk: 103, nama_produk: 'Keyboard', id_kategori: 2, harga: 250000 },
+      { id_produk: 104, nama_produk: 'Monitor', id_kategori: 1, harga: 2000000 },
+      { id_produk: 105, nama_produk: 'Printer', id_kategori: 1, harga: 1500000 },
+      { id_produk: 106, nama_produk: 'Kertas A4', id_kategori: 3, harga: 50000 },
+      { id_produk: 107, nama_produk: 'Meja', id_kategori: 4, harga: 800000 },
+      { id_produk: 108, nama_produk: 'Kursi', id_kategori: 4, harga: 500000 }
+    ];
+
+    alasql('CREATE TABLE IF NOT EXISTS transaksi (id_transaksi INT, tanggal STRING, id_produk INT, jumlah INT, total_harga INT)');
+    alasql('DELETE FROM transaksi');
+    alasql.tables.transaksi.data = [
+      { id_transaksi: 1, tanggal: '2026-11-01', id_produk: 101, jumlah: 2, total_harga: 10000000 },
+      { id_transaksi: 2, tanggal: '2026-11-02', id_produk: 102, jumlah: 5, total_harga: 750000 },
+      { id_transaksi: 3, tanggal: '2026-11-03', id_produk: 103, jumlah: 3, total_harga: 750000 },
+      { id_transaksi: 4, tanggal: '2026-11-04', id_produk: 104, jumlah: 2, total_harga: 4000000 },
+      { id_transaksi: 5, tanggal: '2026-11-05', id_produk: 105, jumlah: 1, total_harga: 1500000 },
+      { id_transaksi: 6, tanggal: '2026-11-06', id_produk: 106, jumlah: 10, total_harga: 500000 },
+      { id_transaksi: 7, tanggal: '2026-11-07', id_produk: 107, jumlah: 2, total_harga: 1600000 },
+      { id_transaksi: 8, tanggal: '2026-11-08', id_produk: 108, jumlah: 4, total_harga: 2000000 },
+      { id_transaksi: 9, tanggal: '2026-11-09', id_produk: 101, jumlah: 1, total_harga: 5000000 },
+      { id_transaksi: 10, tanggal: '2026-11-10', id_produk: 102, jumlah: 10, total_harga: 1500000 }
+    ];
+
+    alasql('CREATE TABLE IF NOT EXISTS data_venue (Venue_id STRING, Nama_venue STRING, Jenis_venue STRING, Kapasitas_max INT, Harga_sewa INT, Lokasi STRING)');
+    alasql('DELETE FROM data_venue');
+    alasql.tables.data_venue.data = [
+      { Venue_id: 'VNU001', Nama_venue: 'Grand Ballroom', Jenis_venue: 'Ballroom', Kapasitas_max: 600, Harga_sewa: 45000000, Lokasi: 'Lantai 2' },
+      { Venue_id: 'VNU002', Nama_venue: 'Merapi Meeting Room', Jenis_venue: 'Meeting Room', Kapasitas_max: 80, Harga_sewa: 8500000, Lokasi: 'Lantai 3' },
+      { Venue_id: 'VNU003', Nama_venue: 'Krakatau Meeting Room', Jenis_venue: 'Meeting Room', Kapasitas_max: 50, Harga_sewa: 6500000, Lokasi: 'Lantai 3' },
+      { Venue_id: 'VNU004', Nama_venue: 'Skyline Rooftop', Jenis_venue: 'Rooftop', Kapasitas_max: 150, Harga_sewa: 18000000, Lokasi: 'Lantai 12' },
+      { Venue_id: 'VNU005', Nama_venue: 'Garden Pavilion', Jenis_venue: 'Garden', Kapasitas_max: 250, Harga_sewa: 22000000, Lokasi: 'Area taman' },
+      { Venue_id: 'VNU006', Nama_venue: 'Nusantara Ballroom', Jenis_venue: 'Ballroom', Kapasitas_max: 300, Harga_sewa: 28000000, Lokasi: 'Lantai 1' }
+    ];
+
+    alasql('CREATE TABLE IF NOT EXISTS data_klien (Klien_id STRING, Nama_organisasi_klien STRING, Kategori_klien STRING, Nama_pic STRING, Kota STRING)');
+    alasql('DELETE FROM data_klien');
+    alasql.tables.data_klien.data = [
+      { Klien_id: 'KLI001', Nama_organisasi_klien: 'PT Arunika Teknologi', Kategori_klien: 'Corporate', Nama_pic: 'Dimas Pratama', Kota: 'Jakarta' },
+      { Klien_id: 'KLI002', Nama_organisasi_klien: 'Keluarga Putri & Mahendra', Kategori_klien: 'Personal', Nama_pic: 'Nadia Putri', Kota: 'Karawang' },
+      { Klien_id: 'KLI003', Nama_organisasi_klien: 'Universitas Cakrawala', Kategori_klien: 'Education', Nama_pic: 'Rina Puspitasari', Kota: 'Bandung' },
+      { Klien_id: 'KLI004', Nama_organisasi_klien: 'PT Bumi Pangan Sejahtera', Kategori_klien: 'Corporate', Nama_pic: 'Fajar Nugroho', Kota: 'Bekasi' },
+      { Klien_id: 'KLI005', Nama_organisasi_klien: 'Komunitas Kreatif Nusantara', Kategori_klien: 'Community', Nama_pic: 'Alya Safitri', Kota: 'Karawang' }
+    ];
+
+    alasql('CREATE TABLE IF NOT EXISTS data_event (Event_id STRING, Nama_event STRING, Jenis_event STRING, Tanggal_event STRING, Jumlah_peserta INT, Venue_id STRING, Klien_id STRING)');
+    alasql('DELETE FROM data_event');
+    alasql.tables.data_event.data = [
+      { Event_id: 'EVT001', Nama_event: 'Wedding Putri & Mahendra', Jenis_event: 'Wedding', Tanggal_event: '2026-11-07', Jumlah_peserta: 250, Venue_id: 'VNU005', Klien_id: 'KLI002' },
+      { Event_id: 'EVT002', Nama_event: 'Annual Leadership Summit', Jenis_event: 'Seminar', Tanggal_event: '2026-11-10', Jumlah_peserta: 70, Venue_id: 'VNU002', Klien_id: 'KLI001' },
+      { Event_id: 'EVT003', Nama_event: 'Gala Dinner Bumi Pangan', Jenis_event: 'Gala Dinner', Tanggal_event: '2026-11-13', Jumlah_peserta: 180, Venue_id: 'VNU001', Klien_id: 'KLI004' },
+      { Event_id: 'EVT004', Nama_event: 'Creative Market Meetup', Jenis_event: 'Corporate Event', Tanggal_event: '2026-11-15', Jumlah_peserta: 120, Venue_id: 'VNU004', Klien_id: 'KLI005' },
+      { Event_id: 'EVT005', Nama_event: 'Workshop Kurikulum Digital', Jenis_event: 'Seminar', Tanggal_event: '2026-11-18', Jumlah_peserta: 45, Venue_id: 'VNU003', Klien_id: 'KLI003' }
+    ];
+
+    alasql('CREATE TABLE IF NOT EXISTS booking_order (Booking_id STRING, Event_id STRING, Status_Booking STRING, Total_biaya_venue INT, Sisa_pembayaran INT)');
+    alasql('DELETE FROM booking_order');
+    alasql.tables.booking_order.data = [
+      { Booking_id: 'BKG001', Event_id: 'EVT001', Status_Booking: 'Confirmed', Total_biaya_venue: 45000000, Sisa_pembayaran: 0 },
+      { Booking_id: 'BKG002', Event_id: 'EVT002', Status_Booking: 'Confirmed', Total_biaya_venue: 8500000, Sisa_pembayaran: 0 },
+      { Booking_id: 'BKG003', Event_id: 'EVT003', Status_Booking: 'Confirmed', Total_biaya_venue: 45000000, Sisa_pembayaran: 0 },
+      { Booking_id: 'BKG004', Event_id: 'EVT004', Status_Booking: 'Pending', Total_biaya_venue: 18000000, Sisa_pembayaran: 13000000 },
+      { Booking_id: 'BKG005', Event_id: 'EVT005', Status_Booking: 'Tentative', Total_biaya_venue: 6500000, Sisa_pembayaran: 6500000 }
+    ];
+  }
+
+  function escapeHtml(val) {
+    if (val === null || val === undefined) return '<span class="text-muted fst-italic">NULL</span>';
+    return String(val)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  window.runKuiskuSql = function (sql) {
+    if (typeof alasql === 'undefined') {
+      return { ok: false, error: 'Mesin SQL (AlaSQL) belum termuat.' };
+    }
+    initKuiskuDb();
+    const cleaned = String(sql || '').trim();
+    if (!cleaned) {
+      return { ok: false, error: 'Query kosong.' };
+    }
+    try {
+      const res = alasql(cleaned);
+      const rows = Array.isArray(res) ? res : [];
+      const columns = rows.length > 0 ? Object.keys(rows[0]) : [];
+      return { ok: true, columns, rows };
+    } catch (err) {
+      return { ok: false, error: err && err.message ? err.message : String(err) };
+    }
+  };
+
+  window.renderSqlTable = function (result, emptyMsg) {
+    if (!result.ok) {
+      return `<div class="alert alert-danger py-2 px-3 small mb-0"><i class="bi bi-exclamation-triangle-fill me-1"></i> <strong>Error SQL:</strong> ${escapeHtml(result.error)}</div>`;
+    }
+    if (result.rows.length === 0) {
+      return `<div class="alert alert-secondary py-2 px-3 small mb-0">${emptyMsg || 'Query berhasil dijalankan, tetapi menghasilkan 0 baris.'}</div>`;
+    }
+    const headers = result.columns.map(c => `<th class="text-nowrap">${escapeHtml(c)}</th>`).join('');
+    const body = result.rows.map(r => {
+      const cells = result.columns.map(c => `<td class="text-nowrap">${escapeHtml(r[c])}</td>`).join('');
+      return `<tr>${cells}</tr>`;
+    }).join('');
+    return `
+      <div class="table-responsive border rounded">
+        <table class="table table-sm table-striped table-hover mb-0 small">
+          <thead class="table-primary"><tr>${headers}</tr></thead>
+          <tbody>${body}</tbody>
+        </table>
+      </div>
+      <div class="text-muted mt-1" style="font-size: 0.75rem;">Menampilkan ${result.rows.length} baris</div>
+    `;
+  };
+})();
