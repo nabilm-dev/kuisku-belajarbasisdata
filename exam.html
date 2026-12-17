@@ -92,7 +92,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/alasql@4/dist/alasql.min.js"></script>
   <script src="assets/js/sql-runner.js?v=15"></script>
-  <script src="assets/js/quizzes.js?v=14"></script>
+  <script src="assets/js/quizzes.js?v=16"></script>
   <script>
     (function () {
       const params = new URLSearchParams(window.location.search);
@@ -174,25 +174,7 @@
           });
         } else {
           const currentVal = answers[q.id] || '';
-          const schemas = window.KUISKU_SCHEMAS || {};
-          const matchedTables = Object.keys(schemas).filter(tbl =>
-            q.text.toLowerCase().includes(tbl.toLowerCase()) ||
-            q.sampleAnswer.toLowerCase().includes(tbl.toLowerCase())
-          );
-          const schemaHintHtml = matchedTables.length > 0 ? `
-            <div class="alert alert-light border small py-2 px-3 mb-3">
-              <div class="fw-bold text-dark mb-1"><i class="bi bi-table me-1 text-primary"></i> Referensi Tabel &amp; Kolom:</div>
-              ${matchedTables.map(t => `
-                <div class="mb-1">
-                  <span class="badge bg-primary me-1">${t}</span>
-                  <code>${schemas[t].join('</code>, <code>')}</code>
-                </div>
-              `).join('')}
-            </div>
-          ` : '';
-
           area.innerHTML = `
-            ${schemaHintHtml}
             <label for="sqlAnswerInput" class="form-label fw-semibold small text-muted">Jawaban Query SQL:</label>
             <textarea id="sqlAnswerInput" class="form-control code-editor mb-2" rows="6" placeholder="${q.placeholder || 'Tulis SQL di sini...'}">${currentVal}</textarea>
             <div class="d-flex align-items-center gap-2 mb-2">
