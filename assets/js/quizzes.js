@@ -219,7 +219,7 @@ window.KUISKU_QUIZZES = [
       {
         id: 2,
         type: "sql",
-        text: "Tampilkan <code>prodi.nama_prodi</code> dan jumlah mahasiswa (<code>COUNT(mahasiswa.nim) AS jumlah_mahasiswa</code>) menggunakan <code>LEFT JOIN</code> agar prodi yang 0 mahasiswa tetap tampil. <br><small class='text-muted'>Tabel: <code>mahasiswa(nim, nama, prodi, id_prodi, semester, ipk)</code> | <code>prodi(id_prodi, nama_prodi)</code></small>",
+        text: "Tampilkan <code>prodi.nama_prodi</code> dan jumlah mahasiswa (<code>COUNT(mahasiswa.nim) AS jumlah_mahasiswa</code>) menggunakan <code>LEFT JOIN</code> dari tabel <code>prodi</code> ke tabel <code>mahasiswa</code> (hubungkan lewat <code>id_prodi</code>) agar prodi yang 0 mahasiswa tetap tampil. <br><small class='text-muted'>Tabel: <code>prodi(id_prodi, nama_prodi)</code> | <code>mahasiswa(nim, nama, prodi, id_prodi, semester, ipk)</code></small>",
         placeholder: "SELECT prodi.nama_prodi, COUNT(mahasiswa.nim) ...",
         sampleAnswer: "SELECT prodi.nama_prodi, COUNT(mahasiswa.nim) AS jumlah_mahasiswa FROM prodi LEFT JOIN mahasiswa ON prodi.id_prodi = mahasiswa.id_prodi GROUP BY prodi.id_prodi, prodi.nama_prodi;",
         requiredTokens: ["select", "nama_prodi", "count(", "from", "prodi", "left join", "mahasiswa", "on", "id_prodi", "group by"],
