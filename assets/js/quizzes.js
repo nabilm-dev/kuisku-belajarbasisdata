@@ -10,56 +10,56 @@ window.KUISKU_QUIZZES = [
       {
         id: 1,
         type: "sql",
-        text: "Tuliskan query untuk menampilkan semua kolom dari tabel <code>mahasiswa</code> yang berasal dari prodi <code>'Informatika'</code> dan memiliki <code>ipk > 3.00</code>.",
-        placeholder: "SELECT * FROM mahasiswa WHERE ...",
-        sampleAnswer: "SELECT * FROM mahasiswa WHERE prodi = 'Informatika' AND ipk > 3.00;",
-        requiredTokens: ["select", "*", "from", "mahasiswa", "where", "prodi", "'informatika'", "and", "ipk", ">", "3"],
-        explanation: "Gunakan WHERE prodi = 'Informatika' AND ipk > 3.00;"
+        text: "Tuliskan query untuk menampilkan kolom <code>nim</code>, <code>nama</code>, dan <code>ipk</code> dari tabel <code>mahasiswa</code> yang berasal dari prodi <code>'Informatika'</code> dan memiliki <code>ipk > 3.00</code>.",
+        placeholder: "SELECT nim, nama, ipk FROM mahasiswa WHERE ...",
+        sampleAnswer: "SELECT nim, nama, ipk FROM mahasiswa WHERE prodi = 'Informatika' AND ipk > 3.00;",
+        requiredTokens: ["select", "nim", "nama", "ipk", "from", "mahasiswa", "where", "prodi", "'informatika'", "and", "ipk", ">", "3"],
+        explanation: "Pilih kolom spesifik: SELECT nim, nama, ipk FROM mahasiswa WHERE prodi = 'Informatika' AND ipk > 3.00;"
       },
       {
         id: 2,
         type: "sql",
-        text: "Tuliskan query untuk menampilkan semua kolom dari tabel <code>mahasiswa</code> yang <strong>tidak</strong> berada pada <code>semester = 2</code> (gunakan <code>NOT</code> atau <code>&lt;&gt;</code>).",
-        placeholder: "SELECT * FROM mahasiswa WHERE ...",
-        sampleAnswer: "SELECT * FROM mahasiswa WHERE NOT semester = 2;",
-        requiredTokens: ["select", "*", "from", "mahasiswa", "where", "semester", "2"],
-        explanation: "Bisa memakai WHERE NOT semester = 2; atau WHERE semester <> 2; atau WHERE semester != 2;"
+        text: "Tuliskan query untuk menampilkan kolom <code>nama</code> dan <code>semester</code> dari tabel <code>mahasiswa</code> yang <strong>tidak</strong> berada pada <code>semester = 2</code> (gunakan <code>NOT</code> atau <code>&lt;&gt;</code>).",
+        placeholder: "SELECT nama, semester FROM mahasiswa WHERE ...",
+        sampleAnswer: "SELECT nama, semester FROM mahasiswa WHERE NOT semester = 2;",
+        requiredTokens: ["select", "nama", "semester", "from", "mahasiswa", "where", "semester", "2"],
+        explanation: "Bisa memakai WHERE NOT semester = 2; atau WHERE semester <> 2;"
       },
       {
         id: 3,
         type: "sql",
-        text: "Latihan Dosen 5a: Tuliskan query untuk menampilkan semua kolom dari tabel <code>mahasiswa</code> yang memiliki <code>ipk</code> lebih dari <code>3.20</code>.",
-        placeholder: "SELECT * FROM mahasiswa ...",
-        sampleAnswer: "SELECT * FROM mahasiswa WHERE ipk > 3.20;",
-        requiredTokens: ["select", "*", "from", "mahasiswa", "where", "ipk", ">", "3.2"],
-        explanation: "SELECT * FROM mahasiswa WHERE ipk > 3.20;"
+        text: "Latihan Dosen 5a: Tuliskan query untuk menampilkan <code>nama</code>, <code>prodi</code>, dan <code>ipk</code> dari tabel <code>mahasiswa</code> yang memiliki <code>ipk > 3.20</code>, diurutkan dari IPK tertinggi.",
+        placeholder: "SELECT nama, prodi, ipk FROM mahasiswa ...",
+        sampleAnswer: "SELECT nama, prodi, ipk FROM mahasiswa WHERE ipk > 3.20 ORDER BY ipk DESC;",
+        requiredTokens: ["select", "nama", "prodi", "ipk", "from", "mahasiswa", "where", "ipk", ">", "3.2", "order by", "desc"],
+        explanation: "Gabungkan pemilihan kolom, WHERE ipk > 3.20, dan ORDER BY ipk DESC;"
       },
       {
         id: 4,
         type: "sql",
-        text: "Latihan Dosen 5b: Tuliskan query untuk menampilkan <code>mahasiswa</code> dari prodi <code>'Informatika'</code> dengan <code>ipk >= 3.00</code> dan <code>semester = 2</code>.",
-        placeholder: "SELECT * FROM mahasiswa WHERE ...",
-        sampleAnswer: "SELECT * FROM mahasiswa WHERE prodi = 'Informatika' AND ipk >= 3.00 AND semester = 2;",
-        requiredTokens: ["select", "*", "from", "mahasiswa", "where", "prodi", "'informatika'", "and", "ipk", ">=", "3", "semester", "2"],
+        text: "Latihan Dosen 5b: Tuliskan query untuk menampilkan <code>nim</code> dan <code>nama</code> mahasiswa prodi <code>'Informatika'</code> dengan <code>ipk >= 3.00</code> dan <code>semester = 2</code>.",
+        placeholder: "SELECT nim, nama FROM mahasiswa WHERE ...",
+        sampleAnswer: "SELECT nim, nama FROM mahasiswa WHERE prodi = 'Informatika' AND ipk >= 3.00 AND semester = 2;",
+        requiredTokens: ["select", "nim", "nama", "from", "mahasiswa", "where", "prodi", "'informatika'", "and", "ipk", ">=", "3", "semester", "2"],
         explanation: "Gabungkan seluruh syarat dengan operator AND."
       },
       {
         id: 5,
         type: "sql",
-        text: "Latihan Dosen 5d: Tampilkan <code>mahasiswa</code> pada <code>semester = 2</code> atau <code>semester = 4</code> yang memiliki <code>ipk > 3.00</code> (gunakan tanda kurung pada OR).",
-        placeholder: "SELECT * FROM mahasiswa WHERE (...)",
-        sampleAnswer: "SELECT * FROM mahasiswa WHERE (semester = 2 OR semester = 4) AND ipk > 3.00;",
-        requiredTokens: ["select", "*", "from", "mahasiswa", "where", "(", "semester = 2", "or", "semester = 4", ")", "and", "ipk > 3"],
+        text: "Latihan Dosen 5d: Tampilkan <code>nama</code>, <code>semester</code>, dan <code>ipk</code> mahasiswa pada <code>semester = 2</code> atau <code>semester = 4</code> yang memiliki <code>ipk > 3.00</code> (gunakan tanda kurung pada OR).",
+        placeholder: "SELECT nama, semester, ipk FROM mahasiswa WHERE (...)",
+        sampleAnswer: "SELECT nama, semester, ipk FROM mahasiswa WHERE (semester = 2 OR semester = 4) AND ipk > 3.00;",
+        requiredTokens: ["select", "nama", "semester", "ipk", "from", "mahasiswa", "where", "(", "semester = 2", "or", "semester = 4", ")", "and", "ipk > 3"],
         explanation: "Karena AND lebih kuat dari OR, kondisi (semester = 2 OR semester = 4) wajib dibungkus tanda kurung."
       },
       {
         id: 6,
         type: "sql",
-        text: "Latihan Dosen 5d: Tampilkan <code>mahasiswa</code> yang berada di <code>semester = 4</code> atau <code>6</code>, tetapi bukan dari prodi <code>'Manajemen'</code>.",
-        placeholder: "SELECT * FROM mahasiswa WHERE (...)",
-        sampleAnswer: "SELECT * FROM mahasiswa WHERE (semester = 4 OR semester = 6) AND prodi <> 'Manajemen';",
-        requiredTokens: ["select", "*", "from", "mahasiswa", "where", "(", "semester = 4", "or", "semester = 6", ")", "and", "prodi", "'manajemen'"],
-        explanation: "Gunakan (semester = 4 OR semester = 6) AND prodi <> 'Manajemen' (atau != 'Manajemen')."
+        text: "Latihan Dosen 5d: Tampilkan <code>nim</code>, <code>nama</code>, dan <code>prodi</code> mahasiswa yang berada di <code>semester = 4</code> atau <code>6</code>, tetapi bukan dari prodi <code>'Manajemen'</code>.",
+        placeholder: "SELECT nim, nama, prodi FROM mahasiswa WHERE (...)",
+        sampleAnswer: "SELECT nim, nama, prodi FROM mahasiswa WHERE (semester = 4 OR semester = 6) AND prodi <> 'Manajemen';",
+        requiredTokens: ["select", "nim", "nama", "prodi", "from", "mahasiswa", "where", "(", "semester = 4", "or", "semester = 6", ")", "and", "prodi", "'manajemen'"],
+        explanation: "Gunakan (semester = 4 OR semester = 6) AND prodi <> 'Manajemen'."
       }
     ]
   },
@@ -74,55 +74,55 @@ window.KUISKU_QUIZZES = [
       {
         id: 1,
         type: "sql",
-        text: "Tuliskan query untuk menampilkan <code>mahasiswa</code> yang namanya memiliki <strong>tepat 3 karakter</strong> dan diawali huruf <code>A</code> menggunakan <code>LIKE</code>.",
-        placeholder: "SELECT * FROM mahasiswa WHERE ...",
-        sampleAnswer: "SELECT * FROM mahasiswa WHERE nama LIKE 'A__';",
-        requiredTokens: ["select", "*", "from", "mahasiswa", "where", "nama", "like", "'a__'"],
-        explanation: "Wildcard _ mewakili tepat satu karakter, jadi 'A__' berarti A diikuti 2 huruf."
+        text: "Tuliskan query untuk menampilkan daftar <code>prodi</code> yang unik (tanpa duplikat) dari tabel <code>mahasiswa</code> menggunakan <code>DISTINCT</code>.",
+        placeholder: "SELECT DISTINCT ...",
+        sampleAnswer: "SELECT DISTINCT prodi FROM mahasiswa;",
+        requiredTokens: ["select", "distinct", "prodi", "from", "mahasiswa"],
+        explanation: "SELECT DISTINCT prodi FROM mahasiswa; menghilangkan nama prodi yang kembar."
       },
       {
         id: 2,
         type: "sql",
-        text: "Tuliskan query untuk menampilkan <code>mahasiswa</code> yang belum memiliki nilai <code>ipk</code> (bernilai <code>NULL</code>).",
-        placeholder: "SELECT * FROM mahasiswa WHERE ...",
-        sampleAnswer: "SELECT * FROM mahasiswa WHERE ipk IS NULL;",
-        requiredTokens: ["select", "*", "from", "mahasiswa", "where", "ipk", "is null"],
-        explanation: "Gunakan IS NULL untuk memeriksa kolom bernilai NULL."
+        text: "Tuliskan query untuk menampilkan <code>nim</code> dan <code>nama</code> mahasiswa yang namanya memiliki <strong>tepat 3 karakter</strong> dan diawali huruf <code>E</code> menggunakan <code>LIKE</code>.",
+        placeholder: "SELECT nim, nama FROM mahasiswa WHERE ...",
+        sampleAnswer: "SELECT nim, nama FROM mahasiswa WHERE nama LIKE 'E__';",
+        requiredTokens: ["select", "nim", "nama", "from", "mahasiswa", "where", "nama", "like", "'e__'"],
+        explanation: "Wildcard _ mewakili tepat satu karakter, jadi 'E__' cocok dengan 'Eko'."
       },
       {
         id: 3,
         type: "sql",
-        text: "Tuliskan query untuk menampilkan <code>mahasiswa</code> yang namanya mengandung huruf <code>a</code> menggunakan <code>LIKE</code>.",
-        placeholder: "SELECT * FROM mahasiswa WHERE ...",
-        sampleAnswer: "SELECT * FROM mahasiswa WHERE nama LIKE '%a%';",
-        requiredTokens: ["select", "*", "from", "mahasiswa", "where", "nama", "like", "'%a%'"],
-        explanation: "WHERE nama LIKE '%a%';"
+        text: "Tuliskan query untuk menampilkan <code>nama</code> dan <code>prodi</code> mahasiswa yang namanya mengandung huruf <code>a</code> menggunakan <code>LIKE</code>, urutkan berdasarkan <code>nama</code> secara alfabetis (<code>ASC</code>).",
+        placeholder: "SELECT nama, prodi FROM mahasiswa WHERE ...",
+        sampleAnswer: "SELECT nama, prodi FROM mahasiswa WHERE nama LIKE '%a%' ORDER BY nama ASC;",
+        requiredTokens: ["select", "nama", "prodi", "from", "mahasiswa", "where", "nama", "like", "'%a%'", "order by", "nama"],
+        explanation: "Gabungkan WHERE nama LIKE '%a%' dengan ORDER BY nama ASC;"
       },
       {
         id: 4,
         type: "sql",
-        text: "Tuliskan query untuk menampilkan <code>mahasiswa</code> dengan <code>ipk</code> antara <code>3.20</code> sampai <code>3.80</code> menggunakan <code>BETWEEN</code>.",
-        placeholder: "SELECT * FROM mahasiswa WHERE ...",
-        sampleAnswer: "SELECT * FROM mahasiswa WHERE ipk BETWEEN 3.20 AND 3.80;",
-        requiredTokens: ["select", "*", "from", "mahasiswa", "where", "ipk", "between", "3.2", "and", "3.8"],
-        explanation: "WHERE ipk BETWEEN 3.20 AND 3.80;"
+        text: "Tuliskan query untuk menampilkan <code>nama</code> dan <code>ipk</code> mahasiswa dengan <code>ipk</code> antara <code>3.20</code> sampai <code>3.80</code> menggunakan <code>BETWEEN</code>, lalu batasi hanya <code>3</code> baris teratas (<code>LIMIT 3</code>).",
+        placeholder: "SELECT nama, ipk FROM mahasiswa WHERE ...",
+        sampleAnswer: "SELECT nama, ipk FROM mahasiswa WHERE ipk BETWEEN 3.20 AND 3.80 LIMIT 3;",
+        requiredTokens: ["select", "nama", "ipk", "from", "mahasiswa", "where", "ipk", "between", "3.2", "and", "3.8", "limit", "3"],
+        explanation: "Gunakan WHERE ipk BETWEEN 3.20 AND 3.80 LIMIT 3;"
       },
       {
         id: 5,
         type: "sql",
-        text: "Latihan Dosen 5c: Tampilkan <code>mahasiswa</code> yang namanya <strong>diakhiri huruf a</strong> menggunakan <code>LIKE</code>.",
-        placeholder: "SELECT * FROM mahasiswa WHERE ...",
-        sampleAnswer: "SELECT * FROM mahasiswa WHERE nama LIKE '%a';",
-        requiredTokens: ["select", "*", "from", "mahasiswa", "where", "nama", "like", "'%a'"],
+        text: "Latihan Dosen 5c: Tampilkan <code>nim</code> dan <code>nama</code> mahasiswa yang namanya <strong>diakhiri huruf a</strong> menggunakan <code>LIKE</code>.",
+        placeholder: "SELECT nim, nama FROM mahasiswa WHERE ...",
+        sampleAnswer: "SELECT nim, nama FROM mahasiswa WHERE nama LIKE '%a';",
+        requiredTokens: ["select", "nim", "nama", "from", "mahasiswa", "where", "nama", "like", "'%a'"],
         explanation: "Wildcard % di depan ('%a') mencari teks yang diakhiri huruf a."
       },
       {
         id: 6,
         type: "sql",
-        text: "Latihan Dosen 5c: Tampilkan <code>mahasiswa</code> dari prodi <code>'Informatika'</code> dan <code>'Manajemen'</code> menggunakan operator <code>IN</code>.",
-        placeholder: "SELECT * FROM mahasiswa WHERE ...",
-        sampleAnswer: "SELECT * FROM mahasiswa WHERE prodi IN ('Informatika', 'Manajemen');",
-        requiredTokens: ["select", "*", "from", "mahasiswa", "where", "prodi", "in", "'informatika'", "'manajemen'"],
+        text: "Latihan Dosen 5c: Tampilkan <code>nama</code>, <code>prodi</code>, dan <code>ipk</code> mahasiswa dari prodi <code>'Informatika'</code> dan <code>'Manajemen'</code> menggunakan operator <code>IN</code>.",
+        placeholder: "SELECT nama, prodi, ipk FROM mahasiswa WHERE ...",
+        sampleAnswer: "SELECT nama, prodi, ipk FROM mahasiswa WHERE prodi IN ('Informatika', 'Manajemen');",
+        requiredTokens: ["select", "nama", "prodi", "ipk", "from", "mahasiswa", "where", "prodi", "in", "'informatika'", "'manajemen'"],
         explanation: "WHERE prodi IN ('Informatika', 'Manajemen');"
       }
     ]
