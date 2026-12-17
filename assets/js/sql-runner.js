@@ -115,6 +115,18 @@
       .replace(/>/g, '&gt;');
   }
 
+  window.KUISKU_SCHEMAS = {
+    mahasiswa: ['nim', 'nama', 'prodi', 'id_prodi', 'semester', 'ipk'],
+    prodi: ['id_prodi', 'nama_prodi'],
+    kategori: ['id_kategori', 'nama_kategori'],
+    produk: ['id_produk', 'nama_produk', 'id_kategori', 'harga'],
+    transaksi: ['id_transaksi', 'tanggal', 'id_produk', 'jumlah', 'total_harga'],
+    data_venue: ['Venue_id', 'Nama_venue', 'Jenis_venue', 'Kapasitas_max', 'Harga_sewa', 'Lokasi'],
+    data_klien: ['Klien_id', 'Nama_organisasi_klien', 'Kategori_klien', 'Nama_pic', 'Kota'],
+    data_event: ['Event_id', 'Nama_event', 'Jenis_event', 'Tanggal_event', 'Jumlah_peserta', 'Venue_id', 'Klien_id'],
+    booking_order: ['Booking_id', 'Event_id', 'Status_Booking', 'Total_biaya_venue', 'Sisa_pembayaran']
+  };
+
   window.runKuiskuSql = function (sql) {
     if (typeof alasql === 'undefined') {
       return { ok: false, error: 'Mesin SQL (AlaSQL) belum termuat.' };
